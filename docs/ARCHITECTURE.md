@@ -1,6 +1,6 @@
 # Andoza arxitekturasi
 
-Mavjud Next.js App Router ilovasi `projects/modalink/` ichida. Batafsil qatlamlar va ma’lumot modeli [ModaLink arxitekturasi](../projects/modalink/docs/architecture.md)da.
+Next.js App Router ilovasi `projects/modalink/` ichida va Andoza reposida kuzatiladi. Batafsil qatlamlar va ma’lumot modeli [ModaLink arxitekturasi](../projects/modalink/docs/architecture.md)da.
 
 ## Birinchi reliz oqimlari
 

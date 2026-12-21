@@ -40,3 +40,12 @@
 - **Muqobil:** Saqlash tugaguncha butun muharrirni bloklash. Bu chizishda ortiqcha kutish yaratadi.
 - **Tekshiruv savoli:** Nega render animatsiyasini boshlashdan oldin server qaytargan eskiz versiyasini kutishimiz kerak?
 - **Holat:** needs review
+
+## 2026-12-22 — Bitta klon va ichki Git repo
+
+- **Faza / stage:** 4, repozitoriy tuzilishi.
+- **Qaror / vaziyat:** ModaLink’ning amaldagi fayllari Andoza Git’iga to‘g‘ridan-to‘g‘ri kiritildi. Oldingi commitlar lokal zaxiraga ko‘chirildi.
+- **Nega:** Bitta oddiy klonda kod, hujjat va testlar birga keladi. `.gitignore` lokal sozlamalar, demo ma’lumotlar va build fayllarini klondan tashqarida saqlaydi.
+- **Muqobil:** Submodule alohida ModaLink reposiga havola saqlaydi va klondan keyin uni alohida yuklashni talab qiladi.
+- **Tekshiruv savoli:** Andoza’ning yangi klonida nega `.env.example` bor, `.env.local` esa yo‘q?
+- **Holat:** needs review

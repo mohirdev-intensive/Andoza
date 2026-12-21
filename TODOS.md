@@ -1,6 +1,6 @@
 ## Now
-Phase 4, local milestone 0.2.0. Catalog search → portfolio → direct chat and sketch → still AI render passed in demo mode.
-ModaLink checkpoints: catalog `3f193f4`, Studio `4cca105`.
+Phase 4, local milestone 0.2.1. Andoza tracks the application directly under `projects/modalink/`.
+Catalog search → portfolio → direct chat and sketch → still AI render passed in demo mode.
 The public release is pending staging verification of real search, chat, and AI rendering.
 
 ## Open
@@ -19,3 +19,4 @@ The public release is pending staging verification of real search, chat, and AI 
 - [x] Phase 3: document current architecture and stage the approved work (0.0.0)
 - [x] Stage 1: improve catalog text search and verify portfolio-to-chat in demo mode (0.1.0)
 - [x] Stage 2: complete and verify sketch-to-static-render in demo mode (0.2.0)
+- [x] Consolidate application source and project docs in the Andoza repository (0.2.1)

@@ -4,6 +4,11 @@ Every decision someone could question later: a library, database, architecture,
 hosting, data format, or an approach tried and rejected. Newest first.
 Never edit an old entry: add a new one that supersedes it and say so.
 
+## 2026-12-22 — Track the ModaLink application directly in Andoza
+Why: The developer requested one clone containing the project docs and all application source, tests, and assets. The import uses the verified tree at ModaLink commit `4cca105` and records the previous Git repository in a local migration backup.
+Rejected: An embedded repository or submodule would require another repository checkout. Importing the old commit graph would also publish historical objects unrelated to the current source snapshot.
+Revisit when: A deployment workflow is activated from the Andoza repository or the archived ModaLink history is needed.
+
 ## 2026-12-21 — Prioritize text discovery and still rendering for the first public release
 Why: The developer approved the catalog-to-portfolio-to-chat flow and the sketch-to-still-render flow. Text is the required search input for the first release.
 Rejected: Requiring voice and reference-image search for the first release. Both remain in the broader product requirements.

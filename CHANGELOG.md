@@ -2,6 +2,12 @@
 
 Notable changes to this project. Newest first. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions: [SemVer](https://semver.org/).
 
+## 2026-12-22 — Include application code in Andoza clones (0.2.1)
+
+### Fixed
+
+- Track the application and its assets directly in Andoza so one clone includes the source, tests, and migrations.
+
 ## 2026-12-21 — Studio sketch and static render milestone (0.2.0)
 
 ### Fixed

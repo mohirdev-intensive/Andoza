@@ -13,3 +13,30 @@
 - **Tekshiruv savoli:** ...
 - **Holat:** needs review | understood
 -->
+
+## 2026-12-21 — Brauzer sinovini alohida demo nusxada bajarish
+
+- **Faza / stage:** 1, mavjud ModaLink kodini tekshirish.
+- **Qaror / vaziyat:** Playwright uchun Git’da kuzatiladigan fayllardan vaqtinchalik nusxa olindi.
+- **Nega:** Playwright sinov boshida demo bazasini qayta yaratadi. Alohida nusxa yangi seed yozish imkonini beradi va asosiy papkadagi konfiguratsiya hamda ma’lumotlarga tegmaydi.
+- **Muqobil:** Asosiy papkada ishlatish mumkin, agar sinov yozadigan papkaning vaqtinchalik ekani avval tekshirilsa.
+- **Tekshiruv savoli:** Nega `DEMO_MODE=true` bilan birga test uchun alohida ma’lumot papkasi kerak?
+- **Holat:** needs review
+
+## 2026-12-21 — Matnli qidiruv natijasini tekshirish
+
+- **Faza / stage:** 2–4, katalogdan chatgacha.
+- **Qaror / vaziyat:** Mavjud qidiruvni o‘zbekcha yozuv va portfolio filtrlari bilan tekshirdim. Behance qidiruv oqimi, Supabase qidiruv yondashuvi va Elastic’ning natijalarni baholash hujjatlarini ishlatdim.
+- **Nega:** «Natija bor» degan tekshiruv tasodifiy natijani ham o‘tkazadi. Mos dizaynerning yuqorida chiqishi va uni tasdiqlovchi portfolio ishi aniqroq dalil beradi.
+- **Muqobil:** Yangi qidiruv servisi yoki indeksdan boshlash. Buning foydasi bir xil, oldindan baholangan so‘rovlar bilan o‘lchanadi.
+- **Tekshiruv savoli:** «Milliy uslubda adras ko‘ylak» so‘roviga uchta natija chiqsa, qidiruv haqiqatan yaxshi ishlaganini qanday baholaysiz?
+- **Holat:** needs review
+
+## 2026-12-21 — Studio avtomatik saqlashi va render so‘rovi
+
+- **Faza / stage:** 4, eskizdan statik tasvirgacha.
+- **Qaror / vaziyat:** Rejim almashishi va render bosilishi davom etayotgan eskiz saqlashini kutadi.
+- **Nega:** Bir chizma parallel saqlansa, ortiqcha versiyalar chiqadi va render noto‘g‘ri versiyaga bog‘lanishi mumkin. Saqlash paytida qo‘shilgan chiziqlar hali saqlanishi kerak deb belgilangan holda qoladi.
+- **Muqobil:** Saqlash tugaguncha butun muharrirni bloklash. Bu chizishda ortiqcha kutish yaratadi.
+- **Tekshiruv savoli:** Nega render animatsiyasini boshlashdan oldin server qaytargan eskiz versiyasini kutishimiz kerak?
+- **Holat:** needs review

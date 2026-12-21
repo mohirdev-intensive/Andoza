@@ -7,5 +7,9 @@
 
 | Sana | Vosita / model | Faza | Vaqt (soat) | Tokenlar (in / out) | Narx ($) | Izoh |
 |---|---|---|---|---|---|---|
+| 2026-12-21 | Codex / GPT-6 | 1 | 0.12 | unknown | unknown | Birinchi va oxirgi jurnallangan so‘rov oralig‘i 7 daqiqa. ModaLink kod va demo tekshiruvi. |
+| 2026-12-21 | Codex / GPT-6 | 1 | 0.03 | unknown | unknown | Birinchi versiya tavsifi uchun 2 daqiqa. |
+| 2026-12-21 | Codex / GPT-6 | 1–4 | unknown | unknown | unknown | Birinchi reliz ko‘lami, qidiruv va Studio. Sessiyada soatning oldinga siljishi sabab faol ish vaqti alohida o‘lchanmadi. |
+| 2026-12-21 | Codex / GPT-6 | 4 | unknown | unknown | unknown | Git checkpoint va hujjatlar tekshiruvi. |
 
-**Jami:** 0 soat · 0 token · $0
+**Jami:** 0.15 soat · tokenlar unknown · narx unknown

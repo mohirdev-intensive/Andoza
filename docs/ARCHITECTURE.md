@@ -1,31 +1,20 @@
-# Arxitektura
+# Andoza arxitekturasi
 
-> Faza 3 da to'ldiriladi (`RESEARCH.md` asosida). Har bir muhim tanlov `decisions.md` ga yoziladi.
+Mavjud Next.js App Router ilovasi `projects/modalink/` ichida. Batafsil qatlamlar va ma’lumot modeli [ModaLink arxitekturasi](../projects/modalink/docs/architecture.md)da.
 
-## 1. Umumiy ko'rinish
+## Birinchi reliz oqimlari
+
 ```mermaid
 flowchart LR
-  User[Foydalanuvchi] --> FE[Frontend]
-  FE --> BE[Backend / API]
-  BE --> DB[(Database)]
+    B[Biznes egasi] --> K[Katalog matnli qidiruvi]
+    K --> P[Dizayner portfoliosi]
+    P --> C[Shaxsiy chat]
+    D[Dizayner] --> S[Konva eskiz paneli]
+    S --> V[Eskiz versiyasi]
+    V --> R[Serverdagi AI render]
+    R --> A[Saqlangan render versiyasi]
 ```
 
-## 2. Stack
-| Qatlam | Texnologiya | Qaror (decisions.md) |
-|---|---|---|
-| Frontend | | |
-| Backend | | |
-| Database | | |
-| Hosting | | |
-| Auth | | |
+Portfolio natijalari ommaga chiqarilgan ishlardan olinadi. Chat yozuvlari suhbatga bog‘liq. Studio eskizi va renderi bir ishning alohida versiyalari. Lokal demo fayl ombori va Supabase implementatsiyasi umumiy repository interfeysidan foydalanadi. Demo yasama render bilan ishlaydi, jonli rejimda server AI adapteriga murojaat qiladi.
 
-## 3. Ma'lumotlar modeli
-<Asosiy jadvallar/entitylar va ular orasidagi bog'lanish.>
-
-## 4. Asosiy oqimlar (flows)
-<Masalan: ro'yxatdan o'tish, mahsulot qidirish, admin kontent qo'shishi.>
-
-## 5. Xavfsizlik
-<Auth, rollar, maxfiy ma'lumotlar, .env.>
-
-## 6. Papkalar tuzilmasi
+Katalog, profil va chat mavjud yo‘llardan foydalanadi. Auth, loyiha va fayl ruxsatlari amaldagi server qatlamida qoladi. Jonli xizmat muhiti va deploy rejasi reliz oldidan kelishiladi.

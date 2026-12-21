@@ -1,14 +1,25 @@
-# Rivojlanish bosqichlari (Stages)
+# Andoza birinchi reliz ishlari
 
-> Faza 3 da tuziladi. Har bosqich 1–3 kunlik ish. Har bosqich oxirida: VERSION + CHANGELOG + `docs_check.py` + git tag.
+## Stage 1 — Katalogdan yozishmagacha · 0.1.0
 
-## Stage 1 — <nomi> · 0.1.0
-**Maqsad:**
-**Vazifalar:**
-- [ ]
-**Tayyor deb hisoblanadi (Definition of Done):**
-- [ ] ishlaydi va tekshirildi
-- [ ] testlar bor
-- [ ] VERSION = 0.1.0, CHANGELOG yozildi, `git tag -a v0.1.0`
+- [x] Mahalliy moda so‘rovlarida tutuq belgisi va dizayner filtrlaridagi kamchiliklarni aniqlash.
+- [x] Matnli katalogda mos dizaynerlar va ularni tasdiqlovchi portfolio ishlarini topishdagi kamchiliklarni tuzatish.
+- [x] Biznes profili bilan katalog → portfolio → shaxsiy chat → dizayner javobini bitta brauzer ssenariysida tekshirish.
 
-## Stage 2 — <nomi> · 0.2.0
+Qabul mezoni — «milliy uslub» natijasida tegishli ish chiqadi, tanlangan filtrlar natijaga ta’sir qiladi va izohli natijadan portfolio hamda xabargacha borish mumkin.
+
+Natija — TypeScript, 60 ta Vitest va `e2e/platform.spec.ts`dagi reliz ssenariysi demo production buildda o‘tdi. Staging’da jonli qidiruv va chat umumiy reliz tekshiruvida qayta ko‘riladi.
+
+## Stage 2 — Eskizdan statik rendergacha · 0.2.0
+
+- [x] Mavjud chizma panelida yaratilgan eskiz render uchun saqlanishi va qayta ochilishini tekshirish.
+- [x] Chizilgan eskizdan statik natija olishni brauzerda tekshirish va topilgan to‘siqlarni tuzatish.
+
+Qabul mezoni — dizayner eskiz chizib, statik tasvir oladi. Sahifani qayta ochganda ish va render versiyasi mavjud. Jonli AI bahosi demo testidan alohida yoziladi.
+
+Natija — kechiktirilgan autosave bilan ishlaydigan Playwright ssenariysi avval uchta eskiz so‘rovini qayd etdi. Tuzatishdan keyin bitta eskiz saqlandi, render aynan shu versiyaga bog‘landi va sahifa qayta yuklanganda AI ko‘rinishida tasvir ko‘rindi.
+
+## Ommaviy relizdan oldingi tekshiruv
+
+- [ ] Staging’da test akkauntlari bilan jonli katalog va chatni tekshirish.
+- [ ] Sintetik eskiz bilan haqiqiy AI render sifati va xato holatini tekshirish. Xizmat muhiti va sinov limiti kelishiladi.

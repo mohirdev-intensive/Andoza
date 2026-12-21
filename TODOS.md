@@ -1,17 +1,21 @@
 ## Now
-Phase 0: the template is forked, nothing started yet. Next step: choose a project in projects/ and start Phase 1 (brainstorm) with the AI.
+Phase 4, local milestone 0.2.0. Catalog search → portfolio → direct chat and sketch → still AI render passed in demo mode.
+ModaLink checkpoints: catalog `3f193f4`, Studio `4cca105`.
+The public release is pending staging verification of real search, chat, and AI rendering.
 
 ## Open
-- [ ] Choose a project (projects/SUGGESTED_PROJECTS.md)
-- [ ] Phase 1: brainstorm with AI (guide/01-brainstorm.md)
+- [ ] Confirm the staging environment and complete first-release acceptance checks
 
 ## Phases
-- [ ] 1. Brainstorm: docs/brainstorm/, docs/OPEN_QUESTIONS.md, docs/PRD.md v1
-- [ ] 2. Research: docs/RESEARCH.md (similar products, tools, stack, with sources)
-- [ ] 3. Planning: detailed PRD, docs/ARCHITECTURE.md, docs/STAGES.md, docs/decisions.md, project README
 - [ ] 4. Build: stage by stage, VERSION + CHANGELOG + git tag per stage
 - [ ] 5. Ship: live URL, docs/DEPLOY.md with rollback steps
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
 - [x] Fork the template (0.0.0)
+- [x] Choose the designers and business owners platform (0.0.0)
+- [x] Phase 1: first-release scope, PRD, and pending questions (0.0.0)
+- [x] Phase 2: search, Studio, and hosting research for the two approved flows (0.0.0)
+- [x] Phase 3: document current architecture and stage the approved work (0.0.0)
+- [x] Stage 1: improve catalog text search and verify portfolio-to-chat in demo mode (0.1.0)
+- [x] Stage 2: complete and verify sketch-to-static-render in demo mode (0.2.0)

@@ -2,6 +2,29 @@
 
 Notable changes to this project. Newest first. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions: [SemVer](https://semver.org/).
 
+## 2026-12-21 — Studio sketch and static render milestone (0.2.0)
+
+### Fixed
+
+- Share one sketch save between autosave, mode switching, and rendering so the result uses the saved sketch version.
+- Preserve AI view across editor refresh and browser reload so a saved render remains visible.
+
+### Added
+
+- Verify drawing a new sketch, rendering during autosave, and reopening the saved render in the browser.
+
+## 2026-12-21 — Catalog search and direct chat milestone (0.1.0)
+
+### Fixed
+
+- Recognize common Uzbek apostrophe forms in catalog search terms and city names.
+- Apply portfolio and profile filters to designer results before ranking and showing supporting work.
+- Keep older search responses from replacing the currently requested catalog results.
+
+### Added
+
+- Verify the business catalog, designer portfolio, and two-way chat flow in one browser test.
+
 <!--
 Every release (end of a stage) gets one entry. The version in parentheses equals the VERSION file.
 

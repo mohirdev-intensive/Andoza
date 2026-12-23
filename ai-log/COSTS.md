@@ -12,5 +12,7 @@
 | 2026-12-21 | Codex / GPT-6 | 1–4 | unknown | unknown | unknown | Birinchi reliz ko‘lami, qidiruv va Studio. Sessiyada soatning oldinga siljishi sabab faol ish vaqti alohida o‘lchanmadi. |
 | 2026-12-21 | Codex / GPT-6 | 4 | unknown | unknown | unknown | Git checkpoint va hujjatlar tekshiruvi. |
 | 2026-12-22 | Codex / GPT-6 | 4 | 0.13 | unknown | unknown | Bitta repo, ortiqcha fayllar zaxirasi va Git klon tekshiruvi. |
+| 2026-12-23 | Codex / GPT-6 | 4 | 0.00 | unknown | unknown | `holat` buyrug‘i, bitta jurnallangan so‘rov. |
+| 2026-12-23 | Codex / GPT-6 | 4 | 0.02 | unknown | unknown | Birinchi va oxirgi jurnallangan so‘rov oralig‘i 1 daqiqa. Lokal demo serverini ishga tushirish. |
 
-**Jami:** 0.28 soat ma’lum · tokenlar unknown · narx unknown
+**Jami:** 0.30 soat ma’lum · tokenlar unknown · narx unknown

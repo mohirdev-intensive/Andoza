@@ -49,3 +49,12 @@
 - **Muqobil:** Submodule alohida ModaLink reposiga havola saqlaydi va klondan keyin uni alohida yuklashni talab qiladi.
 - **Tekshiruv savoli:** Andoza’ning yangi klonida nega `.env.example` bor, `.env.local` esa yo‘q?
 - **Holat:** needs review
+
+## 2026-12-23 — Lokal demo serverini fonda yuritish
+
+- **Faza / stage:** 4, lokal demo.
+- **Qaror / vaziyat:** Mavjud `.data-v2` demo bazasi bilan Next.js serveri `127.0.0.1:3000`da foydalanuvchining systemd xizmati sifatida ishga tushirildi.
+- **Nega:** `127.0.0.1` manzili serverni shu kompyuterdan ochish imkonini beradi. Systemd xizmatni terminal yopilgandan keyin ham yuritadi.
+- **Muqobil:** `npm run dev`ni terminalda ishlatib, server chiqishini shu oynadan kuzatish mumkin.
+- **Tekshiruv savoli:** Lokal server `127.0.0.1` manziliga bog‘langanda unga qayerdan kirish mumkin?
+- **Holat:** needs review

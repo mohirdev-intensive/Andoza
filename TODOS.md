@@ -1,7 +1,7 @@
 ## Now
 Phase 4, local milestone 0.2.1. Andoza tracks the application directly under `projects/modalink/`.
-Catalog search → portfolio → direct chat and sketch → still AI render passed in demo mode.
-The public release is pending staging verification of real search, chat, and AI rendering.
+Catalog search → portfolio → direct chat and sketch → still AI render passed in demo mode. The local demo is running at `http://127.0.0.1:3000`.
+Next, confirm the staging environment and AI test limit, then verify real search, chat, and AI rendering before public release.
 
 ## Open
 - [ ] Confirm the staging environment and complete first-release acceptance checks

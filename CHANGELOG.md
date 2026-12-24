@@ -2,6 +2,12 @@
 
 Notable changes to this project. Newest first. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions: [SemVer](https://semver.org/).
 
+## 2026-12-25 — Simplify the Home and Studio header for the upcoming release
+
+### Changed
+
+- Remove the shared header search from the signed-in Home dashboard and Studio pages.
+
 ## 2026-12-24 — Switch AI providers for the upcoming release
 
 ### Changed

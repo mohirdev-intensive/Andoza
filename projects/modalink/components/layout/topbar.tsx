@@ -14,7 +14,6 @@ import { profileNav } from "./nav-links";
 import { NotificationBell } from "./notification-bell";
 
 const PLACEHOLDER: [RegExp, string][] = [
-  [/^\/studio/, "Studio ichida qidirish…"],
   [/^\/hamjamiyat\/xonalar/, "Xona, fayl yoki ishtirokchini qidiring…"],
   [/^\/hamjamiyat\/tanlovlar/, "Tanlov yoki loyihani qidiring…"],
   [/^\/hamjamiyat/, "Dizayner, post yoki g'oya xonasini qidiring…"],
@@ -36,12 +35,8 @@ function useSearchHint(active: boolean) {
   return POPULAR[index];
 }
 
-const isIdeasPage = (pathname: string) => /^\/studio\/goya\/?$/.test(pathname);
-
-export function SearchBox({ inTopbar = false }: { inTopbar?: boolean }) {
-  const pathname = usePathname();
+function SearchBox({ pathname }: { pathname: string }) {
   const sp = useSearchParams();
-  if (inTopbar && isIdeasPage(pathname) && !sp.get("work")) return null;
   const catalog = pathname === "/katalog" || pathname === "/katalog/";
   const query = catalog ? sp.get("q") ?? "" : "";
   return <SearchForm key={JSON.stringify([pathname, query])} initialQuery={query} catalog={catalog} pathname={pathname} />;
@@ -52,8 +47,7 @@ function SearchForm({ initialQuery, catalog, pathname }: { initialQuery: string;
   const [q, setQ] = useState(initialQuery);
   const [focused, setFocused] = useState(false);
   const hint = useSearchHint(catalog && !q && !focused);
-  const inIdeas = isIdeasPage(pathname);
-  const ph = inIdeas ? "Katalogdan dizayn yoki uslub qidiring…" : PLACEHOLDER.find(([re]) => re.test(pathname))?.[1] ?? "Dizayner, ish yoki uslubni so'z bilan yozing…";
+  const ph = PLACEHOLDER.find(([re]) => re.test(pathname))?.[1] ?? "Dizayner, ish yoki uslubni so'z bilan yozing…";
   return (
     <form
       role="search"
@@ -65,7 +59,7 @@ function SearchForm({ initialQuery, catalog, pathname }: { initialQuery: string;
     >
       <Search className="size-[18px] shrink-0" strokeWidth={1.7} aria-hidden />
       <input value={q} onChange={(e) => setQ(e.target.value)} onFocus={() => setFocused(true)} onBlur={() => setFocused(false)} placeholder={catalog && !focused && !q ? hint : ph} aria-label={catalog ? "AI qidiruv" : "Global qidiruv"} className="min-w-0 flex-1 bg-transparent text-[14px] text-ink outline-none placeholder:text-grey-2" />
-      <button type="submit" aria-label={catalog ? "AI bilan qidirish" : inIdeas ? "Qidirish" : undefined} className={cn("hidden shrink-0 items-center gap-1.5 rounded-lg bg-violet-soft px-2.5 py-1 text-[12px] font-bold text-violet sm:inline-flex", inIdeas && "inline-flex")}>
+      <button type="submit" aria-label={catalog ? "AI bilan qidirish" : undefined} className="hidden shrink-0 items-center gap-1.5 rounded-lg bg-violet-soft px-2.5 py-1 text-[12px] font-bold text-violet sm:inline-flex">
         <Spark className="size-[13px]" /> <span className="hidden sm:inline">AI qidiruv</span>
       </button>
     </form>
@@ -142,14 +136,17 @@ function AvatarMenu({ user }: { user: HeaderUser }) {
 }
 
 export function Topbar({ user }: { user: HeaderUser | null | undefined }) {
-  const inIdeas = isIdeasPage(usePathname());
+  const pathname = usePathname();
+  const showSearch = pathname !== "/" && !/^\/studio(?:\/|$)/.test(pathname);
   return (
     <div data-shell="topbar" className="mb-[22px] flex items-center gap-3 md:gap-3.5">
       <Logo tone="light" compact className="md:hidden" />
-      <Suspense fallback={<div className="h-11 max-w-[620px] flex-1 rounded-button border border-line bg-white" />}>
-        <SearchBox inTopbar />
-      </Suspense>
-      <div className={cn("flex-1", !inIdeas && "max-md:hidden")} />
+      {showSearch && (
+        <Suspense fallback={<div className="h-11 max-w-[620px] flex-1 rounded-button border border-line bg-white" />}>
+          <SearchBox pathname={pathname} />
+        </Suspense>
+      )}
+      <div className={cn("flex-1", showSearch && "max-md:hidden")} />
       {user === undefined ? (
         <div className="size-11 rounded-full bg-ivory-2" aria-hidden />
       ) : user ? (

@@ -40,7 +40,31 @@ test("business home dashboard", async ({ page }) => {
   await page.goto("/");
   const home = page.getByTestId("home-business");
   await expect(home).toBeVisible();
+  await expect(page.locator('[data-shell="topbar"]').getByRole("search")).toHaveCount(0);
   for (const h of ["Faol takliflaringiz", "Siz uchun dizaynerlar", "Yangi javoblar", "Yarmarka va tanlovlar"]) await expect(home.getByRole("heading", { name: h, exact: true })).toBeVisible();
   await expect(home.getByRole("link", { name: /AI bilan taklif yozish/ })).toHaveAttribute("href", "/takliflar/yangi");
   await shoot(page, "biznes");
+});
+
+test("topbar search is absent on Home and Studio and available in Katalog", async ({ page }) => {
+  const session = await page.request.post("/api/auth/local", { data: { email: "shahzoda-a@seed.modalink.local" } });
+  await expect(session).toBeOK();
+  const topbar = page.locator('[data-shell="topbar"]');
+  const search = topbar.getByRole("search");
+
+  await page.goto("/studio");
+  await expect(topbar.getByRole("button", { name: "Mening profilim" })).toBeVisible();
+  await expect(search).toHaveCount(0);
+
+  await page.goto("/");
+  await expect(page.getByTestId("home-designer")).toBeVisible();
+  await expect(search).toHaveCount(0);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/studio/goya");
+  await expect(topbar.getByRole("button", { name: "Mening profilim" })).toBeVisible();
+  await expect(search).toHaveCount(0);
+
+  await page.goto("/katalog");
+  await expect(search.getByRole("textbox", { name: "AI qidiruv" })).toBeVisible();
 });

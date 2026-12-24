@@ -1,6 +1,6 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
-import { suggestCollaborators } from "@/lib/ai/claude";
+import { suggestCollaborators } from "@/lib/ai/gemini";
 import { MODELS } from "@/lib/ai/config";
 import { demoSuggestCollaborators } from "@/lib/ai/demo";
 import { runAiJob } from "@/lib/ai/run";
@@ -96,7 +96,7 @@ export async function collaboratorSuggestions(viewer: Profile) {
                   { style_summary: viewer.style_summary, city: viewer.city },
                   designers.slice(0, 20).map((d) => ({ id: d.id, city: d.city, style_summary: d.style_summary })),
                 ),
-                model: MODELS.claude,
+                model: MODELS.gemini,
               },
         )
       ).value.slice(0, 2);

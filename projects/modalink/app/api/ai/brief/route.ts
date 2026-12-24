@@ -1,5 +1,5 @@
 import { handle, parseJson, requireRole } from "@/lib/api";
-import { structureBrief } from "@/lib/ai/claude";
+import { structureBrief } from "@/lib/ai/gemini";
 import { MODELS } from "@/lib/ai/config";
 import { demoStructureBrief } from "@/lib/ai/demo";
 import { runAiJob } from "@/lib/ai/run";
@@ -16,7 +16,7 @@ export const POST = handle(async (req: Request) => {
   const { value } = await runAiJob({ profile, work: null, task: "brief", cost: 1 }, async (demo) =>
     demo
       ? { value: await demoStructureBrief(input.text, input.type), model: "demo" }
-      : { value: await structureBrief({ text: input.text, type: input.type, image }), model: MODELS.claude },
+      : { value: await structureBrief({ text: input.text, type: input.type, image }), model: MODELS.gemini },
   );
   // the business picked the type explicitly; keep it
   return Response.json({ ...value, brief: { ...value.brief, type: input.type } });

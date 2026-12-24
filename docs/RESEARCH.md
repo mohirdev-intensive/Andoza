@@ -2,6 +2,11 @@
 
 Manbalar 2026-12-21 kuni tekshirildi.
 
+## AI provayderlari bo‘yicha yangilanish — 2026-12-24
+
+- Gemini 3.5 Flash-Lite matn va rasm kirishini hamda strukturali matn chiqishini qo‘llaydi. Google narx jadvali mos akkauntlar uchun bepul tarifni ko‘rsatadi. Dizayner sinovida sintetik matn va rasmdan foydalanamiz. [Model hujjati](https://aistudio.google.com/docs/models/gemini-3.5-flash-lite) · [Narxlar](https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite)
+- Replicate’dagi `google/nano-banana-2` rasm referenslari bilan ishlaydi va har bir chiqish uchun narxlanadi. Replicate faqat ayrim modellarga cheklangan bepul sinov beradi. Aynan tanlangan modelga akkaunt bo‘yicha bepul API kirishi tasdiqlanishi kerak. [Model hujjati](https://replicate.com/google/nano-banana-2/readme) · [Billing va bepul limitlar](https://replicate.com/docs/topics/billing#free-limits)
+
 ## Kuzatuvlar
 
 - Behance ishlarni sarlavha, teg, ijodkor va soha bo‘yicha qidiradi, odam qidirish uchun alohida natija turini beradi. Loyiha tavsifi qidiruvga kirmaydi. Bu Andoza katalogidagi «Loyihalar» va «Dizaynerlar» rejimlariga mos taqqoslash. [Behance qidiruv qo‘llanmasi](https://help.behance.net/hc/en-us/articles/204483864-Guide-Search-Filter-Creative-Work)

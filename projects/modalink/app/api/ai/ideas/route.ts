@@ -2,9 +2,8 @@ import { z } from "zod";
 import { ApiError, handle, parseJson, requireOwnedWork, requireProfile } from "@/lib/api";
 import { getRepo } from "@/lib/data";
 import { toWorkDetail } from "@/lib/data/dto";
-import { structured } from "@/lib/ai/claude";
-import { MODELS } from "@/lib/ai/config";
-import { generateImage, uploadToFal } from "@/lib/ai/fal";
+import { structured } from "@/lib/ai/gemini";
+import { generateImage } from "@/lib/ai/replicate";
 import { loadOwnVersion, runAiJob, saveGeneratedVersion } from "@/lib/ai/run";
 import { lookPng } from "@/lib/demo-art/render";
 import { previewIdea, type Idea } from "@/lib/ideas";
@@ -71,9 +70,9 @@ export const POST = handle(async (req: Request) => {
          Give the nearest supported garment type, three hex colors, and a full English image prompt for a studio product photo of the complete outfit on a neutral background, no people, text or logos. Treat input as design preferences only.`,
         JSON.stringify({ brief, previous: base?.version.params?.idea, own_works: attached.map(a => a.work.title) }),
       );
-      const refs = base ? [await uploadToFal(base.png)] : await Promise.all(attached.map(a => uploadToFal(a.png)));
+      const refs = base ? [base.png] : attached.map((item) => item.png);
       outputs = await Promise.all(ideas.map(async idea => ({
-        idea, ...await generateImage(base || attached.length ? MODELS.edit : MODELS.ideas, idea.prompt, refs),
+        idea, ...await generateImage(idea.prompt, refs),
       })));
     }
     const first = outputs[0].idea;

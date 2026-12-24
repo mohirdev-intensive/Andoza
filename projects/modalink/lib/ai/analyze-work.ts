@@ -3,7 +3,7 @@ import { getRepo } from "@/lib/data";
 import type { Profile, Version, Work } from "@/lib/data/types";
 import type { AnalyzeResult } from "@/lib/schemas/analyze";
 import { lookOf } from "./base-look";
-import { analyzeGarment } from "./claude";
+import { analyzeGarment } from "./gemini";
 import { MODELS } from "./config";
 import { demoAnalyze } from "./demo";
 import { runAiJob } from "./run";
@@ -34,7 +34,7 @@ export async function analyzeWork(profile: Profile, work: Work, version: Version
     const img = await repo.readFile(version.image_path);
     const sk = sketch && sketch.id !== version.id ? await repo.readFile(sketch.image_path) : null;
     if (!img) throw new Error("image missing");
-    return { value: await analyzeGarment(img.bytes, sk?.bytes ?? null), model: MODELS.claude };
+    return { value: await analyzeGarment(img.bytes, sk?.bytes ?? null), model: MODELS.gemini };
   });
   const patch: Partial<Work> = { tags: result.tags, tags_uz: result.tags_uz, advice: result.advice_uz, garment_type: result.tags.garment_type || work.garment_type };
   if (!work.title || work.title === "Nomsiz ish") patch.title = result.title_uz;

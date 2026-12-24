@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-/** Spec §4.2 F5+F6 JSON. Used for Claude structured output and for validating stored tags. */
+/** Spec §4.2 F5+F6 JSON. Validates structured AI output and stored tags. */
 export const ColorTag = z.object({ hex: z.string(), name_en: z.string(), name_uz: z.string() });
 
 export const Tags = z.object({

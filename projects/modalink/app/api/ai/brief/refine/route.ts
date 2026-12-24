@@ -1,5 +1,5 @@
 import { handle, parseJson, requireRole } from "@/lib/api";
-import { refineBrief } from "@/lib/ai/claude";
+import { refineBrief } from "@/lib/ai/gemini";
 import { MODELS } from "@/lib/ai/config";
 import { demoRefineBrief } from "@/lib/ai/demo";
 import { runAiJob } from "@/lib/ai/run";
@@ -12,7 +12,7 @@ export const POST = handle(async (req: Request) => {
   const { value } = await runAiJob({ profile, work: null, task: "brief_refine", cost: 1 }, async (demo) =>
     demo
       ? { value: await demoRefineBrief(input.brief, input.question_id, input.answer), model: "demo" }
-      : { value: await refineBrief({ brief: input.brief, question: input.question_uz, answer: input.answer }), model: MODELS.claude },
+      : { value: await refineBrief({ brief: input.brief, question: input.question_uz, answer: input.answer }), model: MODELS.gemini },
   );
   return Response.json({ brief: { ...value.brief, type: input.brief.type } });
 });

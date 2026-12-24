@@ -13,10 +13,10 @@ and the spec differ, the spec wins and the difference is logged in
 | Canvas | react-konva | pen, eraser, brush mask, PNG export |
 | Compare | react-compare-slider | ready before/after slider |
 | State | Zustand (editor), TanStack Query (server data) | small, enough |
-| Validation | zod | API input + Claude JSON output |
+| Validation | zod | API input and Gemini JSON output |
 | Motion | Framer Motion springs, `MotionConfig reducedMotion="user"` | §8 motion rules |
 | Backend | Supabase (Auth, Postgres + pgvector, Storage, Edge Function `embed`) | one service |
-| AI | `@fal-ai/client` (images), `@anthropic-ai/sdk` (Claude `claude-sonnet-5-5`) | §4 |
+| AI | Replicate Nano Banana 2 (images), Google Gemini 3.5 Flash-Lite (translation and analysis) | §4 |
 | Images server-side | sharp (already a Next dependency) | composite purple mask for F3 |
 | Tests | Vitest (pure logic), Playwright (demo chain, DEMO_MODE) | §5 |
 
@@ -41,8 +41,8 @@ lib/data/repo.ts         Repo interface (profiles, works, versions, saves, aiJob
 lib/data/local.ts        JSON-file implementation (dev / demo)
 lib/data/supabase.ts     Supabase implementation (service role on server, RLS for anon reads)
 lib/data/index.ts        getRepo(), getCurrentUser()
-lib/ai/fal.ts            runImageEdit(task, prompt, images[]) → timeout 90 s, 1 retry, fallback model
-lib/ai/claude.ts         translate(), analyze(), parseSearch()
+lib/ai/replicate.ts      generateImage(prompt, images) → one prediction, poll until ready
+lib/ai/gemini.ts         translateToEnglish(), analyzeGarment(), parseSearchQuery()
 lib/ai/prompts.ts        §4.2 prompts, English
 lib/ai/demo.ts           DEMO_MODE results + delay
 lib/ai/run.ts            wraps a task: credits, ai_jobs log, error → {code,message_uz}
@@ -88,11 +88,11 @@ Error shape everywhere: `{error:{code,message_uz}}` with codes
 
 ## Parts that bite
 
-- fal URLs are temporary → download immediately, store, then write `versions`.
+- Replicate URLs are temporary. Download the output immediately, store it, then write `versions`.
 - F3 without a real mask param: server composites mask at 50% #7D3FC9 onto
   the render (sharp) and sends [render, marked] to nano-banana-2/edit.
 - `gte-small` is English-only, ≤512 tokens → embed English tags only; Uzbek
-  query → Claude → `keywords_en` first.
+  query → Gemini → `keywords_en` first.
 - Uploads: PNG/JPG ≤10 MB checked on server (magic bytes, not extension).
 - Credits are display-only (soft warning), reset daily by date compare.
 - Keys never reach the client: no `NEXT_PUBLIC_` on secrets; build output is

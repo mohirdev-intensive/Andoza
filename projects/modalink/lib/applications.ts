@@ -1,5 +1,5 @@
 import "server-only";
-import { pickBestWorks, summarizeResponses } from "@/lib/ai/claude";
+import { pickBestWorks, summarizeResponses } from "@/lib/ai/gemini";
 import { MODELS } from "@/lib/ai/config";
 import { demoSummarizeResponses } from "@/lib/ai/demo";
 import { runAiJob } from "@/lib/ai/run";
@@ -33,7 +33,7 @@ export async function pickWorksFor(profile: Profile, offer: Offer): Promise<stri
     if (demo || works.length <= 3) return { value: lexical.slice(0, 3), model: "demo" };
     const r = await pickBestWorks(offer.brief, works.map((w) => ({ id: w.id, title: w.title, tags: w.tags })));
     const valid = r.work_ids.filter((id) => works.some((w) => w.id === id));
-    return { value: (valid.length ? valid : lexical).slice(0, 3), model: MODELS.claude };
+    return { value: (valid.length ? valid : lexical).slice(0, 3), model: MODELS.gemini };
   });
   return value;
 }
@@ -109,7 +109,7 @@ export async function buildResponses(viewer: Profile, offer: Offer): Promise<{ r
         await runAiJob({ profile: viewer, work: null, task: "summarize", cost: 0 }, async (demo) =>
           demo
             ? { value: await demoSummarizeResponses(facts), model: "demo" }
-            : { value: await summarizeResponses(offer.brief, responses.slice(0, 8).map((r) => ({ id: r.application.id, name: r.designer.full_name, price_uzs: r.application.price_uzs, days: r.application.days, message: r.application.message_uz, why: r.why_uz, score: r.score }))), model: MODELS.claude },
+            : { value: await summarizeResponses(offer.brief, responses.slice(0, 8).map((r) => ({ id: r.application.id, name: r.designer.full_name, price_uzs: r.application.price_uzs, days: r.application.days, message: r.application.message_uz, why: r.why_uz, score: r.score }))), model: MODELS.gemini },
         )
       ).value;
       summaryCache.set(key, summary);

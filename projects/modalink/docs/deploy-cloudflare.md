@@ -45,8 +45,8 @@ Secrets are stored encrypted by Cloudflare. Never put them in `wrangler.jsonc` o
 
 ```bash
 npx wrangler secret put SUPABASE_SERVICE_ROLE_KEY   # server-only Supabase key
-npx wrangler secret put ANTHROPIC_API_KEY           # Claude: analysis, briefs, matching
-npx wrangler secret put FAL_KEY                     # image renders / variants / edits
+npx wrangler secret put GEMINI_API_KEY              # Translation, analysis, briefs, matching
+npx wrangler secret put REPLICATE_API_TOKEN         # Image renders, variants, edits
 ```
 
 For `npx wrangler dev`, put the same secrets in `.dev.vars` (git-ignored), one `NAME=value` per line.
@@ -87,7 +87,7 @@ Set these in GitHub → Settings → Secrets and variables → Actions:
 - Secrets: `CLOUDFLARE_API_TOKEN` (Cloudflare dashboard → My Profile → API Tokens → "Edit Cloudflare Workers" template), `CLOUDFLARE_ACCOUNT_ID`
 - Variables: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`
 
-The Worker secrets (`SUPABASE_SERVICE_ROLE_KEY`, `ANTHROPIC_API_KEY`, `FAL_KEY`) stay in Cloudflare (step 1). The job never sees them.
+The Worker secrets (`SUPABASE_SERVICE_ROLE_KEY`, `GEMINI_API_KEY`, `REPLICATE_API_TOKEN`) stay in Cloudflare (step 1). The job never sees them.
 The job is skipped while `CLOUDFLARE_API_TOKEN` is not set.
 
 ## 4. Frontend on GitHub Pages
@@ -110,8 +110,8 @@ The job is skipped while `CLOUDFLARE_API_TOKEN` is not set.
 | Brush-edit purple overlay | `ai/edit` | ⚠️ verify after the first deploy | Uses Images `draw()`. The local simulator ignores `draw`, so it could not be tested locally. If the overlay is not applied, the route returns an error instead of sending an unmarked image. |
 | Portfolio PDF (`@react-pdf/renderer`) | `portfolio/[handle]` | ❌ the library reads font data from disk | The route returns 501. With `NEXT_PUBLIC_SERVER_PDF=0` (the Pages workflow default), the "PDF portfolio" button prints the print-styled profile page (browser → Save as PDF). |
 | Local JSON store, `/api/files` (`node:fs`) | all routes in local mode | ❌ no persistent disk | Use Supabase (signed Storage URLs). `/api/files` is unused in Supabase mode. |
-| DEMO_MODE pictures (SVG → PNG) | `ai/render`, `ai/variants`, `ai/edit`, `ai/fabric`, room mixer | ❌ no SVG rasteriser | These return a clear error. Use real AI (`FAL_KEY`), or run DEMO_MODE on a Node server. Text demos (briefs, search, matching) still work. |
-| Long AI calls (fal, Claude: 10–60 s) | `ai/*` | ✅ | Workers do not count time spent waiting on `fetch` as CPU. There is no wall-clock limit while the client stays connected. |
+| DEMO_MODE pictures (SVG → PNG) | `ai/render`, `ai/variants`, `ai/edit`, `ai/fabric`, room mixer | ❌ no SVG rasteriser | These return a clear error. Use a verified Gemini and Replicate configuration, or run DEMO_MODE on a Node server. Text demos (briefs, search, matching) still work. |
+| Long AI calls (Replicate, Gemini) | `ai/*` | ✅ | Workers do not count time spent waiting on `fetch` as CPU. There is no wall-clock limit while the client stays connected. |
 | Rate limits (`lib/rate-limit.ts`, in memory) | `search`, `portfolio`, AI limits | ⚠️ per isolate | Each Worker isolate counts separately, so limits are looser. The AI daily limit is stored in the database and still holds. |
 | `proxy.ts` (CORS, Supabase cookie refresh) | all | ✅ (OpenNext marks Node middleware experimental) | CORS was tested in `wrangler dev`. |
 | `export const maxDuration` | `portfolio` | ignored | — |

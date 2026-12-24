@@ -5,7 +5,7 @@ import { AnalyzeInput } from "@/lib/schemas/api";
 
 export const maxDuration = 120;
 
-/** POST /api/ai/analyze — F5 advisor + F6 tags (Claude vision, zod-validated); saved on `works`. */
+/** POST /api/ai/analyze — F5 advisor and F6 tags. Validated Gemini output is saved on the work. */
 export const POST = handle(async (req: Request) => {
   const input = await parseJson(req, AnalyzeInput);
   const { profile, work } = await requireOwnedWork(input.work_id);

@@ -14,7 +14,7 @@ export interface DemoMeta {
 
 /**
  * Deterministic "AI analysis" for DEMO_MODE and seed data, derived from the procedural look.
- * Shape matches spec §4.2 exactly, so the same UI and zod schema serve demo and real Claude output.
+ * The same UI and Zod schema serve both demo and live analysis output.
  */
 export function analyzeLook(look: Look, meta: DemoMeta = {}): AnalyzeResult {
   const garment = GARMENT_OPTIONS.find((g) => g.value === look.garment) ?? GARMENT_OPTIONS[0];

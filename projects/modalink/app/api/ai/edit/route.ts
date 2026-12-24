@@ -1,9 +1,8 @@
 import { handle, parseJson, requireOwnedWork } from "@/lib/api";
 import { lookOf } from "@/lib/ai/base-look";
-import { translateToEnglish } from "@/lib/ai/claude";
-import { MODELS } from "@/lib/ai/config";
+import { translateToEnglish } from "@/lib/ai/gemini";
 import { demoEdit, demoTranslate } from "@/lib/ai/demo";
-import { generateImage, uploadToFal } from "@/lib/ai/fal";
+import { generateImage } from "@/lib/ai/replicate";
 import { editPrompt } from "@/lib/ai/prompts";
 import { loadOwnVersion, runAiJob, saveGeneratedVersion } from "@/lib/ai/run";
 import { getRepo } from "@/lib/data";
@@ -31,8 +30,7 @@ export const POST = handle(async (req: Request) => {
     }
     const instructionEn = await translateToEnglish(input.instruction_uz);
     const promptEn = editPrompt(instructionEn);
-    const [baseUrl, markedUrl] = await Promise.all([uploadToFal(basePng), uploadToFal(marked)]);
-    const { png, model } = await generateImage(MODELS.edit, promptEn, [baseUrl, markedUrl]);
+    const { png, model } = await generateImage(promptEn, [basePng, marked]);
     const v = await saveGeneratedVersion({ profile, work, png, kind: "edit", parentId: base.id, promptUz: input.instruction_uz, promptEn, params: {}, model, maskPng: mask });
     return { value: v, model };
   });

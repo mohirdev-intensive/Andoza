@@ -1,8 +1,7 @@
 import { handle, parseJson, requireOwnedWork } from "@/lib/api";
-import { translateToEnglish } from "@/lib/ai/claude";
-import { MODELS } from "@/lib/ai/config";
+import { translateToEnglish } from "@/lib/ai/gemini";
 import { demoRender, demoTranslate } from "@/lib/ai/demo";
-import { generateImage, uploadToFal } from "@/lib/ai/fal";
+import { generateImage } from "@/lib/ai/replicate";
 import { renderPrompt } from "@/lib/ai/prompts";
 import { loadOwnVersion, runAiJob, saveGeneratedVersion } from "@/lib/ai/run";
 import { getRepo } from "@/lib/data";
@@ -33,8 +32,7 @@ export const POST = handle(async (req: Request) => {
     }
     const descriptionEn = await translateToEnglish(input.description_uz);
     const promptEn = renderPrompt({ garment: garmentEn, description: descriptionEn, style: styleEn });
-    const sketchUrl = await uploadToFal(sketchPng);
-    const { png, model } = await generateImage(MODELS.render, promptEn, [sketchUrl]);
+    const { png, model } = await generateImage(promptEn, [sketchPng]);
     const v = await saveGeneratedVersion({
       profile, work, png, kind: "render", parentId: sketch.id, promptUz: input.description_uz || null, promptEn,
       params: { style: input.style, garment_type: input.garment_type }, model,

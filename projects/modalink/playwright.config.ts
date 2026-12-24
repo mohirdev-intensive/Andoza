@@ -14,8 +14,8 @@ const env = {
   NEXT_PUBLIC_SUPABASE_ANON_KEY: "",
   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "",
   SUPABASE_SERVICE_ROLE_KEY: "", // never let the e2e run touch a real project from .env.local
-  ANTHROPIC_API_KEY: "",
-  FAL_KEY: "",
+  GEMINI_API_KEY: "",
+  REPLICATE_API_TOKEN: "",
   LOCAL_SESSION_SECRET: "e2e-local-session-secret-0123456789",
 };
 

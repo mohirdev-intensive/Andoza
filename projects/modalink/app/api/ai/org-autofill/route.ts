@@ -1,5 +1,5 @@
 import { ApiError, handle, parseJson, requireRole } from "@/lib/api";
-import { orgAutofill } from "@/lib/ai/claude";
+import { orgAutofill } from "@/lib/ai/gemini";
 import { MODELS } from "@/lib/ai/config";
 import { demoOrgAutofill } from "@/lib/ai/demo";
 import { runAiJob } from "@/lib/ai/run";
@@ -20,7 +20,7 @@ export const POST = handle(async (req: Request) => {
         if (!input.text) throw new ApiError("validation", "Saytni o'qib bo'lmadi. Qisqa tavsif yozing.");
       }
     }
-    return { value: await orgAutofill({ siteText, text: input.text }), model: MODELS.claude };
+    return { value: await orgAutofill({ siteText, text: input.text }), model: MODELS.gemini };
   });
   return Response.json(value);
 });

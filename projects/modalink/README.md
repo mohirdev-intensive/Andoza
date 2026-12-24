@@ -20,8 +20,8 @@ npm run dev           # http://localhost:3000
 ## Haqiqiy kalitlar bilan
 
 1. `.env.example` ni `.env.local` ga nusxalang va o'zingiz to'ldiring (kalitlarni hech kimga yubormang):
-   - `ANTHROPIC_API_KEY` — console.anthropic.com
-   - `FAL_KEY` — fal.ai/dashboard/keys
+   - `GEMINI_API_KEY` — Google AI Studio, tarjima va rasm tahlili uchun.
+   - `REPLICATE_API_TOKEN` — Replicate API Tokens, Nano Banana 2 renderi uchun. Jonli renderdan oldin sinov krediti yoki billing holatini tekshiring.
    - `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` — Supabase loyihasi → Settings → API
    - `LOCAL_SESSION_SECRET` — istalgan uzun tasodifiy satr (lokal sessiya cookie imzosi)
    - `DEMO_MODE=false`
@@ -30,7 +30,7 @@ npm run dev           # http://localhost:3000
    Auth → Providers: Email (magic link) va Google'ni yoqing; Redirect URL: `http://localhost:3000/auth/callback`.
 3. Embedding funksiyasi: `supabase functions deploy embed` (Supabase CLI).
 4. `npm run seed` — Studio + platforma seed (5 biznes, 6 taklif, 9 javob, tanlov, xonalar, yarmarka) Supabase'ga yoziladi.
-5. Haqiqiy kalitlar bilan smoke test: bitta brief → moslar → javob → solishtirish zanjirini qo'lda o'tkazing.
+5. Avval test akkaunti va sintetik eskiz bilan Studio’ni tekshiring. O‘zbekcha tavsif kiriting, bitta render yarating va sahifani qayta ochib saqlangan natijani tekshiring. Jonli render uchun Replicate’da bepul sinov yoki kelishilgan budjet kerak.
 
 ## Tekshiruvlar
 

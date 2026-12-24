@@ -1,9 +1,8 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
 import { ApiError } from "@/lib/api-error";
-import { MODELS } from "@/lib/ai/config";
 import { demoDelay } from "@/lib/ai/demo";
-import { generateImage, uploadToFal } from "@/lib/ai/fal";
+import { generateImage } from "@/lib/ai/replicate";
 import { runAiJob, saveGeneratedVersion } from "@/lib/ai/run";
 import { sendMessage } from "@/lib/chat";
 import { getRepo } from "@/lib/data";
@@ -51,9 +50,8 @@ export async function mixWorks(viewer: Profile, room: Conversation, workIds: [st
       const look = blendLooks(ca.look ?? DEMO_LOOK, cb.look ?? { ...DEMO_LOOK, colors: ["#1F4E9C"], pattern: "adras" }, variant);
       return { value: { png: await lookPng(look), look, model: "demo" }, model: "demo" };
     }
-    const [ua, ub] = variant % 2 === 0 ? [ca.png, cb.png] : [cb.png, ca.png];
-    const urls = await Promise.all([uploadToFal(ua), uploadToFal(ub)]);
-    const { png, model } = await generateImage(MODELS.render, MIX_PROMPT, urls);
+    const images = variant % 2 === 0 ? [ca.png, cb.png] : [cb.png, ca.png];
+    const { png, model } = await generateImage(MIX_PROMPT, images);
     return { value: { png, look: null, model }, model };
   });
   // Both sources are published, so the blend lives on the public path (like poll images, decisions #32).

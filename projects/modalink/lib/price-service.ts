@@ -1,5 +1,5 @@
 import "server-only";
-import { suggestPrice } from "@/lib/ai/claude";
+import { suggestPrice } from "@/lib/ai/gemini";
 import { demoDelay } from "@/lib/ai/demo";
 import { runAiJob } from "@/lib/ai/run";
 import { getRepo } from "@/lib/data";

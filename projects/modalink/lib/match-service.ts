@@ -1,5 +1,5 @@
 import "server-only";
-import { explainMatches } from "@/lib/ai/claude";
+import { explainMatches } from "@/lib/ai/gemini";
 import { isDemoMode, MODELS } from "@/lib/ai/config";
 import { demoExplainMatches } from "@/lib/ai/demo";
 import { embedText } from "@/lib/ai/embed";
@@ -38,7 +38,7 @@ export async function explain(profile: Profile | null, queryText: string, keywor
   if (!items) {
     try {
       const run = async (demo: boolean) =>
-        demo ? { value: await demoExplainMatches(keywordsEn, cands, audience), model: "demo" } : { value: await explainMatches(queryText, cands, audience), model: MODELS.claude };
+        demo ? { value: await demoExplainMatches(keywordsEn, cands, audience), model: "demo" } : { value: await explainMatches(queryText, cands, audience), model: MODELS.gemini };
       items = profile ? (await runAiJob({ profile, work: null, task: "match", cost: 1 }, run)).value : (await run(isDemoMode())).value;
       explainCache.set(key, items);
     } catch (e) {
@@ -49,7 +49,7 @@ export async function explain(profile: Profile | null, queryText: string, keywor
   return new Map(items.map((i) => [i.id, i]));
 }
 
-/** Designers for a brief or query: vector/lexical candidates → aggregate → percent → Claude reasons for the top N. */
+/** Designers for a brief or query: vector/lexical candidates → aggregate → percent → AI reasons for the top N. */
 export async function matchDesigners(args: {
   profile: Profile | null;
   queryText: string;

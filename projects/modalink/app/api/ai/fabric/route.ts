@@ -1,8 +1,7 @@
 import { ApiError, handle, parseJson, requireOwnedWork } from "@/lib/api";
 import { lookOf } from "@/lib/ai/base-look";
-import { MODELS } from "@/lib/ai/config";
 import { demoFabric } from "@/lib/ai/demo";
-import { generateImage, uploadToFal } from "@/lib/ai/fal";
+import { generateImage } from "@/lib/ai/replicate";
 import { fabricNamedPrompt, fabricPrompt } from "@/lib/ai/prompts";
 import { loadOwnVersion, runAiJob, saveGeneratedVersion } from "@/lib/ai/run";
 import { getRepo } from "@/lib/data";
@@ -29,10 +28,9 @@ export const POST = handle(async (req: Request) => {
       const v = await saveGeneratedVersion({ profile, work, png, kind: "fabric", parentId: base.id, promptUz: label, promptEn: null, params: { look, fabric: label }, model: "demo" });
       return { value: v, model: "demo" };
     }
-    const baseUrl = await uploadToFal(basePng);
     const res = print
-      ? await generateImage(MODELS.fabric, fabricPrompt(), [baseUrl, await uploadToFal(print)])
-      : await generateImage(MODELS.fabric, fabricNamedPrompt(fabric?.en ?? input.fabric ?? "linen"), [baseUrl]);
+      ? await generateImage(fabricPrompt(), [basePng, print])
+      : await generateImage(fabricNamedPrompt(fabric?.en ?? input.fabric ?? "linen"), [basePng]);
     const v = await saveGeneratedVersion({
       profile, work, png: res.png, kind: "fabric", parentId: base.id, promptUz: label, promptEn: print ? fabricPrompt() : fabricNamedPrompt(fabric?.en ?? ""),
       params: { fabric: label }, model: res.model,

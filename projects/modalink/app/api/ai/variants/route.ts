@@ -1,8 +1,7 @@
 import { ApiError, handle, parseJson, requireOwnedWork } from "@/lib/api";
 import { lookOf } from "@/lib/ai/base-look";
-import { MODELS } from "@/lib/ai/config";
 import { demoDelay, demoVariant } from "@/lib/ai/demo";
-import { generateImage, uploadToFal } from "@/lib/ai/fal";
+import { generateImage } from "@/lib/ai/replicate";
 import { variantPrompt } from "@/lib/ai/prompts";
 import { loadOwnVersion, runAiJob, saveGeneratedVersion } from "@/lib/ai/run";
 import { toVersionDTOs } from "@/lib/data/dto";
@@ -30,8 +29,7 @@ export const POST = handle(async (req: Request) => {
       }
       return { value: out, model: "demo" };
     }
-    const baseUrl = await uploadToFal(basePng);
-    const settled = await Promise.allSettled(input.palettes.map((pal) => generateImage(MODELS.variants, variantPrompt(pal), [baseUrl])));
+    const settled = await Promise.allSettled(input.palettes.map((pal) => generateImage(variantPrompt(pal), [basePng])));
     const ok = settled.flatMap((r, i) => (r.status === "fulfilled" ? [{ ...r.value, pal: input.palettes[i] }] : []));
     if (!ok.length) {
       const first = settled.find((r) => r.status === "rejected") as PromiseRejectedResult | undefined;

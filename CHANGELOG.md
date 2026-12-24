@@ -2,6 +2,12 @@
 
 Notable changes to this project. Newest first. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions: [SemVer](https://semver.org/).
 
+## 2026-12-24 — Switch AI providers for the upcoming release
+
+### Changed
+
+- Use Google Gemini 3.5 Flash-Lite for translation and analysis and Replicate Nano Banana 2 for Studio image generation.
+
 ## 2026-12-22 — Include application code in Andoza clones (0.2.1)
 
 ### Fixed

@@ -4,7 +4,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 
 const dir = path.join(process.argv[2] ?? ".next", "static");
-const needles = [/FAL_KEY/, /ANTHROPIC_API_KEY/, /SUPABASE_SERVICE_ROLE_KEY/, /sk-ant-[a-zA-Z0-9_-]{10,}/];
+const needles = [/GEMINI_API_KEY/, /REPLICATE_API_TOKEN/, /SUPABASE_SERVICE_ROLE_KEY/, /AIza[\w-]{35}/, /r8_[a-zA-Z0-9]{37}/];
 const hits = [];
 (function walk(d) {
   for (const f of readdirSync(d)) {

@@ -121,7 +121,7 @@ export async function dominantHex(png: Buffer): Promise<string> {
 /** Rasterise an SVG to PNG (DEMO_MODE procedural art). Not available on Workers (no SVG rasteriser). */
 export async function svgToPng(svg: string): Promise<Buffer> {
   if (onWorkers()) {
-    throw new ApiError("ai_failed", "Demo rasmlari Cloudflare'da chizilmaydi: FAL_KEY bilan haqiqiy AI'ni yoqing yoki DEMO_MODE'ni Node serverda ishlating.");
+    throw new ApiError("ai_failed", "Demo rasmlari Cloudflare'da chizilmaydi. DEMO_MODE'ni Node serverda sinab ko'ring.");
   }
   return (await sharpLib())(Buffer.from(svg)).png({ compressionLevel: 8 }).toBuffer();
 }

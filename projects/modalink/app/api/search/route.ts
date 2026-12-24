@@ -1,6 +1,6 @@
 import { colorFamily, type ColorFamily } from "@/lib/color-family";
 import { ApiError, handle, parseJson } from "@/lib/api";
-import { parseSearchQuery } from "@/lib/ai/claude";
+import { parseSearchQuery } from "@/lib/ai/gemini";
 import { isDemoMode, MODELS } from "@/lib/ai/config";
 import { demoSearchParse } from "@/lib/ai/demo";
 import { embedText } from "@/lib/ai/embed";
@@ -35,7 +35,7 @@ async function forMeKeywords(p: Profile | null): Promise<string[]> {
 }
 
 /**
- * POST /api/search — Katalog (spec §4.2, §7): Uzbek query → Claude JSON → embedding → match_works;
+ * POST /api/search — Katalog (spec §4.2, §7): Uzbek query → Gemini JSON → embedding → match_works;
  * top-12 results carry a percent and a "nega mos" reason; `mode: designers` groups by designer.
  */
 export const POST = handle(async (req: Request) => {
@@ -65,7 +65,7 @@ export const POST = handle(async (req: Request) => {
       } else {
         try {
           parsed = await parseSearchQuery(query_uz);
-          model = MODELS.claude;
+          model = MODELS.gemini;
         } catch (e) {
           error = e instanceof Error ? e.message : String(e); // search never breaks: offline parser
           parsed = demoSearchParse(query_uz);

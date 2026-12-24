@@ -2,7 +2,7 @@
  * Designer matching (platform spec §5.1). Pure functions, unit-tested.
  *   designer_score = 0.6 × max(sim) + 0.25 × mean(top-3 sim) + 0.15 × open_to_bonus
  *   percent        = round(55 + 45 × normalized_score)          → 55..100
- *   Claude score_adj ∈ [-10, +5] is applied after, then clamped to 55..100.
+ *   The AI score adjustment ∈ [-10, +5] is applied after, then clamped to 55..100.
  * normalized_score: designer_score is already in [0, 1] (cosine / lexical similarities are),
  * so it is clamped, not min-max scaled — a weak best candidate must not show 100% (decisions #23).
  */

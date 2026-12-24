@@ -15,4 +15,41 @@
 | 2026-12-23 | Codex / GPT-6 | 4 | 0.00 | unknown | unknown | `holat` buyrug‘i, bitta jurnallangan so‘rov. |
 | 2026-12-23 | Codex / GPT-6 | 4 | 0.02 | unknown | unknown | Birinchi va oxirgi jurnallangan so‘rov oralig‘i 1 daqiqa. Lokal demo serverini ishga tushirish. |
 
-**Jami:** 0.30 soat ma’lum · tokenlar unknown · narx unknown
+| 2026-12-23 | Codex / GPT-6 | 4 | 0.00 | unknown | unknown | Bitta jurnallangan so‘rov. Git tuzilmasi va Vercel ulanishi tekshiruvi. |
+| 2026-12-23 | Codex / GPT-6 | 4 | 0.00 | unknown | unknown | Bitta jurnallangan so‘rov. Vercel build papkasi yangilandi va GitHub App ruxsati tekshirildi. |
+
+| 2026-12-23 | Codex / GPT-6 | 4 | unknown | unknown | Vercel rollback to‘xtatildi. Git ildizi va remote manzili tekshirildi. |
+
+| 2026-12-23 | Codex / GPT-6 | 4 | 0.00 | unknown | unknown | Bitta jurnallangan so‘rov. Avvalgi ichki repo va submodule variantlari tekshirildi. |
+
+| 2026-12-24 | Codex / GPT-6 | 4 | 0.00 | unknown | unknown | Bitta jurnallangan so‘rov. GitHub tashkiloti ruxsati va deploy variantlari tekshirildi. |
+
+| 2026-12-24 | Codex / GPT-6 | 4 | 0.05 | unknown | unknown | Birinchi va oxirgi jurnallangan so‘rov oralig‘i 3 daqiqa. CLI orqali deploy variantlari tekshirildi. |
+
+| 2026-12-24 | Codex / GPT-6 | 4 | 0.05 | unknown | unknown | Oxirgi jurnallangan so‘rovgacha qo‘shimcha 3 daqiqa. Andoza Vercel preview deployi. |
+
+| 2026-12-24 | Codex / GPT-6 | 4 | 0.15 | unknown | unknown | Oxirgi ikki jurnallangan so‘rov oralig‘i 9 daqiqa. Pushdan keyingi deploy tartibi tushuntirildi. |
+
+| 2026-12-24 | Codex / GPT-6 | 4 | 0.08 | unknown | unknown | Oxirgi ikki jurnallangan so‘rov oralig‘i 5 daqiqa. AI kodini va muhit sozlamalarini tekshirish. |
+
+| 2026-12-24 | Codex / GPT-6 | 4 | unknown | unknown | unknown | So‘rovlar orasida tanaffus bor. fal.ai balans xatosi, Gemini va Replicate shartlari tekshirildi. |
+
+| 2026-12-24 | Codex / GPT-6 | 4 | unknown | unknown | unknown | Replicate plugin katalogi va token yo‘riqnomasi tekshirildi. |
+
+| 2026-12-24 | Codex / GPT-6 | 4 | 0.00 | unknown | unknown | Bitta jurnallangan so‘rov. Replicate tokeni modelni ishga tushirmasdan tekshirildi. |
+
+| 2026-12-24 | Codex / GPT-6 | 4 | 0.33 | unknown | unknown | Ikki so‘rov orasidagi 20 daqiqa. AI adapterlari, Gemini sinovi va Replicate billing tekshiruvi. |
+
+| 2026-12-24 | Codex / GPT-6 | 4 | 0.00 | unknown | unknown | Bitta jurnallangan so‘rov. Replicate Billing menyusi bo‘yicha yordam. |
+
+| 2026-12-24 | Codex / GPT-6 | 4 | 0.00 | unknown | unknown | Bitta jurnallangan so‘rov. Lokal skrinshot ko‘rildi va Billing yo‘li tushuntirildi. |
+
+| 2026-12-24 | Codex / GPT-6 | 4 | 0.00 | unknown | unknown | Bitta jurnallangan so‘rov. Replicate Billing skrinshoti tekshirildi. |
+
+| 2026-12-24 | Codex / GPT-6 | 4 | 0.00 | unknown | unknown | Bitta jurnallangan so‘rov. Lokal dizayner akkauntida xarajatsiz demo render yaratildi. |
+
+| 2026-12-25 | Codex / GPT-6 | 4 | 0.00 | unknown | unknown | Bitta jurnallangan so‘rov. ModaLink holati tekshirildi. |
+
+| 2026-12-25 | Codex / GPT-6 | 4 | 0.10 | unknown | unknown | Bugungi jurnaldagi ikki so‘rov oralig‘i 6 daqiqa. Git commit, Gemini tarjimasi va Replicate kirishi tekshirildi. |
+
+**Jami:** 1.06 soat ma’lum · tokenlar unknown · narx unknown

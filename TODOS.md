@@ -1,9 +1,13 @@
 ## Now
 Phase 4, local milestone 0.2.1. Andoza tracks the application directly under `projects/modalink/`.
-Catalog search → portfolio → direct chat and sketch → still AI render passed in demo mode. The local demo is running at `http://127.0.0.1:3000`.
-Next, confirm the staging environment and AI test limit, then verify real search, chat, and AI rendering before public release.
+Gemini translation passed through the local app, and prior live analysis and demo sketch-to-render checks passed. Replicate account and model access returned HTTP 200, and no-cost prediction access remains unconfirmed. Finish designer acceptance before business acceptance.
+Vercel CLI built a protected preview from Andoza commit `6fe932d` with Supabase variables. Preview acceptance and GitHub App access for automatic deployments are pending.
 
 ## Open
+- [ ] Confirm Replicate trial access for an image-to-image model and verify a designer sketch-to-render
+- [ ] Complete the designer acceptance checks before starting the business acceptance checks
+- [ ] Verify the protected Vercel preview using an authorized Vercel account and staging configuration
+- [ ] Grant the Vercel GitHub App access to `mohirdev-intensive/Andoza`, connect the existing Vercel project to `main`, and verify a deployment from Andoza
 - [ ] Confirm the staging environment and complete first-release acceptance checks
 
 ## Phases

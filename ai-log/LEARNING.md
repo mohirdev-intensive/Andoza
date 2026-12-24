@@ -14,6 +14,60 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-25 — Bitta AI xizmatini lokalda sinash
+
+- **Faza / stage:** 4, jonli AI sinovi.
+- **Qaror / vaziyat:** Lokal server Gemini’ga ulanadi. Replicate tokeni va Supabase sozlamalari shu jarayon uchun bo‘sh berildi.
+- **Nega:** Ilova orqali jonli tarjimani tekshirish mumkin. Rasm yaratish so‘rovi Replicate’ga yetib bormaydi va test profili lokal omborda saqlanadi.
+- **Muqobil:** Demo rejimi barcha AI amallari uchun tayyor javob qaytaradi. Replicate’ni kredit yoki budjet tasdiqlangach alohida sinash mumkin.
+- **Tekshiruv savoli:** Nega `/api/health` javobidagi `demo:false` ikkala AI provayder ham ishlashini anglatmaydi?
+- **Holat:** needs review
+
+## 2026-12-24 — Replicate prediction va billing
+
+- **Faza / stage:** 4, dizaynerning jonli AI sinovi.
+- **Qaror / vaziyat:** Bitta rasm uchun Replicate’da bitta prediction yaratiladi. U davom etayotganida ilova o‘sha ID bo‘yicha holatini o‘qiydi.
+- **Nega:** Sekin javob kelganida ikkinchi yaratish so‘rovini yuborish yana bitta pullik ishni boshlab yuborishi mumkin.
+- **Muqobil:** Provider tayyor bo‘lganda webhook yuborishi mumkin. Synchronous render oqimi uchun mavjud prediction holatini so‘rab turish yetarli.
+- **Tekshiruv savoli:** Token muvaffaqiyatli tekshirilgani nega tanlangan modelda bepul render qilishni kafolatlamaydi?
+- **Holat:** needs review
+
+## 2026-12-24 — Dizayner renderida ikki AI xizmati
+
+- **Faza / stage:** 4, dizaynerning jonli AI sinovi.
+- **Qaror / vaziyat:** Claude tavsifni inglizchaga tarjima qiladi va dizayn tahlilini bajaradi. fal.ai eskizdan tasvir yaratadi. Har bir xizmat uchun serverda alohida kalit kerak.
+- **Nega:** Render ketma-ketligi avval matnni tayyorlaydi, keyin eskiz va tayyor promptni rasm modeliga uzatadi.
+- **Muqobil:** `DEMO_MODE=true` offline oqimni sinaydi. Jonli model chiqishi va tashqi hisobga ulanishni haqiqiy kalitlar bilan tekshirish kerak.
+- **Tekshiruv savoli:** Claude kaliti bo‘lsa-yu fal.ai kaliti bo‘lmasa, tasvirgacha bo‘lgan oqim qayerda to‘xtaydi?
+- **Holat:** needs review
+
+## 2026-12-24 — Vercel CLI preview va production
+
+- **Faza / stage:** 4, deploy sinovi.
+- **Qaror / vaziyat:** Andoza commitidagi Git kuzatadigan ilova fayllaridan toza nusxa oldim va mavjud Vercel loyihasiga `preview` sifatida yubordim.
+- **Nega:** `git archive` lokal `.env` va build fayllarini kiritmaydi, preview esa production domenini o‘zgartirmasdan buildni tekshirishga imkon beradi.
+- **Muqobil:** GitHub App orqali avtomatik deploy tashkilot tasdig‘idan keyin ishlatilishi mumkin.
+- **Tekshiruv savoli:** Nega Vercel’da build `Ready` bo‘lsa ham, preview health so‘rovi `302` qaytarishi mumkin?
+- **Holat:** needs review
+
+## 2026-12-23 — Ichki Git repo va submodule
+
+- **Faza / stage:** 4, Git tuzilmasi.
+- **Qaror / vaziyat:** Avval `projects/modalink` o‘z Git tarixi va remote manziliga ega lokal checkout bo‘lgan. Bitta Andoza kloniga ilova kodini qo‘shish uchun keyin fayllar asosiy repoga import qilingan.
+- **Nega:** Alohida checkoutni asosiy repo kloni olib kelmaydi. Submodule ishlatilsa, asosiy repo ichki repo commitini ko‘rsatadi va uni alohida yuklab olish mumkin.
+- **Muqobil:** Bitta repoda kodni bevosita kuzatish klonlash va deploy manbasini boshqarishni soddalashtiradi.
+- **Tekshiruv savoli:** ModaLink’ning yangi commitini push qilgandan keyin Andoza submodule orqali o‘sha commitni ko‘rishi uchun qayerda commit qilish kerak?
+- **Holat:** needs review
+
+## 2026-12-23 — Vercel loyihasi va Git manbasi
+
+- **Faza / stage:** 4, Vercel manbasini almashtirish.
+- **Qaror / vaziyat:** Vercel loyihasi saqlandi, build papkasi `projects/modalink`ga o‘zgartirildi, GitHub App ruxsati kutilmoqda.
+- **Nega:** Repo ulanishi keyingi build manbasini belgilaydi. Git manbasi uzilganda oxirgi production deploy Vercelda `READY` holatida qoldi.
+- **Muqobil:** Yangi Vercel loyiha ochilsa, production domeni va deploy sozlamalarini ko‘chirish kerak bo‘ladi.
+- **Tekshiruv savoli:** Vercel repoga kirish huquqini qayerdan oladi va `Root Directory` nima uchun kerak?
+- **Holat:** needs review
+
 ## 2026-12-21 — Brauzer sinovini alohida demo nusxada bajarish
 
 - **Faza / stage:** 1, mavjud ModaLink kodini tekshirish.

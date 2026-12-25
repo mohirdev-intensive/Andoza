@@ -15,7 +15,7 @@ async function shoot(page: Page, name: string) {
   await page.screenshot({ path: `${DIR}/${name}-1440.png`, fullPage: true });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.waitForTimeout(600);
-  await page.screenshot({ path: `${DIR}/${name}-390.png`, fullPage: true });
+  await page.screenshot({ path: `${DIR}/${name}-390.png` });
   await page.setViewportSize({ width: 1440, height: 900 });
 }
 
@@ -51,7 +51,7 @@ test("new designer opens the shared dashboard, uploads, edits and publishes with
   await page.getByRole("button", { name: "Profilni saqlash" }).click();
   const home = page.getByTestId("home-designer");
   await expect(home.getByRole("heading", { name: /Hali qoralama/ })).toBeVisible();
-  await expect(home.getByText("Portfolio hali bo‘sh")).toBeVisible();
+  await expect(home.getByRole("heading", { name: "Portfolio hali bo‘sh" })).toBeVisible();
   await expect(page).toHaveURL(/\/$/);
   await home.getByRole("link", { name: "Ish yuklash" }).click();
   await page.getByLabel("Ish nomi").fill("Qo‘lda yuklangan atlas");
@@ -68,7 +68,7 @@ test("new designer opens the shared dashboard, uploads, edits and publishes with
   await page.goto("/");
   await expect(home.getByRole("link", { name: /Yozgi atlas portfoliosi/ })).toBeVisible();
 
-  const guest = await browser.newPage();
+  const guest = await browser.newPage({ baseURL: new URL(page.url()).origin });
   try {
     await guest.goto(`/d/${handle}?tab=ishlar`);
     await expect(guest.getByRole("link", { name: /Yozgi atlas portfoliosi/ }).first()).toBeVisible();
@@ -87,9 +87,51 @@ test("new designer opens the shared dashboard, uploads, edits and publishes with
   await page.reload();
   await expect(home.getByRole("link", { name: "Davom etish" })).toHaveAttribute("href", `/studio/${work.id}`);
   await page.setViewportSize({ width: 390, height: 844 });
+  await expect(home.getByRole("link", { name: /Portfolio Nashr etilgan ishlar/ })).toHaveAttribute("href", `/d/${handle}?tab=ishlar`);
   await page.getByRole("button", { name: "Yana", exact: true }).click();
   await expect(page.getByRole("dialog").getByRole("link", { name: "Hamjamiyat" })).toBeVisible();
   await expect(page.getByRole("dialog").getByRole("link", { name: "Takliflar" })).toBeVisible();
+});
+
+test("designer dashboard opens the unread inbox and the updated application", async ({ page, browser, baseURL }) => {
+  const business = await browser.newPage({ baseURL });
+  try {
+    await signIn(page, "otabek-s@seed.modalink.local", "designer", "/");
+    const designer = await page.request.get("/api/page-data/designer?handle=otabek-s");
+    await expect(designer).toBeOK();
+    const { data: { profile } } = await designer.json();
+    await signIn(business, "atlas-moda@seed.modalink.local", "business", "/takliflar");
+    const offers = await business.request.get("/api/page-data/offers");
+    await expect(offers).toBeOK();
+    const { data } = await offers.json();
+    const offer = data.offers.find((item: { type: string }) => item.type === "freelance");
+    const response = await business.request.get(`/api/page-data/offer?id=${offer.id}`);
+    await expect(response).toBeOK();
+    const { data: detail } = await response.json();
+    const reply = detail.responses.find((item: { application: { designer_id: string } }) => item.application.designer_id === profile.id);
+    const changed = await business.request.patch(`/api/applications/${reply.application.id}`, { data: { stage: "interview" } });
+    await expect(changed).toBeOK();
+
+    const opened = await business.request.post("/api/conversations", { data: { kind: "direct", to_profile_id: profile.id, text: "Birinchi xabar" } });
+    await expect(opened).toBeOK();
+    const { conversation } = await opened.json();
+    await page.reload();
+    const home = page.getByTestId("home-designer");
+    await expect(home.getByRole("link", { name: /1 ta o'qilmagan xabar/ })).toHaveAttribute("href", `/xabarlar/${conversation.id}`);
+    const message = await business.request.post(`/api/conversations/${conversation.id}/messages`, { data: { body: "Ikkinchi xabar" } });
+    await expect(message).toBeOK();
+    await page.reload();
+    await home.getByRole("link", { name: /2 ta o'qilmagan xabar/ }).click();
+    await expect(page).toHaveURL(/\/xabarlar\?filtr=oqilmagan/);
+    await expect(page.getByRole("link", { name: /O'qilmaganlar/ })).toHaveAttribute("aria-current", "page");
+    await expect(page.getByRole("list", { name: "Suhbatlar" }).getByRole("link")).toHaveCount(1);
+    await page.goto("/");
+    await home.getByRole("link", { name: /Arizada yangilik/ }).click();
+    await expect(page).toHaveURL(new RegExp(`/takliflar/${offer.id}/?#my-application$`));
+    await expect(page.getByTestId("my-application")).toContainText("Suhbat");
+  } finally {
+    await business.close();
+  }
 });
 
 test("business home dashboard", async ({ page }) => {

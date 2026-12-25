@@ -25,11 +25,14 @@ Natija — kechiktirilgan autosave bilan ishlaydigan Playwright ssenariysi avval
 
 Maqsad — dizayner o‘z faylidan ommaviy portfolio ishini yarata oladi.
 
-- [ ] Onboarding va mavjud portfolio ichidan rasm yuklash yo‘llarini tekshirish. Hozirgi majburiy AI tahlili bog‘liqligini olib tashlash.
+- [x] Dizayner Bosh sahifasidan AI’siz rasm yuklash va nashr qilish yo‘lini ulash. Profil tugagach odatiy yo‘nalish Bosh sahifa.
 - [ ] Qo‘lda to‘ldiriladigan minimal maydonlar va nashr oqimini kelishish. Mavjud loyiha sahifalarida yuklash, tahrirlash, muqova va nashrni ulash.
-- [ ] Egasi va boshqa foydalanuvchi uchun ruxsatlarni tekshirish. Eski portfolio ishlarini ham ochib ko‘rish.
+- [x] Lokal testda ish egasining nashr va tahririni, boshqa foydalanuvchining tahriri rad etilishini, ommaviy portfolio va katalog ko‘rinishini tekshirish.
+- [ ] Staging’da upload, tahrir, nashr va eski portfolio ishlarini qayta tekshirish.
 
 Qabul mezoni — AI kalitlari berilmagan va `DEMO_MODE=false` bo‘lgan test muhitida dizayner o‘z rasmini yuklaydi, nom va tavsifini tahrirlaydi, nashr qiladi. Boshqa test akkaunti natijani portfolio va katalogdan ochadi.
+
+Lokal natija — AI kalitlari bo‘sh va `DEMO_MODE=false` bo‘lgan muhitda nashr, tahrir, ommaviy ish va katalog tekshirildi. Bir xil yuklash IDsi bilan takroriy so‘rov o‘sha ishni qaytardi. Ishga bir nechta rasm qo‘shish va alohida muqova tanlash [ochiq](OPEN_QUESTIONS.md).
 
 ## Stage 4 — Katalog va shaxsiy xabar · 0.4.0
 

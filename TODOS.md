@@ -1,14 +1,13 @@
 ## Now
 Phase 4, local milestone 0.2.1. The `hamjamiyat` branch removes header search from Home and Studio and will hold the Community design and build before merging into `main`.
-Community design is paused and checkpoint `7d16872` is on `origin/hamjamiyat`. On return, agree on visual direction before drafting another layout, and verify the designer Home and portfolio upload flow.
+Community design is paused pending a visual direction. The verified designer Home and manual portfolio publishing are part of the local checkpoint. Confirm the remaining portfolio format and gallery choices before the Stage 3 release.
 The protected Vercel preview and GitHub App access remain pending for staging acceptance. Live render and the new AI features are scheduled after core acceptance.
 
 ## Open
 
-- [ ] Verify the agreed dashboard routing, latest draft, activity links, and empty states when implemented
 - [ ] Review Gmail code delivery for ModaLink password recovery and define account linking and the existing-account transition before implementation
 - [ ] Confirm the minimum fields and upload limits for manual portfolio publishing
-- [ ] Verify upload, edit, publish, and public viewing without AI keys
+- [ ] Repeat dashboard routing and manual portfolio acceptance on staging without AI keys
 - [ ] Verify the core catalog, direct chat, profile, organization, and offer flows without AI keys
 - [ ] Define the contents of the private business workspace
 - [ ] Define acceptance scenarios for community, fairs, contests, media chat, and collaboration

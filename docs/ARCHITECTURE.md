@@ -18,7 +18,7 @@ Portfolio natijalari ommaga chiqarilgan ishlardan olinadi. Chat yozuvlari suhbat
 
 ### Amaldagi kod va maqsad orasidagi farq
 
-Onboarding yuklangan rasmni nashr qilishdan avval `analyzeWork` chaqiradi. Ishni nashr qilish yo‘li ham teglar bo‘lmasa tahlilga murojaat qiladi. Stage 3 da qo‘lda kiritilgan ma’lumot bilan nashr qilish yo‘li ushbu bog‘liqlikdan ozod qilinadi. [Onboarding kodi](../projects/modalink/lib/onboarding.ts) · [Nashr qilish yo‘li](../projects/modalink/app/api/works/%5Bid%5D/publish/route.ts)
+«Ish yuklash» Bosh sahifadan qo‘lda nashr qilish formasini ochadi. `POST /api/works/upload` rasmni tekshiradi, muqova versiyasini saqlaydi va ishni shundan keyin nashr qiladi. Bir xil yuklash IDsi qayta yuborilsa, mavjud ishga qaytadi. `PATCH` orqali ish egasi nom va tavsifni tahrirlaydi. Avvalgi AI tahlili yo‘li `/profil/ishlar` orqali alohida ishlatiladi. [Qo‘lda yuklash API’si](../projects/modalink/app/api/works/upload/route.ts) · [Avvalgi tahlil oqimi](../projects/modalink/lib/onboarding.ts)
 
 ## Keyingi AI ulanishlari
 

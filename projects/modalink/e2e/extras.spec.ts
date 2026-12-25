@@ -73,6 +73,7 @@ test("extras: AI price advice for a service", async ({ page }) => {
 test("extras: Katalog colour filter, view counting, server PDF portfolio", async ({ page, request }) => {
   const errors = guard(page);
   await page.goto("/katalog");
+  await page.getByRole("button", { name: "Filtrlar", exact: true }).click();
   await page.getByRole("button", { name: "Rang" }).click();
   const rang = page.getByRole("group", { name: "Rang" });
   await expect(rang.getByRole("button", { name: "Ko'k" })).toBeVisible();

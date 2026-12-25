@@ -3,6 +3,7 @@
 One line per mistake that was corrected or gotcha that was found, plus the rule
 that prevents it next time. Newest first.
 
+- 2026-12-25 — The Katalog colour test looked for a collapsed filter. Open the same `Filtrlar` panel a user opens before selecting `Rang`; keep end-to-end selectors aligned with the visible interface.
 - 2026-12-25 — Turbopack failed before Playwright could open the app because its CSS worker could not bind a local port. Inspect the web server log before treating a Playwright startup failure as an application regression.
 - 2026-12-25 — Work on Studio rendering delayed core user journeys. Verify that users can publish their own work and complete the main collaboration flows before depending on a live AI provider.
 - 2026-12-23 — Vercel Git replacement disconnected the old repository before checking access to the new one. Verify the Vercel GitHub App can access the destination repository before switching the production source.

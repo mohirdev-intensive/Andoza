@@ -169,7 +169,11 @@ function DesignerView({ d }: { d: DesignerHome }) {
         </Card>
       </div>
 
-      <section aria-labelledby="home-portfolio" className="space-y-4">
+      <Link href={portfolio} className="flex items-center justify-between gap-3 rounded-2xl border border-line bg-white p-4 md:hidden">
+        <span><b className="serif block text-[21px]">Portfolio</b><span className="mt-1 block text-[13px] text-grey-1">{d.published.length ? "Nashr etilgan ishlar" : "Portfolio hali bo‘sh"}</span></span>
+        <ArrowRight className="size-4 shrink-0 text-violet-2" strokeWidth={SW} aria-hidden />
+      </Link>
+      <section aria-labelledby="home-portfolio" className="hidden space-y-4 md:block">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 id="home-portfolio" className="serif text-[23px] sm:text-[27px]">Portfolio</h2>
           <Link href={portfolio} className="inline-flex items-center gap-1 text-[13px] font-bold text-violet-2">

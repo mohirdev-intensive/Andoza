@@ -90,4 +90,8 @@
 
 | 2026-12-25 | Codex / GPT-6 | 4 | 0.00 | unknown | unknown | Bitta jurnallangan so‘rov. Yakuniy GitHub push qayta urinildi va tasdiqlandi. |
 
+| 2026-12-25 | Codex / GPT-6 | 4 | unknown | unknown | unknown | Bosh sahifa va portfolio kodlari, Chrome hamda AI kalitlarisiz lokal sinov. So‘rovlar orasidagi tanaffus faol ish vaqtiga kiritilmadi. |
+
+| 2026-12-25 | Codex / GPT-6 | 4 | 0.00 | unknown | unknown | Bitta jurnallangan so‘rov. Yakuniy Bosh sahifa o‘zgarishlari lokal commitga saqlandi. |
+
 **Jami:** 1.06 soat ma’lum · tokenlar unknown · narx unknown

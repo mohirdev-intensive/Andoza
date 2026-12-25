@@ -7,11 +7,13 @@ Notable changes to this project. Newest first. Format: [Keep a Changelog](https:
 ### Added
 
 - Add a manual image upload and metadata editing flow for designer portfolio work.
+- Add an unread-only message view and a direct link from a dashboard update to the designer's application.
 
 ### Changed
 
 - Focus the designer Home dashboard on the latest draft, portfolio, and notifications, and open it after profile setup by default.
 - Route sign-in through profile setup when no destination is specified and add a More menu to the designer mobile navigation.
+- Show new offers in the dedicated Offers section.
 
 ## 2026-12-25 — Simplify the Home and Studio header for the upcoming release
 

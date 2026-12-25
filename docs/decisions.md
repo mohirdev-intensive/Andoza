@@ -4,6 +4,11 @@ Every decision someone could question later: a library, database, architecture,
 hosting, data format, or an approach tried and rejected. Newest first.
 Never edit an old entry: add a new one that supersedes it and say so.
 
+## 2026-12-25 — Start manual portfolio publishing with one uploaded cover
+Why: The Home design requires an upload path that works without AI or a Studio project. The existing upload format and size limits support one PNG or JPG up to 10 MB, a required title, and an optional description. A stable request ID lets retries reuse the same work.
+Rejected: Require automatic image analysis before publishing the upload.
+Revisit when: The developer confirms whether a portfolio work needs several images or a separate cover selection.
+
 ## 2026-12-25 — Pause Community design at Canvas revision 3
 Why: The developer did not approve the three explored visual directions and requested a saved branch checkpoint before pausing. Getting feedback on work remains the product goal.
 Rejected: Move the three visual concepts forward as implementation candidates. This supersedes the review step in the earlier search-free header decision.

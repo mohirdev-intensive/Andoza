@@ -14,6 +14,15 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-25 — Takroriy portfolio yuklashda bitta ishni saqlash
+
+- **Faza / stage:** 4, dizayner Bosh sahifasi va portfolio yuklash.
+- **Qaror / vaziyat:** Qo‘lda yuklashda ilova bitta so‘rov IDsi bilan rasmni va ishni bog‘laydi. Rasm va muqova yozilgach ish nashr qilinadi.
+- **Nega:** Tarmoq uzilib, foydalanuvchi qayta urinsa, server o‘sha ishga qaytadi. Tayyorlanayotgan ish katalogga chiqmaydi.
+- **Muqobil:** Har bir so‘rovga yangi ish yaratish oddiy, ammo muvaffaqiyatli yuborilgan so‘rovning javobi yo‘qolsa dublikat qoldirishi mumkin.
+- **Tekshiruv savoli:** Qayta yuborishda bir xil yuklash IDsi nimaga kerak?
+- **Holat:** needs review
+
 ## 2026-12-25 — Bir xil vazifani uch xil joylashuvda tekshirish
 
 - **Faza / stage:** 4, Hamjamiyat Canvas maketlari.

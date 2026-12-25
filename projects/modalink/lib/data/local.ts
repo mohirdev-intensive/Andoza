@@ -117,6 +117,7 @@ export const localRepo: Repo = {
 
   createWork: (ownerId, title, init = {}) =>
     write((db) => {
+      if (init.id && db.works.some((work) => work.id === init.id)) throw new Error("Work ID already exists");
       const t = now();
       const w: Work = {
         id: randomUUID(), owner_id: ownerId, slug: null, title: title || "Nomsiz ish", description: null, garment_type: null,
@@ -155,6 +156,7 @@ export const localRepo: Repo = {
 
   createVersion: (v: NewVersion) =>
     write((db) => {
+      if (v.id && db.versions.some((version) => version.id === v.id)) throw new Error("Version ID already exists");
       const row: Version = { mask_path: null, is_starred: false, ...v, id: v.id ?? randomUUID(), created_at: now() };
       db.versions.push(row);
       return row;
@@ -286,7 +288,9 @@ export const localRepo: Repo = {
       db.notifications.push(...rows.map((r) => ({ ...r, id: randomUUID(), created_at: t, read_at: null })));
       if (db.notifications.length > 5000) db.notifications = db.notifications.slice(-5000);
     }),
-  listNotifications: (userId, limit = 30) => read((db) => db.notifications.filter((n) => n.user_id === userId).sort(byNewest).slice(0, limit)),
+  listNotifications: (userId, limit = 30, unreadKind) => read((db) => db.notifications
+    .filter((n) => n.user_id === userId && (!unreadKind || (n.kind === unreadKind && !n.read_at)))
+    .sort(byNewest).slice(0, limit)),
   markNotificationsRead: (userId, ids) =>
     write((db) => {
       const t = now();

@@ -107,12 +107,12 @@ function WorkView({ work, owner, versions, more, similar, viewer, saved }: PageD
   const cover = byId.get(work.cover_version_id ?? "");
   const story = work.story_version_ids.map((id) => byId.get(id)).filter((v): v is NonNullable<typeof v> => Boolean(v));
   const tags = work.tags_uz as Tags | null;
-  const kind = workKind({ tags_uz: tags, story_version_ids: work.story_version_ids });
+  const kind = work.manual ? "Portfolio ishi" : workKind({ tags_uz: tags, story_version_ids: work.story_version_ids });
   const year = workYear({ published_at: work.published_at, created_at: work.created_at });
   const gallery = [
-    ...(cover ? [{ src: cover.image_url, label: STEP[cover.kind] ?? "Ish" }] : []),
+    ...(cover ? [{ src: cover.image_url, label: work.manual ? "Ish rasmi" : STEP[cover.kind] ?? "Ish" }] : []),
     ...story.filter((v) => v.id !== cover?.id).map((v) => ({ src: v.image_url, label: STEP[v.kind] })),
-    ...more.map((m) => ({ src: m.cover_url ?? "", label: m.title })),
+    ...(work.manual ? [] : more.map((m) => ({ src: m.cover_url ?? "", label: m.title }))),
   ].filter((g) => g.src);
   const [idx, setIdx] = useState(0);
   const cur = gallery[idx] ?? gallery[0];
@@ -132,6 +132,9 @@ function WorkView({ work, owner, versions, more, similar, viewer, saved }: PageD
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Breadcrumbs home items={[{ label: "Katalog", href: "/katalog" }, { label: "Ishlar", href: "/katalog" }, { label: `"${work.title}"` }]} />
         <div className="flex gap-2.5">
+          {work.manual && viewer && viewer.id === owner?.id && (
+            <Link href={`/profil/ishlar?usul=qolda&ish=${work.id}`} className={buttonVariants({ variant: "secondary", size: "md" })}>Ishni tahrirlash</Link>
+          )}
           <ShareButton path={typeof window === "undefined" ? "/" : window.location.pathname} />
           <SaveWork workId={work.id} initial={saved} signedIn={!!viewer} />
         </div>
@@ -192,6 +195,7 @@ function WorkView({ work, owner, versions, more, similar, viewer, saved }: PageD
             </p>
           )}
           {work.description && <p className="mt-4 max-w-[600px] text-[14.5px] leading-relaxed text-grey-1">{work.description}</p>}
+          {!work.manual && <>
           <ul className="mt-5 grid max-w-[600px] grid-cols-3 gap-4">
             <li className="flex gap-2.5">
               <Layers className="mt-0.5 size-5 shrink-0" strokeWidth={1.6} aria-hidden />
@@ -232,6 +236,7 @@ function WorkView({ work, owner, versions, more, similar, viewer, saved }: PageD
               </li>
             ))}
           </ol>
+          </>}
           {story.length > 1 && (
             <details className="mt-4 rounded-[14px] border border-line bg-white px-4 py-3">
               <summary className="cursor-pointer text-[13.5px] font-bold">Studio tarixi: {story.length} bosqich</summary>
@@ -262,10 +267,10 @@ function WorkView({ work, owner, versions, more, similar, viewer, saved }: PageD
               </Link>
               <p className="text-[12.5px] text-grey-1">{[owner.specialties?.[0], owner.city].filter(Boolean).join(" · ")}</p>
               {ready && <ReadyPill size="md" className="mt-2.5" />}
-              <div className="mt-4 grid w-full grid-cols-3 gap-1">
+              <div className={cn("mt-4 grid w-full gap-1", work.manual ? "grid-cols-2" : "grid-cols-3")}>
                 <StatTile value={owner.works} label="Ish" />
                 <StatTile value={compact(owner.follower_count)} label="Kuzatuvchi" />
-                <StatTile value={`${matchPct}%`} label="Moslik" />
+                {!work.manual && <StatTile value={`${matchPct}%`} label="Moslik" />}
               </div>
               <Link href={`/d/${owner.handle}`} className={cn(buttonVariants({ variant: "secondary", size: "md" }), "mt-4 w-full")}>
                 Profilni ko&apos;rish →
@@ -294,7 +299,7 @@ function WorkView({ work, owner, versions, more, similar, viewer, saved }: PageD
         </aside>
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-3">
+      {!work.manual && <div className="grid gap-5 lg:grid-cols-3">
         <div className="ml-card lift p-5">
           <h3 className="flex items-center gap-2 text-[18px]">
             <Eye className="size-5" strokeWidth={1.6} aria-hidden /> Konsept
@@ -356,7 +361,7 @@ function WorkView({ work, owner, versions, more, similar, viewer, saved }: PageD
             )}
           </ul>
         </AIBox>
-      </div>
+      </div>}
 
       {more.length > 0 && owner && (
         <section>

@@ -257,8 +257,10 @@ export const supabaseRepo: Repo = {
   async addNotifications(rows) {
     if (rows.length) check(await db().from("notifications").insert(rows));
   },
-  async listNotifications(userId, limit = 30) {
-    return check(await db().from("notifications").select("*").eq("user_id", userId).order("created_at", { ascending: false }).limit(limit)) as Notification[];
+  async listNotifications(userId, limit = 30, unreadKind) {
+    let query = db().from("notifications").select("*").eq("user_id", userId);
+    if (unreadKind) query = query.eq("kind", unreadKind).is("read_at", null);
+    return check(await query.order("created_at", { ascending: false }).limit(limit)) as Notification[];
   },
   async markNotificationsRead(userId, ids) {
     let q = db().from("notifications").update({ read_at: new Date().toISOString() }).eq("user_id", userId).is("read_at", null);

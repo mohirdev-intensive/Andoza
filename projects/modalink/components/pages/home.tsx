@@ -1,13 +1,13 @@
 "use client";
 /** Signed-in home dashboard ("Bosh sahifa"): designer and business variants (docs/bosh-sahifa/TUZILMA.md). */
-import { ArrowRight, Building2, Calendar, Check, Clock, Eye, Heart, LayoutGrid, MapPin, PenLine, Trophy, Upload, Users } from "lucide-react";
+import { ArrowRight, Building2, Calendar, Check, ClipboardList, Clock, LayoutGrid, MapPin, MessageCircle, PenLine, Trophy, Upload, Users } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { PageData } from "@/components/page-data";
+import { PageData, useAppRouter } from "@/components/page-data";
 import { useNewProject } from "@/components/studio/home/new-project-dialog";
 import { buttonVariants } from "@/components/ui/button-variants";
 import { EmptyState, Face, Media, Spark } from "@/components/ui/ml";
-import { formatUzs } from "@/lib/brief-parse";
+import { apiFetch } from "@/lib/api-client";
 import type { BusinessHome, DesignerHome } from "@/lib/home";
 import { OFFER_TYPE_UZ, type OfferType } from "@/lib/schemas/platform";
 import { cn, timeAgoUz } from "@/lib/utils";
@@ -19,13 +19,7 @@ const MONTHS = ["YAN", "FEV", "MAR", "APR", "MAY", "IYN", "IYL", "AVG", "SEN", "
 const WEEKDAYS = ["Yakshanba", "Dushanba", "Seshanba", "Chorshanba", "Payshanba", "Juma", "Shanba"];
 const MONTHS_LONG = ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"];
 
-function greeting(d = new Date()) {
-  const h = d.getHours();
-  return h < 5 ? "Xayrli tun" : h < 12 ? "Xayrli tong" : h < 18 ? "Xayrli kun" : "Xayrli kech";
-}
 const today = (d = new Date()) => `${WEEKDAYS[d.getDay()]}, ${d.getDate()}-${MONTHS_LONG[d.getMonth()]}`;
-const delta = (now: number, prev: number) => (prev > 0 ? `${now >= prev ? "+" : ""}${Math.round(((now - prev) / prev) * 100)}%` : now > 0 ? `+${now}` : null);
-const nf = (n: number) => n.toLocaleString("ru-RU").replace(/,/g, " ");
 
 export function HomePage() {
   return <PageData name="home">{(d) => (d.kind === "business" ? <BusinessView d={d} /> : <DesignerView d={d} />)}</PageData>;
@@ -90,245 +84,133 @@ function FairRow({ fair, line }: { fair: { slug: string; title: string; starts_a
   );
 }
 
-function Sparkline({ values }: { values: number[] }) {
-  const w = 300, h = 70;
-  const mx = Math.max(...values, 1), mn = Math.min(...values, 0);
-  const pts = values.map((v, i) => [(i * w) / (values.length - 1), h - 6 - ((v - mn) / (mx - mn || 1)) * (h - 14)]);
-  const d = "M" + pts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" L");
-  const [lx, ly] = pts[pts.length - 1];
-  return (
-    <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" className="my-3 h-[78px] w-full" aria-hidden>
-      <defs>
-        <linearGradient id="home-spark" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#7654C4" stopOpacity=".22" />
-          <stop offset="1" stopColor="#7654C4" stopOpacity="0" />
-        </linearGradient>
-      </defs>
-      <path d={`${d} L${w},${h} L0,${h}Z`} fill="url(#home-spark)" />
-      <path d={d} fill="none" stroke="#7654C4" strokeWidth="2.2" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
-      <circle cx={lx - 3} cy={ly} r="4" fill="#fff" stroke="#7654C4" strokeWidth="2.2" />
-    </svg>
-  );
-}
-
 // ------------------------------------------------------------------ designer
 
 function DesignerView({ d }: { d: DesignerHome }) {
   const showNew = useNewProject((s) => s.show);
-  const viewed = d.stats.orgs.length;
+  const router = useAppRouter();
+  const portfolio = `/d/${d.handle}?tab=ishlar`;
+  const application = d.application;
+  const unreadHref = d.unread.single ? `/xabarlar/${d.unread.single.id}` : "/xabarlar?filtr=oqilmagan";
+
+  async function acknowledgeApplication(id: string) {
+    try {
+      const result = await apiFetch("/api/notifications/read", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ids: [id] }),
+        keepalive: true,
+      });
+      if (result.ok) router.refresh();
+    } catch {
+      // The offer link still works if the notification cannot be acknowledged.
+    }
+  }
+
   return (
-    <div className="page-rise mx-auto flex w-full max-w-[1280px] flex-col gap-5 py-2 pb-8" data-testid="home-designer">
-      <Hello
-        title={greeting()}
-        name={d.firstName}
-        text={
-          <>
-            {d.offers.length ? <>Sizga <b>{d.offers.length} ta mos taklif</b> bor</> : <>Yangi takliflar hozircha yo&apos;q</>}
-            {d.stats.views7 ? <>, ishlaringiz bu hafta <b>{nf(d.stats.views7)} marta</b> ko&apos;rildi.</> : "."}
-          </>
-        }
-        actions={
-          <>
-            <Link href="/profil/ishlar" className={buttonVariants({ variant: "secondary", size: "md" })}><Upload className="size-4" strokeWidth={SW} aria-hidden /> Ish yuklash</Link>
-            <button type="button" onClick={() => showNew()} className={buttonVariants({ variant: "secondary", size: "md" })}><PenLine className="size-4" strokeWidth={SW} aria-hidden /> Yangi eskiz</button>
-            <Link href="/studio/goya" className={buttonVariants({ variant: "ai", size: "md" })}><Spark className="size-4" spin={false} /> AI bilan g&apos;oya</Link>
-          </>
-        }
-      />
+    <div data-testid="home-designer" className="page-rise mx-auto w-full max-w-[1280px] space-y-6 pb-8 pt-3 md:space-y-8">
+      <header className="flex flex-wrap items-center justify-between gap-4 md:pb-3 md:pt-4">
+        <div>
+          <h1 className="serif text-[clamp(26px,4vw,44px)] font-bold leading-tight">Xush kelibsiz, {d.firstName}</h1>
+          <p className="mt-2 text-[14px] text-grey-1 sm:text-[15px]">Ishlaringiz, xabarlaringiz va arizalaringiz.</p>
+        </div>
+        <div className="flex w-full gap-3 sm:w-auto">
+          <Link href="/profil/ishlar?usul=qolda" className={buttonVariants({ variant: "primary", size: "md", className: "flex-1 whitespace-nowrap" })}>
+            <Upload className="size-4" strokeWidth={SW} aria-hidden /> Ish yuklash
+          </Link>
+          <button type="button" onClick={() => showNew()} className={buttonVariants({ variant: "secondary", size: "md", className: "flex-1 whitespace-nowrap" })}>
+            <PenLine className="size-4" strokeWidth={SW} aria-hidden /> Yangi eskiz
+          </button>
+        </div>
+      </header>
 
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
-        <Card title="Davom ettiring" sub="Studio'dagi tugallanmagan ishlar" href="/studio">
-          {d.drafts.length ? (
-            <div className="grid gap-3.5 sm:grid-cols-3">
-              {d.drafts.map((w) => (
-                <Link key={w.id} href={`/studio/${w.id}`} className="lift group overflow-hidden rounded-2xl border border-line bg-ivory">
-                  <div className="relative">
-                    <Media src={w.cover_url} alt={w.title} className="aspect-[4/3.4]" sizes="(max-width: 640px) 90vw, 260px" />
-                    <span className="absolute left-2.5 top-2.5 rounded-lg bg-white/90 px-2 py-[3px] text-[11px] font-extrabold text-violet-2">{w.label}</span>
-                  </div>
-                  <div className="px-3.5 pb-3.5 pt-3">
-                    <b className="block truncate text-[14.5px]">{w.title}</b>
-                    <p className="mb-2.5 mt-0.5 text-[12.5px] text-grey-1">{w.next}</p>
-                    <div className="h-[5px] overflow-hidden rounded bg-ivory-2"><i className="block h-full bg-gradient-to-r from-[#A88BEB] to-violet" style={{ width: `${w.progress}%` }} /></div>
-                    <div className="mt-2.5 flex items-center justify-between text-[12px] text-grey-2">
-                      <span>{timeAgoUz(w.updated_at)}</span>
-                      <span className="inline-flex items-center gap-1 font-bold text-ink">Davom etish <ArrowRight className="size-3.5" strokeWidth={SW} aria-hidden /></span>
-                    </div>
-                  </div>
-                </Link>
-              ))}
-            </div>
+        <Card data-testid="home-draft" className="grid min-h-[204px] grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-center gap-4 p-3 sm:min-h-[260px] sm:gap-7 sm:p-4">
+          {d.draft?.cover_url ? (
+            <Media src={d.draft.cover_url} alt="" className="min-h-[164px] self-stretch rounded-xl bg-ivory sm:min-h-[226px]" imgClassName="object-contain" sizes="(max-width: 768px) 40vw, 320px" />
           ) : (
-            <EmptyState title="Birinchi eskizingizni boshlang" text="Qo'lda chizing yoki AI bilan g'oya oling. Tugallanmagan ishlar shu yerda turadi." action={<button type="button" onClick={() => showNew()} className={buttonVariants({ variant: "dark", size: "md" })}>Chizishni boshlash</button>} />
-          )}
-          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl bg-ivory px-4 py-3 text-[12.5px] font-semibold text-grey-1">
-            <span className="inline-flex items-center gap-1.5"><Spark className="size-3.5 text-violet" spin={false} /> Bugungi AI renderlar</span>
-            <b className="text-ink">{d.credits.limit - d.credits.left} / {d.credits.limit}</b>
-            <div className="h-[5px] min-w-24 flex-1 overflow-hidden rounded bg-ivory-2"><i className="block h-full bg-gradient-to-r from-[#A88BEB] to-violet" style={{ width: `${((d.credits.limit - d.credits.left) / d.credits.limit) * 100}%` }} /></div>
-            <span className="text-[11.5px] font-medium text-grey-2">Yangilanadi: ertaga 00:00</span>
-          </div>
-        </Card>
-
-        <Card title="Profil kuchi" className={LAVENDER} data-testid="home-strength">
-          <div className="relative mx-auto mb-3.5 size-[130px]">
-            <svg viewBox="0 0 120 120" className="size-full -rotate-90" aria-hidden>
-              <circle cx="60" cy="60" r="50" stroke="#E4DAF6" strokeWidth="10" fill="none" />
-              <circle cx="60" cy="60" r="50" stroke="url(#home-ring)" strokeWidth="10" fill="none" strokeLinecap="round" strokeDasharray="314" strokeDashoffset={314 - (314 * d.profile.strength) / 100} />
-              <defs><linearGradient id="home-ring"><stop offset="0" stopColor="#A88BEB" /><stop offset="1" stopColor="#7654C4" /></linearGradient></defs>
-            </svg>
-            <div className="absolute inset-0 grid place-content-center text-center">
-              <b className="serif text-[30px] leading-none">{d.profile.strength}%</b>
-              <span className="text-[11.5px] text-grey-2">to&apos;liq</span>
+            <div className="grid min-h-[164px] self-stretch place-items-center rounded-xl bg-violet-soft/45 sm:min-h-[226px]" aria-hidden>
+              <span className="grid size-12 place-items-center rounded-full bg-violet-soft text-violet-2"><PenLine className="size-5" strokeWidth={SW} /></span>
             </div>
-          </div>
-          <ul className="flex flex-col gap-2">
-            {d.profile.checklist.map((c) => (
-              <li key={c.label}>
-                <Link href={c.href} className={cn("flex items-center gap-2.5 text-[13px]", c.done ? "text-grey-2 line-through" : "text-ink hover:text-violet-2")}>
-                  <i className={cn("grid size-5 shrink-0 place-items-center rounded-full border-[1.5px]", c.done ? "border-sage bg-sage text-white" : "border-[#CFC4E6] bg-white")}>{c.done ? <Check className="size-3" strokeWidth={2.4} /> : null}</i>
-                  {c.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-4 flex items-start gap-2 rounded-[10px] border border-[#E4DAF6] bg-white px-3 py-2 text-[12px] text-violet-2"><Spark className="mt-0.5 size-3.5 shrink-0" spin={false} /> To&apos;liq profillarni AI bizneslarga birinchi bo&apos;lib tavsiya qiladi</p>
-        </Card>
-      </div>
-
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
-        <Card title="Siz uchun takliflar" badge={<AiTag />} href="/takliflar" linkLabel="Barcha takliflar">
-          {d.offers.length ? (
-            <div className="flex flex-col gap-3">
-              {d.offers.map((o) => (
-                <div key={o.id} className="flex flex-col gap-3 rounded-2xl border border-line p-4 sm:flex-row sm:items-center">
-                  <Face name={o.org?.name ?? "?"} src={o.org?.logo_url} size={50} className="rounded-xl" />
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-2">
-                      <span className="text-[12px] font-bold text-grey-2">{o.org?.name}</span>
-                      <span className={cn("rounded-md px-[7px] py-0.5 text-[10.5px] font-extrabold", TYPE_TONE[o.type as OfferType] ?? "bg-ivory-2 text-grey-1")}>{OFFER_TYPE_UZ[o.type as OfferType]}</span>
-                    </div>
-                    <b className="mt-0.5 block text-[15px]">{o.title}</b>
-                    <div className="mt-0.5 flex flex-wrap gap-3.5 text-[12px] text-grey-1">
-                      <span>{o.prize_uz ?? (o.budget_uzs ? formatUzs(o.budget_uzs) : "Kelishiladi")}</span>
-                      {o.days_left != null ? <span className="inline-flex items-center gap-1"><Clock className="size-3.5" strokeWidth={SW} aria-hidden /> {o.days_left} kun qoldi</span> : null}
-                    </div>
-                    {o.why ? (
-                      <p className="mt-2 flex items-start gap-1.5 rounded-[10px] border border-[#EDE5FB] bg-[#FAF7FF] px-2.5 py-1.5 text-[12px] text-grey-1"><Spark className="mt-0.5 size-3.5 shrink-0 text-violet" spin={false} /><span><b className="text-violet-2">Nega mos:</b> {o.why}</span></p>
-                    ) : null}
-                  </div>
-                  <div className="flex shrink-0 items-center gap-3 sm:w-[118px] sm:flex-col">
-                    <div className="text-center"><b className="serif block text-[26px] leading-none text-violet">{Math.round(o.score)}%</b><span className="text-[11px] text-grey-2">moslik</span></div>
-                    <Link href={`/takliflar/${o.id}`} className={buttonVariants({ variant: "dark", size: "md" })}>Javob berish</Link>
-                  </div>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <EmptyState title="Mos takliflar hali yo'q" text="Profilni to'ldiring va ishlar qo'shing: AI sizga mos takliflarni shu yerga olib keladi." action={<Link href="/takliflar?tab=hammasi" className={buttonVariants({ variant: "secondary", size: "md" })}>Barcha takliflar</Link>} />
           )}
-        </Card>
-
-        <Card title="Arizalarim" href="/takliflar?tab=javoblar" linkLabel="Ochish">
-          <div className="mb-4 grid grid-cols-4 gap-1.5">
-            {d.applications.funnel.map((f, i) => (
-              <div key={f.label} className={cn("rounded-xl px-1 py-3 text-center", i === 3 ? "bg-violet-soft text-violet" : "bg-ivory")}>
-                <b className="serif block text-2xl leading-tight">{f.value}</b>
-                <span className={cn("text-[11px] font-semibold", i === 3 ? "text-violet-2" : "text-grey-1")}>{f.label}</span>
-              </div>
-            ))}
-          </div>
-          {d.applications.recent.length ? (
-            d.applications.recent.map((a) => (
-              <Link key={a.id} href={`/takliflar/${a.offer_id}`} className="flex items-center gap-3 border-t border-line py-3 hover:bg-ivory/60">
-                <span className={cn("size-[9px] shrink-0 rounded-full", a.stage === "selected" || a.stage === "interview" ? "bg-sage" : a.stage === "reviewed" ? "bg-violet" : a.stage === "rejected" ? "bg-terracotta" : "bg-line-2")} />
-                <span className="min-w-0 flex-1"><b className="block truncate text-[13.5px]">{a.org}</b><span className="text-[12px] text-grey-1">{a.stage_uz}</span></span>
-                <em className="shrink-0 text-[11.5px] not-italic text-grey-2">{timeAgoUz(a.created_at)}</em>
-              </Link>
-            ))
-          ) : (
-            <p className="border-t border-line pt-3 text-[13px] text-grey-1">Hali ariza yubormadingiz. Mos taklifga javob bering, holati shu yerda ko&apos;rinadi.</p>
-          )}
-        </Card>
-      </div>
-
-      <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-        <Card title="Portfolio · 7 kun" href={`/d/${d.handle}`} linkLabel="Profil">
-          <div className="grid grid-cols-3 gap-2">
-            {[
-              { icon: Eye, label: "Ko'rishlar", value: d.stats.views7, delta: delta(d.stats.views7, d.stats.viewsPrev) },
-              { icon: Heart, label: "Saqlashlar", value: d.stats.saves7, delta: delta(d.stats.saves7, d.stats.savesPrev) },
-              { icon: Users, label: "Kuzatuvchi", value: d.stats.followers, delta: null },
-            ].map((k) => (
-              <div key={k.label}>
-                <span className="flex items-center gap-1 text-[11.5px] font-semibold text-grey-1"><k.icon className="size-3.5" strokeWidth={SW} aria-hidden /> {k.label}</span>
-                <b className="serif block text-[26px] leading-tight">{nf(k.value)}</b>
-                {k.delta ? <em className={cn("text-[11.5px] font-extrabold not-italic", k.delta.startsWith("-") ? "text-terracotta" : "text-sage")}>{k.delta}</em> : null}
-              </div>
-            ))}
-          </div>
-          <Sparkline values={d.stats.daily} />
-          <div className="flex items-center gap-2.5 border-t border-line pt-3 text-[12.5px] text-grey-1">
-            {viewed ? (
+          <div className="min-w-0 py-2">
+            {d.draft ? (
               <>
-                <span className="flex">{d.stats.orgs.map((o, i) => <Face key={o.name} name={o.name} src={o.logo_url} size={28} className={cn("rounded-lg border-2 border-white", i && "-ml-2")} />)}</span>
-                <span><b className="text-ink">{d.stats.orgs[0].name}</b>{d.stats.bizFollowers > 1 ? ` va yana ${d.stats.bizFollowers - 1} ta kompaniya` : ""} sizni kuzatmoqda</span>
+                <span className="inline-block rounded-lg bg-violet-soft px-2 py-1 text-[11px] font-bold text-violet-2">Oxirgi qoralama</span>
+                <h2 className="serif mt-3 break-words text-[20px] leading-tight sm:text-[28px]">{d.draft.title}</h2>
+                <p className="mt-2 text-[13px] text-grey-1">Tahrirlangan: {timeAgoUz(d.draft.updated_at)}</p>
+                <Link href={`/studio/${d.draft.id}`} className={buttonVariants({ variant: "primary", size: "md", className: "mt-4" })}>Davom etish</Link>
               </>
             ) : (
-              <span>Kompaniyalar sizni kuzatsa, shu yerda ko&apos;rinadi.</span>
+              <>
+                <h2 className="serif text-[18px] leading-tight sm:text-[26px]">Hali qoralama yo&apos;q</h2>
+                <p className="mt-2 text-[13px] leading-relaxed text-grey-1 sm:text-[14px]">Studio&apos;da saqlagan eskizlaringiz shu yerda chiqadi.</p>
+              </>
             )}
           </div>
         </Card>
 
-        {d.contest ? (
-          <section className="overflow-hidden rounded-[20px] border border-line bg-white">
-            <div className="relative">
-              <Media src={d.contest.banner ?? "/media/hero/kirish-dizayner.webp"} alt="" className="h-[150px]" position="50% 25%" sizes="420px" />
-              <span className="absolute left-3.5 top-3.5 flex items-center gap-1.5 rounded-full bg-obsidian/80 px-2.5 py-1 text-[11.5px] font-bold text-white"><i className="size-[7px] rounded-full bg-[#5BD08A] shadow-[0_0_0_3px_#5bd08a40]" /> Faol tanlov</span>
-            </div>
-            <div className="px-5 pb-[18px] pt-4">
-              <span className="text-[11.5px] font-bold text-grey-2">Hamjamiyat{d.contest.org ? ` · ${d.contest.org}` : ""}</span>
-              <b className="serif mb-3 mt-0.5 block text-[19px] leading-snug">{d.contest.title}</b>
-              <div className="mb-3.5 grid grid-cols-3 rounded-xl bg-ivory px-1 py-2.5 text-center">
-                <div><b className="serif block text-[19px]">{d.contest.days_left ?? "—"}</b><span className="text-[11px] text-grey-1">kun qoldi</span></div>
-                <div><b className="serif block text-[19px]">{d.contest.entries}</b><span className="text-[11px] text-grey-1">ishtirokchi</span></div>
-                <div><b className="serif block truncate px-1 text-[19px]">{d.contest.prize ?? "—"}</b><span className="text-[11px] text-grey-1">mukofot</span></div>
-              </div>
-              <div className="flex items-center gap-3">
-                <Link href={`/hamjamiyat/tanlovlar/${d.contest.id}`} className={buttonVariants({ variant: "dark", size: "md" })}>{d.contest.applied ? "Tanlovni ko'rish" : "Ishtirok etish"}</Link>
-                {d.room ? (
-                  <Link href={`/hamjamiyat/xonalar/${d.room.slug}`} className="flex items-center gap-2 text-[11.5px] leading-tight text-grey-1 hover:text-ink"><i className="size-[7px] shrink-0 rounded-full bg-[#5BD08A] shadow-[0_0_0_3px_#5bd08a40]" />&ldquo;{d.room.title}&rdquo; xonasi · {d.room.members} kishi</Link>
-                ) : null}
-              </div>
-            </div>
-          </section>
-        ) : (
-          <Card title="Hamjamiyat" href="/hamjamiyat">
-            <EmptyState title="Faol tanlov yo'q" text="Yangi tanlovlar e'lon qilinganda shu yerda chiqadi." icon={<Trophy className="size-5" strokeWidth={SW} />} className="border-0 bg-transparent" />
-          </Card>
-        )}
-
-        <Card title="Xabarlar" href="/xabarlar" className="md:col-span-2 xl:col-span-1">
-          <MailList mail={d.mail} />
-          {d.fair ? <FairRow fair={d.fair} line={<><MapPin className="size-3" strokeWidth={SW} aria-hidden /> {d.fair.venue ?? "Yarmarka"}{d.fair.registration_open ? " · ro'yxat ochiq" : ""}</>} /> : null}
+        <Card title="Yangiliklar">
+          <div className="divide-y divide-line">
+            <ActivityRow
+              icon={<MessageCircle className="size-4" strokeWidth={SW} aria-hidden />}
+              title={d.unread.count ? `${d.unread.count} ta o'qilmagan xabar` : "Yangi xabar yo'q"}
+              detail={d.unread.single?.title ?? "O'qilmagan suhbatlarni ochish"}
+              href={d.unread.count ? unreadHref : undefined}
+            />
+            <ActivityRow
+              icon={<ClipboardList className="size-4" strokeWidth={SW} aria-hidden />}
+              title={application ? "Arizada yangilik" : "Arizalarda yangilik yo'q"}
+              detail={application ? `${application.title} · ${application.stage}` : undefined}
+              href={application ? `/takliflar/${application.offerId}#my-application` : undefined}
+              onClick={application ? () => void acknowledgeApplication(application.id) : undefined}
+            />
+          </div>
         </Card>
       </div>
+
+      <section aria-labelledby="home-portfolio" className="space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 id="home-portfolio" className="serif text-[23px] sm:text-[27px]">Portfolio</h2>
+          <Link href={portfolio} className="inline-flex items-center gap-1 text-[13px] font-bold text-violet-2">
+            Portfolioni ochish <ArrowRight className="size-4" strokeWidth={SW} aria-hidden />
+          </Link>
+        </div>
+        {d.published.length ? (
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
+            {d.published.map((work) => (
+              <Link key={work.id} href={`/w/${work.slug}`} className="lift block overflow-hidden rounded-2xl border border-line bg-white p-2.5">
+                <Media src={work.cover_url} alt="" className="aspect-[16/9] rounded-xl bg-ivory" imgClassName="object-contain" sizes="(max-width: 640px) 90vw, 30vw" />
+                <span className="block p-2">
+                  <b className="block truncate text-[15px]">{work.title}</b>
+                  <span className="text-[12px] text-grey-1">Nashr etilgan</span>
+                </span>
+              </Link>
+            ))}
+          </div>
+        ) : (
+          <EmptyState title="Portfolio hali bo‘sh" text="Nashr etilgan ishlaringiz shu yerda ko‘rinadi." className="bg-white" />
+        )}
+      </section>
     </div>
   );
 }
 
-function MailList({ mail }: { mail: DesignerHome["mail"] }) {
-  if (!mail.items.length) return <p className="text-[13px] text-grey-1">Hali suhbatlar yo&apos;q.</p>;
-  return (
-    <div className="flex flex-col">
-      {mail.items.map((m) => (
-        <Link key={m.id} href={`/xabarlar/${m.id}`} className="flex items-center gap-3 border-b border-line py-2.5 hover:bg-ivory/60">
-          <Face name={m.avatar_name} src={m.avatar_url} size={38} />
-          <span className="min-w-0 flex-1"><b className="block truncate text-[13px]">{m.title}</b><span className="block truncate text-[12px] text-grey-1">{m.last ?? "—"}</span></span>
-          <span className="flex shrink-0 flex-col items-end gap-1 text-[11px] text-grey-2">{m.last_at ? timeAgoUz(m.last_at) : ""}{m.unread ? <i className="size-2 rounded-full bg-violet" aria-label="o'qilmagan" /> : null}</span>
-        </Link>
-      ))}
-    </div>
+function ActivityRow({ icon, title, detail, href, onClick }: { icon: ReactNode; title: string; detail?: string; href?: string; onClick?: () => void }) {
+  const layout = "flex items-center gap-3 rounded-lg py-3.5";
+  const contents = (
+    <>
+      <span className="grid size-9 shrink-0 place-items-center rounded-full bg-violet-soft text-violet-2">{icon}</span>
+      <span className="min-w-0 flex-1">
+        <b className="block text-[14px]">{title}</b>
+        {detail && href ? <span className="block truncate text-[13px] text-violet-2">{detail}</span> : null}
+      </span>
+      {href ? <ArrowRight className="size-4 shrink-0 text-violet-2" strokeWidth={SW} aria-hidden /> : null}
+    </>
   );
+  return href
+    ? <Link href={href} onClick={onClick} className={cn(layout, "hover:bg-ivory/70")}>{contents}</Link>
+    : <div className={layout}>{contents}</div>;
 }
 
 // ------------------------------------------------------------------ business

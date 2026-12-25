@@ -18,7 +18,7 @@ export interface Repo {
   insertProfile(p: Pick<Profile, "id" | "handle" | "full_name"> & Partial<Profile>): Promise<Profile>;
   updateProfile(id: string, patch: Partial<Profile>): Promise<Profile>;
 
-  createWork(ownerId: string, title?: string, init?: Partial<Pick<Work, "garment_type" | "studio_doc" | "last_mode">>): Promise<Work>;
+  createWork(ownerId: string, title?: string, init?: Partial<Pick<Work, "id" | "slug" | "garment_type" | "studio_doc" | "last_mode">>): Promise<Work>;
   getWork(id: string): Promise<Work | null>;
   getWorkBySlug(slug: string): Promise<Work | null>;
   listWorksByOwner(ownerId: string, opts?: { publishedOnly?: boolean; publicOnly?: boolean }): Promise<Work[]>;
@@ -69,7 +69,7 @@ export interface Repo {
 
   // ---- notifications (platform §4.4) ----
   addNotifications(rows: Omit<Notification, "id" | "created_at" | "read_at">[]): Promise<void>;
-  listNotifications(userId: string, limit?: number): Promise<Notification[]>;
+  listNotifications(userId: string, limit?: number, unreadKind?: Notification["kind"]): Promise<Notification[]>;
   markNotificationsRead(userId: string, ids?: string[]): Promise<void>;
 
   /** work_id → number of saves since `sinceIso` (Haftaning dizayneri formula). */

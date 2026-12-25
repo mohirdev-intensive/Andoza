@@ -4,24 +4,14 @@ import "server-only";
  * business should do today. Built only from existing tables — no new columns.
  */
 import { conversationsFor } from "@/lib/chat";
-import { creditsLeft, DAILY_LIMIT, todayIso } from "@/lib/credits";
 import { getRepo } from "@/lib/data";
 import { toWorkCards } from "@/lib/data/dto";
+import { STAGE_UZ } from "@/lib/schemas/platform";
+import { isPortfolioUpload } from "@/lib/slug";
 import type { Application, ApplicationStage, Offer, Profile, Work } from "@/lib/data/types";
 
 const DAY = 86400_000;
-const dayIso = (offset: number, now = new Date()) => todayIso(new Date(now.getTime() - offset * DAY));
 const daysLeft = (iso: string | null, now = new Date()) => (iso ? Math.max(0, Math.ceil((new Date(iso).getTime() - now.getTime()) / DAY)) : null);
-
-const STAGE_UZ: Record<ApplicationStage, string> = { new: "Yuborildi", reviewed: "Ko'rildi", interview: "Suhbatga taklif", selected: "Tanlandi", rejected: "Rad etildi" };
-
-/** Draft stage shown on "Davom ettiring": editor mode first, else the kind of the current version. */
-function draftStage(w: Work, kind: string | undefined) {
-  if (w.last_mode === "lekalo") return { label: "Lekalo", next: "Bichimni yakunlang", progress: 45 };
-  if (w.last_mode === "ai" || kind === "render" || kind === "edit") return { label: "AI render", next: "Variantlardan birini tanlang", progress: 65 };
-  if (kind === "variant" || kind === "fabric") return { label: "Variantlar", next: "Portfolioga chiqarish qoldi", progress: 85 };
-  return { label: "Eskiz", next: "Render qilishga tayyor", progress: 30 };
-}
 
 async function nextFair(now = new Date()) {
   const events = await getRepo().listEvents();
@@ -39,106 +29,40 @@ async function inbox(userId: string) {
 
 export async function designerHome(me: Profile) {
   const repo = getRepo();
-  const now = new Date();
-  const [all, matches, apps, follows, mail, fair, rooms] = await Promise.all([
+  const [works, conversations, notifications, applications] = await Promise.all([
     repo.listWorksByOwner(me.id),
-    repo.listOfferMatches({ designerId: me.id }),
+    conversationsFor(me.id),
+    repo.listNotifications(me.id, 30, "stage_change"),
     repo.listApplications({ designerId: me.id }),
-    repo.listFollows({ profileId: me.id }),
-    inbox(me.id),
-    nextFair(now),
-    repo.listRooms(),
   ]);
-  const mine = all.filter((w) => w.owner_id === me.id);
-  const published = mine.filter((w) => w.status === "published");
 
-  // Davom ettiring: three most recently touched drafts
-  const draftsRaw = mine.filter((w) => w.status === "draft").sort((a, b) => b.updated_at.localeCompare(a.updated_at)).slice(0, 3);
-  const [draftCards, draftVersions] = await Promise.all([toWorkCards(draftsRaw), repo.listVersionsByIds(draftsRaw.flatMap((w) => (w.current_version_id ? [w.current_version_id] : [])))]);
-  const kindOf = new Map(draftVersions.map((v) => [v.work_id, v.kind]));
-  const drafts = draftCards.map((c, i) => ({ id: c.id, title: c.title, cover_url: c.cover_url, updated_at: draftsRaw[i].updated_at, ...draftStage(draftsRaw[i], kindOf.get(c.id)) }));
+  // Both repositories return owned works ordered by their last update.
+  const draft = works.find((work) => work.status === "draft" && !isPortfolioUpload(work));
+  const published = works
+    .filter((work) => work.status === "published" && work.visibility === "public" && work.slug)
+    .sort((a, b) => (b.published_at ?? b.created_at).localeCompare(a.published_at ?? a.created_at))
+    .slice(0, 3);
+  const cards = await toWorkCards(draft ? [draft, ...published] : published);
+  const unread = conversations.filter((item) => item.unread > 0);
 
-  // Siz uchun takliflar: open offers the matcher picked, best first, without the ones already answered
-  const applied = new Set(apps.map((a) => a.offer_id));
-  const openMatched = await repo.listOffers({ ids: matches.map((m) => m.offer_id), status: ["open"] });
-  const mBy = new Map(matches.map((m) => [m.offer_id, m]));
-  const offerList = openMatched.filter((o) => !applied.has(o.id)).sort((a, b) => (mBy.get(b.id)?.score ?? 0) - (mBy.get(a.id)?.score ?? 0)).slice(0, 3);
-  const orgs = new Map((await repo.listOrgs([...new Set([...offerList.map((o) => o.org_id)])])).map((o) => [o.id, o]));
-  const offers = offerList.map((o) => ({
-    id: o.id, title: o.title_uz, type: o.type, budget_uzs: o.budget_uzs, prize_uz: o.prize_uz, days_left: daysLeft(o.submissions_close_at ?? o.deadline, now),
-    score: mBy.get(o.id)?.score ?? 0, why: mBy.get(o.id)?.why_uz ?? null,
-    org: orgs.get(o.org_id) ? { name: orgs.get(o.org_id)!.name, logo_url: orgs.get(o.org_id)!.logo_url } : null,
-  }));
-
-  // Arizalarim
-  const appOffers = new Map((await repo.listOffers({ ids: apps.map((a) => a.offer_id) })).map((o) => [o.id, o]));
-  const appOrgs = new Map((await repo.listOrgs([...new Set([...appOffers.values()].map((o) => o.org_id))])).map((o) => [o.id, o]));
-  const count = (s: ApplicationStage) => apps.filter((a) => a.stage === s).length;
-  const applications = {
-    funnel: [
-      { label: "Yuborildi", value: apps.filter((a) => a.stage !== "rejected").length },
-      { label: "Ko'rildi", value: count("reviewed") + count("interview") + count("selected") },
-      { label: "Suhbat", value: count("interview") + count("selected") },
-      { label: "Tanlandi", value: count("selected") },
-    ],
-    recent: [...apps].sort((a, b) => b.created_at.localeCompare(a.created_at)).slice(0, 3).map((a) => {
-      const o = appOffers.get(a.offer_id);
-      return { id: a.id, offer_id: a.offer_id, org: (o && appOrgs.get(o.org_id)?.name) ?? o?.title_uz ?? "Taklif", stage: a.stage, stage_uz: STAGE_UZ[a.stage], created_at: a.created_at };
-    }),
-  };
-
-  // Profil kuchi
-  const checklist = [
-    { label: "Profil rasmi", done: !!me.avatar_url, href: `/d/${me.handle}?tahrir=1` },
-    { label: "Shahar va mutaxassislik", done: !!me.city && me.specialties.length > 0, href: `/d/${me.handle}?tahrir=1` },
-    { label: "Kamida 6 ta chop etilgan ish", done: published.length >= 6, href: "/studio" },
-    { label: "\u201CIshga tayyor\u201D holati", done: me.open_to.length > 0, href: `/d/${me.handle}?tahrir=1` },
-    { label: "Ta'lim: maktab va bitirish yili", done: !!me.school && !!me.grad_year, href: `/d/${me.handle}?tahrir=1` },
-    { label: "Bog'lanish havolasi", done: !!me.contact_url, href: `/d/${me.handle}?tahrir=1` },
-  ];
-  const strength = Math.round((checklist.filter((c) => c.done).length / checklist.length) * 100);
-
-  // Portfolio · 7 kun: views per day from cumulative "since" counts
-  const ids = new Set(published.map((w) => w.id));
-  const sum = (m: Map<string, number>) => [...m].reduce((s, [k, v]) => s + (ids.has(k) ? v : 0), 0);
-  const cum = await Promise.all(Array.from({ length: 15 }, (_, i) => repo.viewCountsSince(dayIso(i, now)).then(sum)));
-  // cum[i] = views since i days ago; oldest → today
-  const daily = [6, 5, 4, 3, 2, 1, 0].map((i) => (i === 0 ? cum[0] : cum[i] - cum[i - 1]));
-  const views7 = cum[6];
-  const viewsPrev = cum[13] - cum[6];
-  const [saves7m, saves14m] = await Promise.all([repo.saveCountsSince(new Date(now.getTime() - 7 * DAY).toISOString()), repo.saveCountsSince(new Date(now.getTime() - 14 * DAY).toISOString())]);
-  const saves7 = sum(saves7m);
-  const savesPrev = sum(saves14m) - saves7;
-  const followerProfiles = await repo.listProfiles(follows.map((f) => f.follower_id));
-  const bizFollowers = followerProfiles.filter((p) => p.role === "business");
-  const bizOrgs = (await Promise.all(bizFollowers.slice(0, 3).map(async (p) => {
-    const [m] = await repo.listMemberships(p.id);
-    return m ? repo.getOrg(m.org_id) : null;
-  }))).filter((o) => !!o).map((o) => ({ name: o!.name, logo_url: o!.logo_url }));
-
-  // Hamjamiyat: the open contest closing soonest + the liveliest idea room
-  const contests = (await repo.listOffers({ type: "contest", status: ["open"] })).sort((a, b) => (a.submissions_close_at ?? a.deadline ?? "9").localeCompare(b.submissions_close_at ?? b.deadline ?? "9"));
-  const c = contests[0];
-  const contest = c
-    ? { id: c.id, title: c.title_uz, prize: c.prize_uz, days_left: daysLeft(c.submissions_close_at ?? c.deadline, now), entries: (await repo.listApplications({ offerId: c.id })).length, banner: c.banner_path ? ((await repo.fileUrls([c.banner_path]))[c.banner_path] ?? null) : null, org: (await repo.getOrg(c.org_id))?.name ?? null, applied: applied.has(c.id) }
-    : null;
-  const room = rooms.sort((a, b) => (b.last_message_at ?? "").localeCompare(a.last_message_at ?? ""))[0];
-  const roomInfo = room ? { slug: room.slug, title: room.title_uz ?? room.slug ?? "Xona", members: (await repo.listConversationMembers(room.id)).length } : null;
+  const applicationsByHref = new Map(applications.map((item) => [`/takliflar/${item.offer_id}`, item]));
+  const notification = notifications.find((item) => item.href && applicationsByHref.has(item.href));
+  const application = notification?.href ? applicationsByHref.get(notification.href) : undefined;
+  const offer = application ? await repo.getOffer(application.offer_id) : null;
 
   return {
     kind: "designer" as const,
     firstName: me.full_name.split(" ")[0],
     handle: me.handle,
-    credits: { left: creditsLeft(me.credits_used_today, me.credits_reset_at), limit: DAILY_LIMIT },
-    drafts,
-    offers,
-    applications,
-    profile: { strength, checklist },
-    stats: { views7, viewsPrev, saves7, savesPrev, followers: follows.length, bizFollowers: bizFollowers.length, daily, orgs: bizOrgs },
-    contest,
-    room: roomInfo,
-    mail,
-    fair: fair ? { slug: fair.slug, title: fair.title, starts_at: fair.starts_at, venue: fair.venue, registration_open: fair.registration_open } : null,
+    draft: draft ? cards[0] : null,
+    published: draft ? cards.slice(1) : cards,
+    unread: {
+      count: unread.reduce((total, item) => total + item.unread, 0),
+      single: unread.length === 1 && unread[0].unread === 1 ? { id: unread[0].id, title: unread[0].title } : null,
+    },
+    application: notification && application && offer
+      ? { id: notification.id, offerId: offer.id, title: offer.title_uz, stage: STAGE_UZ[application.stage] }
+      : null,
   };
 }
 

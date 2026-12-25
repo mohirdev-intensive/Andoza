@@ -21,6 +21,7 @@ import { curated } from "@/lib/katalog";
 import { withOrgs } from "@/lib/offers";
 import { OFFER_TYPES, type OfferType } from "@/lib/schemas/platform";
 import { go, missing, ok, type PageQuery, type PageResult, safeNext } from "./types";
+import { isPortfolioUpload } from "@/lib/slug";
 
 type Data<F> = F extends (q: PageQuery) => Promise<PageResult<infer T>> ? T : never;
 
@@ -86,7 +87,7 @@ const work = async (q: PageQuery) => {
   const moreCards = await toWorkCards(own.filter((x) => x.id !== w.id).slice(0, 4));
   const saved = viewer ? (await repo.listSaves(viewer.id)).includes(w.id) : false;
   return ok({
-    work: { id: w.id, title: w.title, description: w.description, tags_uz: w.tags_uz, cover_version_id: w.cover_version_id, story_version_ids: w.story_version_ids, visibility: w.visibility, advice: w.advice, likes_count: w.likes_count, published_at: w.published_at, created_at: w.created_at, garment_type: w.garment_type },
+    work: { id: w.id, title: w.title, description: w.description, tags_uz: w.tags_uz, cover_version_id: w.cover_version_id, story_version_ids: w.story_version_ids, visibility: w.visibility, advice: w.advice, likes_count: w.likes_count, published_at: w.published_at, created_at: w.created_at, garment_type: w.garment_type, manual: isPortfolioUpload(w) },
     owner: owner
       ? {
           id: owner.id, handle: owner.handle, full_name: owner.full_name, avatar_url: owner.avatar_url, city: owner.city, contact_url: owner.contact_url,
@@ -191,7 +192,7 @@ const org = async (q: PageQuery) => {
 // ---------- auth / onboarding ----------
 
 const signIn = async (q: PageQuery) => {
-  if (await getSessionUser()) return go(safeNext(q.next) ?? "/studio");
+  if (await getSessionUser()) return go(safeNext(q.next) ?? "/profil/yangi");
   const quickEmail = process.env.NODE_ENV === "development" && !supabaseEnabled() ? process.env.LOCAL_QUICK_EMAIL : undefined;
   return ok({ stats: await getRepo().countPlatform(), quickEmail });
 };
@@ -205,19 +206,28 @@ const newProfile = async (q: PageQuery) => {
   const existing = await repo.getProfile(user.id);
   if (existing) {
     if (existing.role === "business" && !(await repo.listMemberships(user.id)).length) return go("/tashkilot/yangi");
-    return go(next ?? (existing.role === "business" ? "/takliflar" : "/studio"));
+    return go(next ?? (existing.role === "business" ? "/takliflar" : "/"));
   }
   const suggested = (user.email?.split("@")[0] ?? "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 24).padEnd(3, "0");
-  const after = role === "business" ? "/tashkilot/yangi" : `/profil/ishlar?next=${encodeURIComponent(next ?? "/studio")}`;
+  const after = role === "business" ? "/tashkilot/yangi" : next ?? "/";
   return ok({ role: role as "business" | "designer", suggested, after });
 };
 
 const firstWorks = async (q: PageQuery) => {
-  const next = safeNext(q.next) ?? "/studio";
+  const manual = q.usul === "qolda";
+  const next = safeNext(q.next) ?? (manual ? "/" : "/studio");
   const profile = await viewerOrNull();
-  if (!profile) return go(`/kirish?next=${encodeURIComponent("/profil/ishlar")}`);
+  if (!profile) return go(`/kirish?next=${encodeURIComponent(manual ? `/profil/ishlar?usul=qolda${q.ish ? `&ish=${encodeURIComponent(q.ish)}` : ""}` : "/profil/ishlar")}`);
   if (profile.role !== "designer") return go(next);
-  return ok({ next, handle: profile.handle });
+  if (manual && q.ish) {
+    if (!/^[0-9a-f-]{36}$/.test(q.ish)) return missing();
+    const repo = getRepo();
+    const work = await repo.getWork(q.ish);
+    if (!work || work.owner_id !== profile.id || !isPortfolioUpload(work) || work.status !== "published") return missing();
+    const [item] = await toWorkCards([work]);
+    return ok({ next, handle: profile.handle, manual, editing: { id: work.id, title: work.title, description: work.description, cover: item.cover_url } });
+  }
+  return ok({ next, handle: profile.handle, manual, editing: null });
 };
 
 const newOrg = async () => {

@@ -2,6 +2,16 @@
 
 Notable changes to this project. Newest first. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions: [SemVer](https://semver.org/).
 
+## 2026-12-25 — Checkpoint the designer dashboard and manual portfolio uploads
+
+### Added
+
+- Add a manual image upload and metadata editing flow for designer portfolio work.
+
+### Changed
+
+- Focus the designer Home dashboard on the latest draft, portfolio, and notifications, and open it after profile setup by default.
+
 ## 2026-12-25 — Simplify the Home and Studio header for the upcoming release
 
 ### Changed

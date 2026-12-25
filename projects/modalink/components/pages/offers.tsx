@@ -190,7 +190,7 @@ export function OfferPage() {
                 )}
                 {isDesigner && offer.status === "open" && !myStage && <ReplyDialog offerId={offer.id} contest={offer.type === "contest"} works={myWorks} />}
                 {myStage && (
-                  <Pill tone={myStage === "selected" ? "sage" : "neutral"} size="md" data-testid="my-application">
+                  <Pill id="my-application" tone={myStage === "selected" ? "sage" : "neutral"} size="md" data-testid="my-application" className="scroll-mt-6">
                     Javobingiz: {STAGE_UZ[myStage]}
                   </Pill>
                 )}

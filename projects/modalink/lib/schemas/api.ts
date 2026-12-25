@@ -102,6 +102,8 @@ export const PublishInput = z.object({
   visibility: z.enum(["public", "link"]),
 });
 
+export const PortfolioUploadDetails = PublishInput.pick({ title: true, description: true }).extend({ id: uuid });
+
 export const SearchFiltersInput = z.object({
   garment_type: z.string().max(40).optional(),
   style: z.string().max(40).optional(),

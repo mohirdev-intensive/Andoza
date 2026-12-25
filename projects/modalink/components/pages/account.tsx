@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useState } from "react";
 import { FirstWorks } from "@/components/auth/first-works";
+import { PortfolioUpload } from "@/components/auth/portfolio-upload";
 import { ProfileForm } from "@/components/auth/profile-form";
 import { SignInForm } from "@/components/auth/sign-in-form";
 import { OrgForm } from "@/components/org/org-form";
@@ -188,7 +189,12 @@ export function NewProfilePage() {
 export function FirstWorksPage() {
   return (
     <PageData name="first-works">
-      {({ next, handle }) => (
+      {({ next, handle, manual, editing }) => manual ? (
+        <section className="page-rise mx-auto w-full max-w-[720px] px-4 py-8 md:px-6 md:py-12">
+          <h1 className="serif mb-5 text-[32px]">{editing ? "Portfolio ishini tahrirlash" : "Portfolioga ish yuklash"}</h1>
+          <PortfolioUpload key={editing?.id ?? "new"} editing={editing} />
+        </section>
+      ) : (
         <AuthFrame>
           <div className="page-rise">
             <StepLabel n={3} />

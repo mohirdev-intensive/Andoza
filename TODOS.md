@@ -1,6 +1,6 @@
 ## Now
 Phase 4, local milestone 0.2.1. The `hamjamiyat` branch removes header search from Home and Studio and will hold the Community design and build before merging into `main`.
-Community design is paused. None of the three Canvas directions were approved. On return, agree on visual direction before drafting another layout, and verify the designer Home and portfolio upload checkpoint.
+Community design is paused and checkpoint `7d16872` is on `origin/hamjamiyat`. On return, agree on visual direction before drafting another layout, and verify the designer Home and portfolio upload flow.
 The protected Vercel preview and GitHub App access remain pending for staging acceptance. Live render and the new AI features are scheduled after core acceptance.
 
 ## Open

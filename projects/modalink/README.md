@@ -2,7 +2,7 @@
 
 Hackathon MVP of the ModaLink designer studio: sketch → AI render → colour variants → brush edit →
 AI advisor and tags → portfolio → Katalog search. UI in Uzbek (Latin); code and prompts in English.
-Spec: `modalink-studio-spec.md` (single source of truth). Docs: `docs/`.
+Product requirements and release order are in the [Andoza PRD](../../docs/PRD.md) and [stage plan](../../docs/STAGES.md). The application docs describe the existing Studio and AI implementation.
 
 ## Ishga tushirish (lokal, kalitlarsiz)
 

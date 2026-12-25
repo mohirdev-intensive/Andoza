@@ -1,4 +1,6 @@
-# Andoza birinchi reliz ishlari
+# Andoza ish bosqichlari
+
+Stage 1–2 avval qabul qilingan lokal natijalar. Stage 3 dan boshlab asosiy oqimlar AI kalitlarisiz ishlashi birinchi o‘rinda. Quyidagi versiyalar ish rejasidagi mo‘ljallar. Har bir amaliy bosqich 1–3 ish kuniga sig‘adigan hajmda olinadi, kattaroq ishlar kichik bosqichlarga bo‘linadi.
 
 ## Stage 1 — Katalogdan yozishmagacha · 0.1.0
 
@@ -19,8 +21,74 @@ Qabul mezoni — dizayner eskiz chizib, statik tasvir oladi. Sahifani qayta ochg
 
 Natija — kechiktirilgan autosave bilan ishlaydigan Playwright ssenariysi avval uchta eskiz so‘rovini qayd etdi. Tuzatishdan keyin bitta eskiz saqlandi, render aynan shu versiyaga bog‘landi va sahifa qayta yuklanganda AI ko‘rinishida tasvir ko‘rindi.
 
-## Ommaviy relizdan oldingi tekshiruv
+## Stage 3 — Tayyor ishlarni portfoliosiga yuklash · 0.3.0
+
+Maqsad — dizayner o‘z faylidan ommaviy portfolio ishini yarata oladi.
+
+- [ ] Onboarding va mavjud portfolio ichidan rasm yuklash yo‘llarini tekshirish. Hozirgi majburiy AI tahlili bog‘liqligini olib tashlash.
+- [ ] Qo‘lda to‘ldiriladigan minimal maydonlar va nashr oqimini kelishish. Mavjud loyiha sahifalarida yuklash, tahrirlash, muqova va nashrni ulash.
+- [ ] Egasi va boshqa foydalanuvchi uchun ruxsatlarni tekshirish. Eski portfolio ishlarini ham ochib ko‘rish.
+
+Qabul mezoni — AI kalitlari berilmagan va `DEMO_MODE=false` bo‘lgan test muhitida dizayner o‘z rasmini yuklaydi, nom va tavsifini tahrirlaydi, nashr qiladi. Boshqa test akkaunti natijani portfolio va katalogdan ochadi.
+
+## Stage 4 — Katalog va shaxsiy xabar · 0.4.0
+
+Maqsad — ikkala rol odatiy navigatsiyadan ish yoki dizayner topib, yozishma boshlaydi.
+
+- [ ] Katalog lentasi, kalit so‘z, filtr va bo‘sh natijani AI kalitlarisiz tekshirish.
+- [ ] Ishdan muallif profiliga, undan shaxsiy chatga o‘tish va javob qaytishini tekshirish.
+
+Qabul mezoni — ikki test akkaunti bilan katalog → portfolio → ikki tomonlama chat oqimi o‘tadi. Faqat kelishilgan xabar turlari ushbu bosqichga kiradi.
+
+## Stage 5 — Profil, tashkilot va taklif · 0.5.0
+
+Maqsad — profil va tashkilotni yuritish hamda taklifni qo‘lda to‘ldirish.
+
+- [ ] Profil va tashkilot sahifalarining asosiy formalarini tekshirish.
+- [ ] Biznes egasining shaxsiy kabineti tarkibini aniqlash.
+- [ ] Biznes akkauntida taklifni AI brifisiz yozish, saqlash va e’lon qilish yo‘lini tekshirish.
+
+Qabul mezoni — foydalanuvchi o‘z profilini tahrirlaydi. Biznes egasi tashkilot profilini boshqaradi va qo‘lda yozilgan taklifni kabinetidan topadi.
+
+## Stage 6 — Hamjamiyat va yarmarka · 0.6.0
+
+Maqsad — kelishilgan hamjamiyat va yarmarka oqimlarini oddiy navigatsiya orqali yakunlash.
+
+- [ ] Xonalar, tanlovlar va yarmarkadagi amaldagi yo‘llarni tekshirish. Har birining qabul ssenariysini belgilash.
+- [ ] Tanlangan ssenariylarda ko‘rinadigan ruxsat va holat xabarlarini tekshirish. Ish hajmi kattalashsa, qo‘shimcha oqimlarni alohida bosqichlarga ajratish.
+
+Qabul mezoni — ikkala rol kelishilgan amallarni o‘z sahifasidan yakunlaydi va natija qayta ochilganda saqlanadi.
+
+## Stage 7 — Asosiy mahsulotni qabul qilish · 0.7.0
+
+Maqsad — staging muhitida asosiy oqimlar o‘zaro ulanib ishlashini tekshirish.
+
+- [ ] Test akkauntlarida nashr, katalog, yozishma, profil, taklif hamda kelishilgan hamjamiyat va yarmarka oqimlarini o‘tish.
+- [ ] AI provayder kalitlarisiz asosiy oqimlarni takrorlash va topilgan to‘siqlarni yopish.
+
+Qabul mezoni — asosiy mahsulot uchun kelishilgan sinovlar AI xizmatlarisiz o‘tadi. Shu tekshiruvdan keyin AI integratsiyasi boshlanadi.
+
+### Mahsulot ko‘lami va alohida relizlar
+
+Hamjamiyat, yarmarka, tanlovlar, media-chat va hamkorlik qabul ko‘lamiga kiradi. Media-chat uchun matn va portfolio ishiga qo‘shimcha ravishda rasm, audio, video va fayl yuborish sinovlari rejalashtiriladi. Qabul tekshiruvlari tegishli relizda bajariladi.
+
+- Guruh chatlari va kanallar bitta relizda chiqariladi.
+- Birgalikdagi Studio boshqa relizda chiqariladi. Bir vaqtda yoki navbat bilan tahrirlash tartibi ochiq.
+
+Ikki relizning versiyasi va tartibi keyin belgilanadi.
+
+## Keyingi AI integratsiyasi
+
+Quyidagi tartib reja taklifi. Agent uchun amal ro‘yxati va har bir kichik bosqich hajmi Stage 7 dan keyin belgilanadi.
+
+| Mo‘ljal | Ish | Qabul mezoni |
+|---|---|---|
+| 0.8.0 | Katalogdagi tabiiy til qidiruvi | Kalit so‘z va gap ko‘rinishidagi so‘rovlar haqiqiy katalog natijalarini beradi. Mos yozuv yo‘qligi va xizmat xatosi alohida ko‘rsatiladi. |
+| 0.9.0 | Chap paneldagi yordamchining dastlabki imkoniyatlari | Yordamchi sayt bo‘yicha savolga javob beradi, mos katalog ishlarini topadi va ularga havola qaytaradi. |
+| 0.10.0 | Agentda dastlabki tahrirlash va yuborish amallari | Kelishilgan amallar odatiy sahifa bilan bir xil server ruxsatlari asosida ishlaydi. Agent bajarilgan amalni faqat muvaffaqiyatdan keyin bildiradi. Qolgan amallar bo‘limma-bo‘lim rejalashtiriladi. |
+| 0.11.0 | Studio’da eskizdan jonli statik render | Saqlangan test eskizidan natija olinadi va qayta ochiladi. Render xatosida eskiz hamda qo‘lda portfolio yuritish oqimi saqlanadi. |
+
+### Avvalgi AI sinovlari
 
 - [x] Gemini orqali sintetik matn tarjimasi va eskiz tahlilini jonli API’da tekshirish.
-- [ ] Replicate’da `google/nano-banana-2` modeli uchun bepul API sinovi mavjudligini tekshirish. Imkon bo‘lsa, test akkaunti va sintetik eskiz bilan eskiz → jonli render → sahifani qayta ochganda saqlangan natijani tekshirish.
-- [ ] Dizayner oqimi qabul qilingach, biznes oqimiga o‘tish. Staging’da test akkauntlari bilan jonli katalog va chatni tekshirish.
+- [x] Replicate’da akkaunt va `google/nano-banana-2` model ma’lumotini o‘qish. Jonli render uchun kredit yoki budjet qarori AI bosqichiga ko‘chirildi.

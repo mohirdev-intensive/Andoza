@@ -1,14 +1,21 @@
 ## Now
-Phase 4, local milestone 0.2.1. Andoza tracks the application directly under `projects/modalink/`.
-Gemini translation passed through the local app, and prior live analysis and demo sketch-to-render checks passed. Replicate account and model access returned HTTP 200, and no-cost prediction access remains unconfirmed. Finish designer acceptance before business acceptance.
-Vercel CLI built a protected preview from Andoza commit `6fe932d` with Supabase variables. Preview acceptance and GitHub App access for automatic deployments are pending.
+Phase 4, local milestone 0.2.1. The `hamjamiyat` branch removes header search from Home and Studio and will hold the Community design and build before merging into `main`.
+Community design is paused. None of the three Canvas directions were approved. On return, agree on visual direction before drafting another layout, and verify the designer Home and portfolio upload checkpoint.
+The protected Vercel preview and GitHub App access remain pending for staging acceptance. Live render and the new AI features are scheduled after core acceptance.
 
 ## Open
-- [ ] Confirm Replicate trial access for an image-to-image model and verify a designer sketch-to-render
-- [ ] Complete the designer acceptance checks before starting the business acceptance checks
+
+- [ ] Verify the agreed dashboard routing, latest draft, activity links, and empty states when implemented
+- [ ] Review Gmail code delivery for ModaLink password recovery and define account linking and the existing-account transition before implementation
+- [ ] Confirm the minimum fields and upload limits for manual portfolio publishing
+- [ ] Verify upload, edit, publish, and public viewing without AI keys
+- [ ] Verify the core catalog, direct chat, profile, organization, and offer flows without AI keys
+- [ ] Define the contents of the private business workspace
+- [ ] Define acceptance scenarios for community, fairs, contests, media chat, and collaboration
+- [ ] Schedule separate releases for groups and channels and for collaborative Studio
 - [ ] Verify the protected Vercel preview using an authorized Vercel account and staging configuration
 - [ ] Grant the Vercel GitHub App access to `mohirdev-intensive/Andoza`, connect the existing Vercel project to `main`, and verify a deployment from Andoza
-- [ ] Confirm the staging environment and complete first-release acceptance checks
+- [ ] Complete core staging acceptance before integrating AI catalog search, the sidebar assistant, and live rendering
 
 ## Phases
 - [ ] 4. Build: stage by stage, VERSION + CHANGELOG + git tag per stage

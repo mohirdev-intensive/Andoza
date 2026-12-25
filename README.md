@@ -1,6 +1,6 @@
 # Andoza
 
-Andoza moda dizaynerlari va biznes egalarini bog‘laydi. Biznes egasi katalogdan mos dizayner va ishlarni topadi, portfoliosini ko‘radi va shaxsiy xabar yozadi. Dizayner Studio’da eskiz chizishi va undan statik AI tasvirini olishi mumkin.
+Andoza moda dizaynerlari va biznes egalarini bog‘laydi. Lokal demoda biznes egasi katalogdan dizayner va ishlarni topadi, portfoliosini ko‘radi va shaxsiy xabar yozadi. Dizayner Studio’da eskiz chizishi va demo render natijasini ko‘rishi mumkin.
 
 Andoza reposini klon qilganda ilova kodi `projects/modalink/` ichiga tushadi. [Birinchi reliz talablari](docs/PRD.md), [ish bosqichlari](docs/STAGES.md) va [arxitektura](docs/ARCHITECTURE.md) shu repoda yuritiladi.
 

@@ -14,6 +14,87 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-25 — Bir xil vazifani uch xil joylashuvda tekshirish
+
+- **Faza / stage:** 4, Hamjamiyat Canvas maketlari.
+- **Qaror / vaziyat:** To‘rt bo‘lim Tahririyat, Ustaxona va Klub variantlarida chizildi. Navigatsiya joyi va fikr so‘rash oqimi har birida farq qiladi.
+- **Nega:** Bir xil a’zo vazifasini turli joylashuvlarda solishtirish navigatsiya va asosiy amalni qayerdan topish osonligini baholashga yordam beradi.
+- **Muqobil:** Bir joylashuv uchun turli rang palitralarini sinab ko‘rish mumkin. Bu tuzilma tasdiqlangach vizual uslub tanlash uchun mos keladi.
+- **Tekshiruv savoli:** Har uch variantda «Fikr so‘rash»ni qayerdan boshlash mumkin?
+- **Holat:** needs review
+
+## 2026-12-25 — Maketda birinchi amalni mahsulot vazifasiga moslash
+
+- **Faza / stage:** 4, Hamjamiyat Canvas maketlari.
+- **Qaror / vaziyat:** Lentada «Fikr so‘rash» asosiy amal sifatida, A/B variantli post esa fikr yig‘ish namunasi sifatida chizildi.
+- **Nega:** Dizayner kirishi bilan fikr so‘rashni qayerdan boshlashini ko‘radi. To‘rt ekranda bir xil navigatsiya bo‘limlar orasida o‘tishni tanish qiladi.
+- **Muqobil:** Barcha bo‘limlarga havolalari bor umumiy Hamjamiyat ekranidan boshlash mumkin. Bo‘limlarni birvarakayiga tanishtirish ustuvor bo‘lganda shu yechim mos keladi.
+- **Tekshiruv savoli:** Lentaga kirgan dizayner birinchi qarashda qanday amalni topishi kerak?
+- **Holat:** needs review
+
+## 2026-12-25 — Hamjamiyat ekranini foydalanuvchi oqimi orqali loyihalash
+
+- **Faza / stage:** 4, Hamjamiyat dizayni.
+- **Qaror / vaziyat:** Birinchi qoralama uchun portfolio ishini Lentada ulashish va izoh olish oqimi taklif qilindi.
+- **Nega:** Bitta aniq oqimda kirish nuqtasi, asosiy amal, saqlangan natija va xato holati ko‘rinadi. Mavjud sahifa va forma bu oqimni tekshirish uchun tayanch beradi.
+- **Muqobil:** Hamjamiyat bo‘limlariga yo‘naltiradigan umumiy sahifadan boshlash mumkin. Bu dastlab barcha bo‘limlarni ko‘rsatish muhim bo‘lsa mos keladi.
+- **Tekshiruv savoli:** Post muvaffaqiyatli joylanganini qaysi natija orqali tekshiramiz?
+- **Holat:** needs review
+
+## 2026-12-25 — Umumiy Topbar’dagi qidiruvni sahifaga bog‘lash
+
+- **Faza / stage:** 4, Hamjamiyat branchidagi dastlabki UI o‘zgarishi.
+- **Qaror / vaziyat:** `Topbar` joriy manzilga qarab qidiruv formasini render qiladi. Bosh sahifa va Studio’da forma chiqmaydi.
+- **Nega:** Sahifalar bir xil `Topbar` ishlatadi. Shart bitta joyda tursa, menyu va profil tugmalari bilan bog‘liq kodni takrorlashga hojat qolmaydi.
+- **Muqobil:** Har bir sahifaga alohida header qo‘yish mumkin. Sahifalarning header tuzilishi keskin farq qilsa, bu yondashuv mos keladi.
+- **Tekshiruv savoli:** Brauzerda yon menyu orqali Studio’dan Katalogga o‘tganda `Topbar` qidiruvni qaysi ma’lumotga qarab ko‘rsatadi?
+- **Holat:** needs review
+
+## 2026-12-25 — Provayder akkaunti va ModaLink logini
+
+- **Faza / stage:** 4, parolni tiklash maketi.
+- **Qaror / vaziyat:** Gmail manzilini mustaqil ro‘yxatdan o‘tishda tasdiqlash kelishildi. Faqat Google yoki Telegram bilan ro‘yxatdan o‘tgan foydalanuvchiga birinchi ModaLink parolini yaratganda login ham tanlash taklif qilindi.
+- **Nega:** Masalan, Telegram orqali kiradigan dizaynerda keyingi kirish formasiga yozadigan ModaLink logini bo‘lmasligi mumkin. Login va birinchi ModaLink paroli bir qadamda yaratilsa, foydalanuvchi ikkalasiga ham ega bo‘ladi.
+- **Muqobil:** ModaLink login-parolini keyin profil sozlamalarida alohida ulash.
+- **Tekshiruv savoli:** ModaLink logini bor foydalanuvchi parolni tiklaganda qaysi maydonni yangidan to‘ldiradi?
+- **Holat:** needs review
+
+## 2026-12-25 — Kirish nomi va parolni tiklash kanali
+
+- **Faza / stage:** 4, parolni tiklash maketi.
+- **Qaror / vaziyat:** Dasturchi tiklash kodini akkauntga bog‘langan Telegram yoki Gmail orqali yuborishni belgiladi. Mustaqil login-parol bilan ochilgan akkaunt uchun Gmail’ni oldindan bog‘lash va tasdiqlash taklif qilindi.
+- **Nega:** ModaLink logini alohida nom. Gmail orqali tiklash uchun akkauntning tiklash manzili oldindan ma’lum bo‘lishi kerak.
+- **Muqobil:** Tiklash kanalini foydalanuvchi tanlaydigan oqimda ham tanlangan kanalni oldindan bog‘lash va tasdiqlash kerak bo‘ladi.
+- **Tekshiruv savoli:** ModaLink loginini o‘zi yaratgan foydalanuvchiga tiklash kodi qaysi manzilga boradi?
+- **Holat:** needs review
+
+## 2026-12-25 — Mustaqil login va provayder orqali kirish
+
+- **Faza / stage:** 4, kirish oqimi maketi.
+- **Qaror / vaziyat:** Dasturchi ModaLink login-paroli, Google va Telegram uchta kirish va ro‘yxatdan o‘tish usuli ekanini aniqlashtirdi. Bu Google yoki Telegramdan keyin majburiy login-parol yaratish taklifini almashtiradi.
+- **Nega:** Foydalanuvchi o‘zi tanlagan usul bilan qayta kira oladi. Rol tanlash uchala yangi akkauntga ham tegishli.
+- **Muqobil:** Har bir akkauntga ModaLink login-parolini majburiy yaratish qo‘shimcha qadam talab qiladi.
+- **Tekshiruv savoli:** Telegram orqali ro‘yxatdan o‘tgan dizayner keyingi safar qaysi tugmani bosadi?
+- **Holat:** needs review
+
+## 2026-12-25 — Ro‘yxatdan o‘tishdan keyingi qayta kirish
+
+- **Faza / stage:** 4, kirish oqimi maketi.
+- **Qaror / vaziyat:** Google yoki Telegram orqali akkauntini tasdiqlagan yangi foydalanuvchiga rol tanlashdan keyin ModaLink login-parolini yaratish qadami taklif qilindi.
+- **Nega:** Mavjud akkauntlar uchun kelishilgan login-parol oynasidan foydalanish uchun yangi foydalanuvchi qayerda bu ma’lumotlarni olishi oqimda ko‘rinishi kerak.
+- **Muqobil:** Login-parolni ro‘yxatdan keyin profil sozlamalarida yaratish mumkin. Bunda foydalanuvchi birinchi sessiya tugashidan avval uni o‘tkazib yuborishi mumkin.
+- **Tekshiruv savoli:** Google orqali ro‘yxatdan o‘tgan yangi dizayner keyingi safar ModaLink’ka qaysi ma’lumot bilan kiradi?
+- **Holat:** needs review
+
+## 2026-12-25 — Asosiy foydalanuvchi oqimi va AI bog‘liqligi
+
+- **Faza / stage:** 4, Stage 3 rejasi.
+- **Qaror / vaziyat:** Avval dizaynerning AI talab qilmaydigan ish yuklash va portfolio nashri oqimini tekshiramiz. Keyin katalog va yozishmagacha bo‘lgan yo‘lni yakunlaymiz.
+- **Nega:** Tayyor ishi bor dizayner faylni darhol ko‘rsata oladi. AI kalitlari bo‘lmagan sinov majburiy tahlil kabi yashirin bog‘liqliklarni ko‘rsatadi.
+- **Muqobil:** Eskizdan jonli render oqimini birinchi yakunlash uchun provayder kirishi va sifat sinovi oldin kerak bo‘lardi.
+- **Tekshiruv savoli:** Nega portfolio nashrini `DEMO_MODE=false` va AI kalitlarisiz sinaymiz?
+- **Holat:** needs review
+
 ## 2026-12-25 — Bitta AI xizmatini lokalda sinash
 
 - **Faza / stage:** 4, jonli AI sinovi.

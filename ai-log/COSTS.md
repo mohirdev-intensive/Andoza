@@ -52,4 +52,40 @@
 
 | 2026-12-25 | Codex / GPT-6 | 4 | 0.10 | unknown | unknown | Bugungi jurnaldagi ikki so‘rov oralig‘i 6 daqiqa. Git commit, Gemini tarjimasi va Replicate kirishi tekshirildi. |
 
+| 2026-12-25 | Codex / GPT-6 | 4 | 0.00 | unknown | unknown | Bitta jurnallangan so‘rov. TZ va bosqichlar yangilandi, AI’siz portfolio oqimi rejalandi. |
+
+| 2026-12-25 | Codex / GPT-6 | 4 | 0.00 | unknown | unknown | Bitta jurnallangan so‘rov. 3, 4 va 12-savol javoblari hujjatlarga kiritildi. |
+
+| 2026-12-25 | Codex / GPT-6 | 4 | 0.00 | unknown | unknown | Bitta jurnallangan so‘rov. Kirish oqimi va Andoza Canvas maketlari tayyorlandi. |
+
+| 2026-12-25 | Codex / GPT-6 | 4 | 0.00 | unknown | unknown | Bitta jurnallangan so‘rov. Hamjamiyat branchi va yuqori qidiruv maydoni. |
+
+| 2026-12-25 | Codex / GPT-6 | 4 | 0.00 | unknown | unknown | Bitta jurnallangan so‘rov. Uch kirish usuli TZ va Canvas’da yangilandi. |
+
+| 2026-12-25 | Codex / GPT-6 | 4 | 0.00 | unknown | unknown | Bitta jurnallangan so‘rov. Parolni tiklash talablari va Canvas ekranlari yangilandi. |
+
+| 2026-12-25 | Codex / GPT-6 | 4 | 0.00 | unknown | unknown | Bitta jurnallangan so‘rov. Gmail tasdig‘i va kod xabarlari Canvas’da chizildi. |
+
+| 2026-12-25 | Codex / GPT-6 | 4 | 0.00 | unknown | unknown | Bitta jurnallangan so‘rov. Qidiruv o‘zgarishi commiti va Hamjamiyat Lenta qoralamasi. |
+
+| 2026-12-25 | Codex / GPT-6 | 4 | 0.00 | unknown | unknown | Bitta jurnallangan so‘rov. TZ va Canvas’da parolni tiklash usuli tuzatildi. |
+
+| 2026-12-25 | Codex / GPT-6 | 4 | 0.00 | unknown | unknown | Bitta jurnallangan so‘rov. Dizaynerning kirishdan keyingi holati ko‘rib chiqildi. |
+
+| 2026-12-25 | Codex / GPT-6 | 4 | 0.00 | unknown | unknown | Bitta jurnallangan so‘rov. Hamjamiyat imkoniyatlari va maqsadi ko‘rib chiqildi. |
+
+| 2026-12-25 | Codex / GPT-6 | 4 | 0.00 | unknown | unknown | Bitta jurnallangan so‘rov. Dizayner Bosh sahifasining to‘rtta Canvas maketi chizildi. |
+
+| 2026-12-25 | Codex / GPT-6 | 4 | 0.00 | unknown | unknown | Bitta jurnallangan so‘rov. Dizayner Bosh sahifasining umumiy tuzilmasi va bo‘sh holatlari yangilandi. |
+
+| 2026-12-25 | Codex / GPT-6 | 4 | 0.00 | unknown | unknown | Bitta jurnallangan so‘rov. Bosh sahifa maketi bo‘yicha takliflar qayd etildi. |
+
+| 2026-12-25 | Codex / GPT-6 | 4 | 0.00 | unknown | unknown | Bitta jurnallangan so‘rov. Hamjamiyatning to‘rtta Canvas maketi. |
+
+| 2026-12-25 | Codex / GPT-6 | 4 | 0.00 | unknown | unknown | Bitta jurnallangan so‘rov. Bosh sahifa va undan o‘tishlar maketlari yangilandi. |
+
+| 2026-12-25 | Codex / GPT-6 | 4 | 0.00 | unknown | unknown | Bitta jurnallangan so‘rov. Hamjamiyat Canvas maketlari uch xil variantda qayta chizildi. |
+
+| 2026-12-25 | Codex / GPT-6 | 4 | 0.00 | unknown | unknown | Bitta jurnallangan so‘rov. Hamjamiyat dizayni to‘xtatildi va branch checkpointi tayyorlandi. |
+
 **Jami:** 1.06 soat ma’lum · tokenlar unknown · narx unknown

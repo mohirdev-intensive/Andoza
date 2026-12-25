@@ -2,6 +2,8 @@
 
 Manbalar 2026-12-21 kuni tekshirildi.
 
+2026-12-25 kuni ustuvorlik asosiy mahsulot oqimlariga o‘zgardi. Quyidagi AI tadqiqoti avvalgi sinovlar uchun yozilgan. Qayta integratsiya tartibi [ish bosqichlarida](STAGES.md).
+
 ## AI provayderlari bo‘yicha yangilanish — 2026-12-24
 
 - Gemini 3.5 Flash-Lite matn va rasm kirishini hamda strukturali matn chiqishini qo‘llaydi. Google narx jadvali mos akkauntlar uchun bepul tarifni ko‘rsatadi. Dizayner sinovida sintetik matn va rasmdan foydalanamiz. [Model hujjati](https://aistudio.google.com/docs/models/gemini-3.5-flash-lite) · [Narxlar](https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite)

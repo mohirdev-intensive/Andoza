@@ -19,7 +19,7 @@ import { recommendBusinesses } from "@/lib/fair-service";
 import { businessHome, designerHome } from "@/lib/home";
 import { curated } from "@/lib/katalog";
 import { withOrgs } from "@/lib/offers";
-import { OFFER_TYPES, type OfferType } from "@/lib/schemas/platform";
+import { OFFER_TYPES } from "@/lib/schemas/platform";
 import { go, missing, ok, type PageQuery, type PageResult, safeNext } from "./types";
 import { isPortfolioUpload } from "@/lib/slug";
 
@@ -348,8 +348,9 @@ const newOffer = async (q: PageQuery) => {
   const profile = await needProfile("/takliflar/yangi");
   if (isResult(profile)) return profile;
   if (profile.role !== "business") return go("/takliflar");
+  if (q.tur === "contest") return go("/profil/hamjamiyat?bolim=tanlovlar");
   if (!(await getRepo().listMemberships(profile.id)).length) return go("/tashkilot/yangi");
-  const type: OfferType = (OFFER_TYPES as readonly string[]).includes(String(q.tur)) ? (q.tur as OfferType) : "freelance";
+  const type = OFFER_TYPES.find((offerType) => offerType === q.tur) ?? "freelance";
   return ok({ type });
 };
 
@@ -395,22 +396,40 @@ const community = async (q: PageQuery) => {
   const news = q.filter === "news";
   const filter = FEED_FILTERS.find((f) => f === q.filter) ?? "all";
   const posts = news ? await hydratePosts(viewer, await repo.listPosts({ kinds: ["news"], limit: 30 })) : await feed(viewer, filter);
-  const [rooms, contests, suggestions, myWorks] = await Promise.all([
-    roomsOverview(viewer),
-    withOrgs(await repo.listOffers({ type: "contest", status: ["open"] })),
-    viewer?.role === "designer" ? collaboratorSuggestions(viewer) : Promise.resolve([]),
-    viewer?.role === "designer" ? repo.listWorksByOwner(viewer.id, { publishedOnly: true }).then(toWorkCards) : Promise.resolve([]),
+  const candidates = !news && filter === "all" && viewer?.role === "designer" ? await collaboratorSuggestions(viewer) : [];
+  const suggestions = await Promise.all(candidates.map(async ({ id, profile }) => {
+    const published = await repo.listWorksByOwner(id, { publishedOnly: true });
+    const work = published.find((item) => item.id === profile.favorite_work_id && item.slug) ?? published.find((item) => item.slug);
+    if (!work) return null;
+    const [card] = await toWorkCards([work]);
+    return {
+      id,
+      profile: { full_name: profile.full_name, avatar_url: profile.avatar_url, handle: profile.handle, city: profile.city },
+      work: { slug: card.slug, title: card.title, cover_url: card.cover_url },
+    };
+  }));
+  return ok({ news, filter, meId: viewer?.id ?? null, posts: plain(posts), suggestions: suggestions.filter((item) => item !== null) });
+};
+
+const profileCommunity = async (q: PageQuery) => {
+  const section = q.bolim === "post" ? "post" : q.bolim === "tanlovlar" ? "tanlovlar" : "xonalar";
+  const profile = await needProfile(`/profil/hamjamiyat?bolim=${section}`);
+  if (isResult(profile)) return profile;
+  const repo = getRepo();
+  const [works, rooms, memberships] = await Promise.all([
+    section === "post" && profile.role === "designer" ? repo.listWorksByOwner(profile.id, { publishedOnly: true }).then(toWorkCards) : [],
+    section === "xonalar" ? repo.listRooms() : [],
+    profile.role === "business" ? repo.listMemberships(profile.id) : [],
   ]);
-  const c = contests[0];
+  const orgId = memberships[0]?.org_id;
+  const contests = section === "tanlovlar" && orgId ? await repo.listOffers({ orgId, type: "contest" }) : [];
   return ok({
-    news,
-    filter,
-    meId: viewer?.id ?? null,
-    posts: plain(posts),
-    rooms: rooms.slice(0, 4).map((r) => ({ id: r.id, slug: r.slug, members: r.members, title: r.title })),
-    contest: c ? { id: c.id, title_uz: c.title_uz, prize_uz: c.prize_uz, orgName: c.org?.name ?? null } : null,
-    suggestions: suggestions.map((s) => ({ id: s.id, why_uz: s.why_uz, profile: { full_name: s.profile.full_name, avatar_url: s.profile.avatar_url, handle: s.profile.handle } })),
-    myWorks: myWorks.map((w) => ({ id: w.id, title: w.title, cover_url: w.cover_url })),
+    section,
+    profile: { name: profile.full_name, avatar: profile.avatar_url, role: profile.role },
+    hasOrg: !!orgId,
+    works: works.map((work) => ({ id: work.id, title: work.title, cover_url: work.cover_url })),
+    rooms: rooms.flatMap((room) => room.created_by === profile.id && room.slug ? [{ slug: room.slug, title_uz: room.title_uz ?? room.slug, description_uz: room.description_uz }] : []),
+    contests: contests.map(({ id, status, brief, prize_uz, submissions_close_at, judge_weight }) => ({ id, status, brief, prize_uz, submissions_close_at, judge_weight })),
   });
 };
 
@@ -447,7 +466,11 @@ const room = async (q: PageQuery) => {
 
 const contests = async () => {
   const list = await withOrgs(await getRepo().listOffers({ type: "contest", status: ["open", "judged"] }));
-  return ok({ contests: list });
+  const now = Date.now();
+  return ok({ contests: list.map((item) => ({
+    ...item,
+    accepting: item.status === "open" && (!item.submissions_close_at || Date.parse(item.submissions_close_at) > now),
+  })) });
 };
 
 const CONTEST_TABS = ["ishlar", "reyting", "mening"] as const;
@@ -544,6 +567,7 @@ export const LOADERS = {
   "new-offer": newOffer,
   offer,
   community,
+  "profile-community": profileCommunity,
   rooms,
   room,
   contests,

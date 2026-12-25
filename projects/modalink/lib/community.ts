@@ -47,12 +47,13 @@ export async function hydratePosts(viewer: Profile | null, posts: Post[]): Promi
 
 export async function feed(viewer: Profile | null, filter: FeedFilter): Promise<PostDTO[]> {
   const repo = getRepo();
-  let posts: Post[];
-  if (filter === "following") {
-    if (!viewer) return [];
-    const ids = (await repo.listFollows({ followerId: viewer.id })).map((f) => f.target_profile_id).filter((x): x is string => !!x);
-    posts = await repo.listPosts({ authorIds: ids, limit: 50 });
-  } else posts = await repo.listPosts({ kinds: filter === "seeking" ? ["seeking_partner"] : filter === "wip" ? ["wip_poll"] : undefined, limit: 50 });
+  const kinds: Post["kind"][] = filter === "seeking" ? ["seeking_partner"] : filter === "wip" ? ["wip_poll"] : ["post", "seeking_partner", "wip_poll"];
+  const authorIds = filter === "following" && viewer
+    ? (await repo.listFollows({ followerId: viewer.id })).flatMap((f) => f.target_profile_id ? [f.target_profile_id] : [])
+    : undefined;
+  if (filter === "following" && !viewer) return [];
+  const posts = (await repo.listPosts({ kinds, authorIds, limit: 50 }))
+    .filter((post) => post.kind !== "wip_poll" || post.poll?.options.some((option) => option.version_id || option.image_path));
   return hydratePosts(viewer, posts);
 }
 
@@ -79,7 +80,7 @@ export async function pollFromVariants(viewer: Profile, workId: string, versionI
 
 const suggestCache = new TtlCache<{ id: string; why_uz: string }[]>(10 * 60_000);
 
-/** Right column "AI hamkor tavsiyasi" (spec §4.5a): 2 complementary designers. */
+/** Suggest up to two complementary designers for the personalised feed. */
 export async function collaboratorSuggestions(viewer: Profile) {
   const repo = getRepo();
   let items = suggestCache.get(viewer.id);
@@ -115,6 +116,16 @@ export async function roomsOverview(viewer: Profile | null) {
   const unread = viewer ? await repo.unreadCounts(viewer.id) : new Map<string, number>();
   const members = await Promise.all(rooms.map((r) => repo.listConversationMembers(r.id)));
   return rooms
-    .map((r, i) => ({ id: r.id, slug: r.slug!, title: r.title_uz ?? r.slug!, members: members[i].length, joined: !!viewer && members[i].some((m) => m.user_id === viewer.id), unread: unread.get(r.id) ?? 0, last_message_at: r.last_message_at }))
+    .map((r, i) => ({
+      id: r.id,
+      slug: r.slug!,
+      title: r.title_uz ?? r.slug!,
+      description: r.description_uz,
+      cover: r.pinned?.moodboard?.find((path) => /^\/media\/moodboard\/[1-6]\.webp$/.test(path)) ?? null,
+      members: members[i].length,
+      joined: !!viewer && members[i].some((m) => m.user_id === viewer.id),
+      unread: unread.get(r.id) ?? 0,
+      last_message_at: r.last_message_at,
+    }))
     .sort((a, b) => (b.last_message_at ?? "").localeCompare(a.last_message_at ?? ""));
 }

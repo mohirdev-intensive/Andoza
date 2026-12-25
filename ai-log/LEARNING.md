@@ -14,6 +14,96 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-25 — Sozlamalarni serverda egasiga bog‘lash
+
+- **Faza / stage:** 4, Hamjamiyat maketlarini ilovaga ko‘chirish.
+- **Qaror / vaziyat:** Xona sozlamasi faqat yaratuvchiga, tanlov sozlamalari esa tashkilot a’zosiga ochiladi. Tanlov qoralamasini e’lon qilishda server joriy holat va muddatni yozuvni yangilash vaqtida tekshiradi.
+- **Nega:** Tugmani interfeysda yashirishning o‘zi ruxsatni himoya qilmaydi. Ikki so‘rov bir paytda kelsa ham e’lon qilingan tanlov qoralama sifatida qayta yozilmaydi.
+- **Muqobil:** Har bir formaga alohida ruxsat tizimi yaratish o‘rniga mavjud profil va tashkilot tekshiruvlaridan foydalanildi.
+- **Tekshiruv savoli:** Xona sozlamasi tugmasini yashirishdan tashqari server nega xona egasini tekshiradi?
+- **Holat:** needs review
+
+## 2026-12-25 — Postdagi amallarni bitta qatorda jamlash
+
+- **Faza / stage:** 4, Hamjamiyat Lenta maketi.
+- **Qaror / vaziyat:** Yoqtirish, izohlar soni va ulashish surat ostida bir qatorda. AI tavsiyasi muallif qatorida kichik belgi bilan ko‘rsatiladi.
+- **Nega:** Amallar bir joyda topiladi va takroriy yozuvlar olib tashlanganda suratga ko‘proq e’tibor tushadi.
+- **Muqobil:** Izohlar uchun alohida qator ularni ko‘proq ko‘zga tashlaydi va ko‘proq vertikal joy oladi.
+- **Tekshiruv savoli:** Izohlar soni ikki marta ko‘rinsa, foydalanuvchi uchun qanday chalkashlik paydo bo‘lishi mumkin?
+- **Holat:** needs review
+
+## 2026-12-25 — Bir xil navigatsiyada uch xil kontent tuzilishi
+
+- **Faza / stage:** 4, Hamjamiyat maketlari.
+- **Qaror / vaziyat:** Xonalar taqqoslash uchun ikki ustunda, tanlov muddat va sovrin bilan bir blokda, yangiliklar esa sarlavha va manzilga o‘tish amali bilan chizildi.
+- **Nega:** Turli sahifalarda foydalanuvchi turli ma’lumot asosida qaror qiladi. Umumiy navigatsiya esa bo‘limlar orasida yo‘l topishni osonlashtiradi.
+- **Muqobil:** Hammasiga bir xil karta tartibi ishlatish tezroq, ammo faol tanlov muddatini yoki xonalar orasidagi farqni ko‘rishni qiyinlashtiradi.
+- **Tekshiruv savoli:** Xonalar uchun a’zolar soni va tanlovlar uchun muddat nima sababdan birinchi ekranda bo‘lishi kerak?
+- **Holat:** needs review
+
+## 2026-12-25 — Post formasi uchun alohida ochiladigan oyna
+
+- **Faza / stage:** 4, Hamjamiyat Lentasi.
+- **Qaror / vaziyat:** «Post yaratish» tugmasi bosilganda yozish formasi alohida ochiladigan desktop maket chizildi.
+- **Nega:** O‘qish uchun kirgan odamga postlar tezroq ko‘rinadi. Yozishni boshlash amali o‘z nomi bilan topiladi.
+- **Muqobil:** Doim ochiq forma post yozishni bir bosqichga qisqartiradi va har safar Lentadan joy oladi.
+- **Tekshiruv savoli:** Qaysi holatda doim ko‘rinadigan forma foydalanuvchi uchun qulayroq bo‘lishi mumkin?
+- **Holat:** needs review
+
+## 2026-12-25 — Kengroq Lenta uchun suratni ramkaga moslash
+
+- **Faza / stage:** 4, Hamjamiyat desktop maketi.
+- **Qaror / vaziyat:** 1440 px maketdagi Lenta uchun 960 px ustun tanlandi. Suratlar shu kenglikka mos ramkada asosiy obyekti ko‘rinadigan qilib qirqildi.
+- **Nega:** Kengroq ramka kiyim detallarini kattaroq ko‘rsatadi. Suratni cho‘zish kiyim siluetini buzadi.
+- **Muqobil:** Suratni to‘liq sig‘dirish qirqishni kamaytiradi, ammo ramkada bo‘sh joy qolishi mumkin.
+- **Tekshiruv savoli:** Keng ramkaga moslashda surat cho‘zilsa kiyim silueti qanday o‘zgaradi?
+- **Holat:** needs review
+
+## 2026-12-25 — Tavsiya qilingan dizaynerning ishini Lenta ichida ko‘rsatish
+
+- **Faza / stage:** 4, Hamjamiyat Lenta maketi.
+- **Qaror / vaziyat:** Tavsiya postlar orasida o‘sha kenglikda, to‘liq portfolio surati va ishga o‘tish tugmasi bilan chiqadi. Maketdagi filtr nomi «Siz uchun».
+- **Nega:** Dizayner tavsiya qilingan odam bilan tanishishdan oldin uning uslubini ishning o‘zidan ko‘radi.
+- **Muqobil:** Ixcham profil tavsiyasi kam joy oladi, ammo uning ishlarini baholash uchun yana profilga o‘tish kerak.
+- **Tekshiruv savoli:** Tavsiya yorlig‘i va portfolio ishiga havola qanday ikki vazifani bajaradi?
+- **Holat:** needs review
+
+## 2026-12-25 — Portfolio rasmlarini Lenta postida ko‘rsatish
+
+- **Faza / stage:** 4, Hamjamiyat Lenta maketi.
+- **Qaror / vaziyat:** Maketda postning birinchi surati to‘liq kenglikda. Bir necha suratli post uchun karusel va joriy surat raqami chizildi.
+- **Nega:** Kiyim silueti va mato detallari kattaroq ko‘rinadi. Raqam postda yana surat borligini bildiradi.
+- **Muqobil:** Yonma-yon rasmlar ikki variantni darhol solishtirishni osonlashtiradi, lekin rasmga ajratilgan kenglik kamayadi.
+- **Tekshiruv savoli:** Qaysi holatda dizaynerga karusel o‘rniga yonma-yon tasvirlar qulay bo‘ladi?
+- **Holat:** needs review
+
+## 2026-12-25 — Navigatsiya va post yozish amalini joylashuv bilan ajratish
+
+- **Faza / stage:** 4, Hamjamiyat Lenta maketi.
+- **Qaror / vaziyat:** Bo‘lim havolalari sarlavha ostiga, filtrlar post formasidan keyin, yordamchi kartalar o‘ng ustunga joylandi.
+- **Nega:** Bo‘limlar qayerga olib borishi, filtrlar qaysi postlarga ta’sir qilishi va postni qayerdan yozish mumkinligi ko‘zga tezroq tashlanadi.
+- **Muqobil:** Navigatsiyani sarlavhaning o‘ngida qoldirish keng joydan foydalanadi, lekin chapdagi Lenta amallari bilan o‘qish tartibi ikkiga bo‘linadi.
+- **Tekshiruv savoli:** Bo‘lim havolalari bilan Lenta filtrlari sahifaning qaysi qismini o‘zgartiradi?
+- **Holat:** needs review
+
+## 2026-12-25 — Mobil menyuni keyingi qatorga o‘tkazish
+
+- **Faza / stage:** 4, Hamjamiyat navigatsiyasi.
+- **Qaror / vaziyat:** To‘rtta bo‘lim havolasi tor ekranda `flex-wrap` bilan keyingi qatorga o‘tadi.
+- **Nega:** 375 px kenglikda menyu avval 7 px tashqariga chiqardi. Qatorga o‘tishga ruxsat berish bilan havolalar ekranga sig‘adi.
+- **Muqobil:** Gorizontal aylantirish havolalarni bir qatorda ushlab turadi, foydalanuvchi qolgan bo‘limlarni ko‘rish uchun menyuni surishi kerak bo‘ladi.
+- **Tekshiruv savoli:** `flex-wrap` menyuning keng va tor ekranda joylashuviga qanday ta’sir qiladi?
+- **Holat:** needs review
+
+## 2026-12-25 — Lokal ko‘rik uchun alohida demo ombori
+
+- **Faza / stage:** 4, dizayner Bosh sahifasini lokal ko‘rish.
+- **Qaror / vaziyat:** Lokal server vaqtinchalik omborga tayyor demo profillarini yuklab ishga tushirildi.
+- **Nega:** Portfolio ma’lumotlari darhol ko‘rinadi va sinovdagi tahrirlar mavjud loyiha ma’lumotlariga aralashmaydi.
+- **Muqobil:** Avvalgi lokal ombor undan oldingi tajribani davom ettirish kerak bo‘lganda qulay.
+- **Tekshiruv savoli:** `LOCAL_DATA_DIR` boshqa papkaga yo‘naltirilganda fayllar qayerga yoziladi?
+- **Holat:** needs review
+
 ## 2026-12-25 — Takroriy portfolio yuklashda bitta ishni saqlash
 
 - **Faza / stage:** 4, dizayner Bosh sahifasi va portfolio yuklash.

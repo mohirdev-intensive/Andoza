@@ -57,7 +57,9 @@ Qabul mezoni — foydalanuvchi o‘z profilini tahrirlaydi. Biznes egasi tashkil
 
 Maqsad — kelishilgan hamjamiyat va yarmarka oqimlarini oddiy navigatsiya orqali yakunlash.
 
-- [ ] Xonalar, tanlovlar va yarmarkadagi amaldagi yo‘llarni tekshirish. Har birining qabul ssenariysini belgilash.
+- [ ] Canvas’dagi Lenta, G‘oya xonalari, Tanlovlar va Yangiliklarni lokal ilovada qabul qilish.
+- [ ] Profildan post joylash, xona yaratish va sozlash, tanlov qoralamasi va e’lonini tekshirish. Administrator orqali yangilik nashri alohida keyingi bosqich.
+- [ ] Yarmarkadagi amaldagi yo‘llarni tekshirish va qabul ssenariylarini belgilash.
 - [ ] Tanlangan ssenariylarda ko‘rinadigan ruxsat va holat xabarlarini tekshirish. Ish hajmi kattalashsa, qo‘shimcha oqimlarni alohida bosqichlarga ajratish.
 
 Qabul mezoni — ikkala rol kelishilgan amallarni o‘z sahifasidan yakunlaydi va natija qayta ochilganda saqlanadi.

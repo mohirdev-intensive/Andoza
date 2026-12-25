@@ -586,11 +586,14 @@ function DesignerView({ profile, tab, viewer, works, followed, selectedCount, co
         </div>
         <div className="no-print flex flex-wrap gap-2.5">
           {isOwner ? (
-            <ProfileEditor
-              autoOpen={editOpen}
-              initial={{ services, favorite_work_id: profile.favorite_work_id ?? null, favorite_quote: profile.favorite_quote ?? null, education_uz: profile.education_uz ?? null, open_to: profile.open_to }}
-              works={works.map((w) => ({ id: w.id, title: w.title, cover_url: w.cover_url }))}
-            />
+            <>
+              <Link href="/profil/hamjamiyat" className={buttonVariants({ variant: "secondary", size: "lg" })}>Hamjamiyat boshqaruvi</Link>
+              <ProfileEditor
+                autoOpen={editOpen}
+                initial={{ services, favorite_work_id: profile.favorite_work_id ?? null, favorite_quote: profile.favorite_quote ?? null, education_uz: profile.education_uz ?? null, open_to: profile.open_to }}
+                works={works.map((w) => ({ id: w.id, title: w.title, cover_url: w.cover_url }))}
+              />
+            </>
           ) : (
             <>
               <FollowButton profileId={profile.id} initial={followed} signedIn={!!viewer} />
@@ -844,9 +847,12 @@ function OrgView({ org, news, isMember, viewer, ownerId, followed, followers, of
               {ownerId && <ContactDialog toProfileId={ownerId} toName={org.name} viewerRole={viewer?.role ?? null} label="Xabar yozish" />}
             </>
           ) : (
-            <Link href="/takliflar/yangi" className={buttonVariants({ variant: "primary", size: "lg" })}>
-              <Spark className="size-4" /> Yangi taklif
-            </Link>
+            <>
+              <Link href="/profil/hamjamiyat" className={buttonVariants({ variant: "on-dark", size: "lg" })}>Hamjamiyat boshqaruvi</Link>
+              <Link href="/takliflar/yangi" className={buttonVariants({ variant: "primary", size: "lg" })}>
+                <Spark className="size-4" /> Yangi taklif
+              </Link>
+            </>
           )}
         </div>
       </section>

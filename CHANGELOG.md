@@ -2,6 +2,18 @@
 
 Notable changes to this project. Newest first. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions: [SemVer](https://semver.org/).
 
+## 2026-12-25 — Apply the Community designs and add profile management
+
+### Added
+
+- Manage community posts, idea rooms, and organisation contests from the profile.
+- Publish a contest from a manual draft with a deadline, prize, and judging split.
+
+### Changed
+
+- Apply the streamlined layouts to the feed, rooms, contests, and news.
+- Show recommended designers’ published work inline and display multiple post images in a carousel.
+
 ## 2026-12-25 — Checkpoint the designer dashboard and manual portfolio uploads
 
 ### Added
@@ -20,6 +32,10 @@ Notable changes to this project. Newest first. Format: [Keep a Changelog](https:
 ### Changed
 
 - Remove the shared header search from the signed-in Home dashboard and Studio pages.
+
+### Fixed
+
+- Keep Community navigation links within the viewport on narrow screens.
 
 ## 2026-12-24 — Switch AI providers for the upcoming release
 

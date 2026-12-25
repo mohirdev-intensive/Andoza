@@ -26,17 +26,20 @@ export function Composer({ works, me }: { works: { id: string; title: string; co
   const [ai, setAi] = useState(0);
   async function submit(e: React.FormEvent) {
     e.preventDefault();
+    if (busy) return;
     setBusy(true);
-    const res = await apiFetch("/api/posts", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kind: seeking ? "seeking_partner" : "post", body_uz: body, work_ids: picked }) });
-    const d = await res.json().catch(() => ({}));
-    setBusy(false);
-    if (!res.ok) return toast.error(d.error?.message_uz ?? "Post joylanmadi");
-    setBody("");
-    setPicked([]);
-    setSeeking(false);
-    setShowWorks(false);
-    toast.success("Post joylandi");
-    router.refresh();
+    try {
+      const res = await apiFetch("/api/posts", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kind: seeking ? "seeking_partner" : "post", body_uz: body, work_ids: picked }) });
+      const data = await res.json().catch(() => null);
+      if (!res.ok || !data?.post?.id) return toast.error(data?.error?.message_uz ?? "Post joylanmadi");
+      toast.success("Post joylandi");
+      router.refresh();
+      router.push(`/hamjamiyat#post-${data.post.id}`);
+    } catch {
+      toast.error("Post joylanmadi. Qayta urinib ko‘ring.");
+    } finally {
+      setBusy(false);
+    }
   }
   const tool = "inline-flex h-9 items-center gap-1.5 rounded-[10px] px-2.5 text-[13px] font-semibold transition-colors hover:bg-ivory";
   return (
@@ -44,7 +47,7 @@ export function Composer({ works, me }: { works: { id: string; title: string; co
       <form onSubmit={submit} className="space-y-3">
         <div className="flex items-start gap-3">
           {me && <Face name={me.name} src={me.avatar} size={40} />}
-          <Textarea aria-label="Post matni" rows={body ? 3 : 1} value={body} onChange={(e) => setBody(e.target.value)} placeholder="Bugun nima ustida ishlayapsiz?" maxLength={2000} className="min-h-11 rounded-[22px] border-transparent bg-ivory px-4 py-2.5" />
+          <Textarea aria-label="Post matni" rows={4} value={body} onChange={(e) => setBody(e.target.value)} placeholder="Ishingiz haqida yozing yoki hamjamiyatga savol bering…" maxLength={2000} className="min-h-11 rounded-button border-transparent bg-ivory px-4 py-2.5" />
         </div>
         {showWorks && works.length > 0 && (
           <div className="flex gap-2 overflow-x-auto pb-1 pl-[52px]" role="group" aria-label="Ish biriktirish">
@@ -61,7 +64,7 @@ export function Composer({ works, me }: { works: { id: string; title: string; co
         <div className="flex flex-wrap items-center gap-1 pl-[52px] max-sm:pl-0">
           {works.length > 0 && (
             <button type="button" className={cn(tool, showWorks && "bg-ivory")} aria-expanded={showWorks} onClick={() => setShowWorks((s) => !s)}>
-              <Layers className="size-4" strokeWidth={1.7} aria-hidden /> Loyiha{picked.length ? ` · ${picked.length}` : ""}
+              <Layers className="size-4" strokeWidth={1.7} aria-hidden /> Portfolio ishini biriktirish{picked.length ? ` · ${picked.length}` : ""}
             </button>
           )}
           <button type="button" aria-pressed={seeking} onClick={() => setSeeking((s) => !s)} className={cn(tool, seeking && "bg-sage-soft text-sage-2")}>
@@ -77,29 +80,11 @@ export function Composer({ works, me }: { works: { id: string; title: string; co
           >
             <Spark className="size-4 text-violet" /> AI bilan yozish
           </button>
-          <Button type="submit" variant="primary" size="sm" className="ml-auto" disabled={!body.trim()} loading={busy}>
+          <Button type="submit" variant="primary" size="sm" className="ml-auto" disabled={busy || !body.trim()} loading={busy}>
             Joylash
           </Button>
         </div>
       </form>
     </div>
-  );
-}
-
-/** "Tanishish" — opens a direct chat with a suggested collaborator. */
-export function MeetButton({ profileId, name }: { profileId: string; name: string }) {
-  const router = useAppRouter();
-  return (
-    <Button
-      size="sm"
-      onClick={async () => {
-        const res = await apiFetch("/api/conversations", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kind: "direct", to_profile_id: profileId, text: `Salom, ${name.split(" ")[0]}! AI bizni hamkor sifatida tavsiya qildi — tanishamizmi?` }) });
-        const d = await res.json().catch(() => ({}));
-        if (!res.ok) return toast.error(d.error?.message_uz ?? "Suhbat ochilmadi");
-        router.push(`/xabarlar/${d.conversation.id}`);
-      }}
-    >
-      Tanishish
-    </Button>
   );
 }

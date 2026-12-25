@@ -47,7 +47,11 @@ Asosiy mahsulotning to‘liq qabul ko‘lamiga hamjamiyat, yarmarka, tanlovlar, 
 
 Hamjamiyatning asosiy vazifasi — dizaynerga o‘z ishiga fikr olishda yordam berish. Birinchi ssenariyda dizayner ishini ulashadi va a’zolarning izohlari yoki variantlar bo‘yicha ovozlarini ko‘radi.
 
-**ASSUMPTION.** Birinchi Canvas maketi kirishda Lentani ochadi va «Fikr so‘rash» amalini ko‘rsatadi. Kirish ekrani hamda rollarning o‘qish va post yozish huquqlari tasdiqlanishi kerak. [Hamjamiyat maketlari](brainstorm/05-hamjamiyat-lenta.md)
+Dizayner Lentada o‘ziga mos ishlarni postlar orasida ko‘radi. AI hamkor tavsiyasi mos dizaynerning portfolio ishini Lentadagi to‘liq karta shaklida ko‘rsatadi va ish sahifasini ochishga imkon beradi. Lentaning yon ustunida So‘rovnoma, Faol tanlov, G‘oya xonalari, Trend mavzular yoki alohida AI tavsiya kartasi turmaydi. [Tavsiya mezonlari ochiq.](OPEN_QUESTIONS.md#ochiq-savollar-va-kutilayotgan-qarorlar)
+
+Hamjamiyat Lenta bilan ochiladi. «Post yaratish» profildagi Hamjamiyat boshqaruviga olib boradi. G‘oya xonasi ham o‘sha yerda yaratiladi va sozlanadi. Tashkilotning biznes akkaunti tanlov qoralamasini, muddatini, sovrinini va baholash ulushini profilda boshqaradi. Yangiliklarni keyinchalik administrator panel orqali nashr qiladi. Hozirgi Yangiliklar sahifasi o‘qish uchun. [Hamjamiyat maketlari](brainstorm/05-hamjamiyat-lenta.md)
+
+**ASSUMPTION.** Ilk versiyada profilini to‘ldirgan a’zo xona yarata oladi. Xona nomi va tavsifini faqat yaratuvchi tahrirlaydi. Tanlovning umumiy sozlamalari qoralamada tahrirlanadi. E’lon qilingach tashkilot arizalar va natijalarni boshqaradi.
 
 **ASSUMPTION.** Qo‘lda portfolio tuzishning boshlang‘ich tarkibi rasm yuklash, nom va tavsif kiritish, muqovani tanlash, tahrirlash va nashr qilishdan iborat. Galereya, formatlar va boshqa maydonlarning ilk bosqichdagi ko‘lami aniqlanishi kerak.
 

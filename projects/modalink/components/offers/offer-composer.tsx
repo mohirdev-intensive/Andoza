@@ -4,7 +4,7 @@ import { ArrowRight, Check, ImagePlus, Mic, Users } from "lucide-react";
 import { useAppRouter } from "@/components/page-data";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/button";
-import { Chip, Input, Label, SegmentedControl, Textarea } from "@/components/ui/misc";
+import { Chip, SegmentedControl, Textarea } from "@/components/ui/misc";
 import { AIBox, EmptyState, Face, Media, Spark } from "@/components/ui/ml";
 import { toast } from "@/components/ui/toast";
 import { formatUzs } from "@/lib/brief-parse";
@@ -51,7 +51,6 @@ export function OfferComposer({ initialType = "freelance" }: { initialType?: Off
   const [result, setResult] = useState<BriefResult | null>(null);
   const [answered, setAnswered] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState<null | "brief" | "refine" | "publish" | "draft">(null);
-  const [contest, setContest] = useState({ prize_uz: "", close: "", judge: 60 });
   const [matches, setMatches] = useState<MatchPreview | null>(null);
   // Web Speech API (uz-UZ); hidden where unsupported. Server snapshot = false avoids hydration mismatch.
   const speech = useSyncExternalStore(
@@ -125,13 +124,6 @@ export function OfferComposer({ initialType = "freelance" }: { initialType?: Off
         brief: { ...result.brief, type },
         tags: result.tags,
         tags_uz: result.tags_uz,
-        ...(type === "contest"
-          ? {
-              prize_uz: contest.prize_uz || undefined,
-              submissions_close_at: contest.close ? new Date(`${contest.close}T23:59:00+05:00`).toISOString() : undefined,
-              judge_weight: contest.judge / 100,
-            }
-          : {}),
       });
       if (publish) await postJson(`/api/offers/${offer.id}/publish`, {});
       toast.success(publish ? "Taklif e'lon qilindi" : "Qoralama saqlandi");
@@ -156,7 +148,7 @@ export function OfferComposer({ initialType = "freelance" }: { initialType?: Off
           <h2 className="sans flex items-center gap-2.5 text-[17px] font-bold">
             <span className="grid size-6 place-items-center rounded-full bg-obsidian text-[12px] text-white">1</span> G&apos;oyangizni yozing
           </h2>
-          <SegmentedControl label="Taklif turi" value={type} onChange={setType} options={OFFER_TYPES.map((t) => ({ value: t, label: OFFER_TYPE_UZ[t] }))} />
+          <SegmentedControl label="Taklif turi" value={type} onChange={setType} options={OFFER_TYPES.filter((t) => t !== "contest").map((t) => ({ value: t, label: OFFER_TYPE_UZ[t] }))} />
           <div className="relative">
             <Textarea
               aria-label="So'rovingiz"
@@ -308,25 +300,6 @@ export function OfferComposer({ initialType = "freelance" }: { initialType?: Off
           </AIBox>
         )}
 
-        {b && type === "contest" && (
-          <section className="ml-card grid gap-3 p-5 sm:grid-cols-2">
-            <h2 className="sans text-[16px] font-bold sm:col-span-2">Tanlov sozlamalari</h2>
-            <div>
-              <Label htmlFor="prize">Sovrin</Label>
-              <Input id="prize" value={contest.prize_uz} onChange={(e) => setContest({ ...contest, prize_uz: e.target.value })} placeholder="5 mln so'm + amaliyot" />
-            </div>
-            <div>
-              <Label htmlFor="close">Topshirish muddati</Label>
-              <Input id="close" type="date" value={contest.close} onChange={(e) => setContest({ ...contest, close: e.target.value })} />
-            </div>
-            <div className="sm:col-span-2">
-              <Label htmlFor="judge">
-                Hakamlar / ommaviy ovoz: {contest.judge}% / {100 - contest.judge}%
-              </Label>
-              <input id="judge" type="range" min={0} max={100} step={10} value={contest.judge} onChange={(e) => setContest({ ...contest, judge: Number(e.target.value) })} className="w-full accent-violet" />
-            </div>
-          </section>
-        )}
       </div>
 
       <section className="ml-card flex flex-col gap-4 p-5 xl:sticky xl:top-5" aria-labelledby="mos-h">

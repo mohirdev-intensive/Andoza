@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { ApiError, handle, parseJson, requireProfile } from "@/lib/api";
 import { feed, type FeedFilter, hydratePosts } from "@/lib/community";
+import { rateLimit } from "@/lib/rate-limit";
 import { getRepo } from "@/lib/data";
 import { getCurrentProfile } from "@/lib/data/session";
 
@@ -20,6 +21,7 @@ const Input = z.object({
 /** POST /api/posts — text + up to 4 own published works; "news" is seed/admin only. */
 export const POST = handle(async (req: Request) => {
   const me = await requireProfile();
+  if (!rateLimit(`community-post:${me.id}`, 12, 60_000)) throw new ApiError("limit_reached", "Biroz kuting va qayta urinib ko‘ring.");
   const input = await parseJson(req, Input);
   const repo = getRepo();
   const works = await Promise.all(input.work_ids.map((id) => repo.getWork(id)));

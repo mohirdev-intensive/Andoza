@@ -1,6 +1,6 @@
 ## Now
-Phase 4, local milestone 0.2.1. The `hamjamiyat` branch removes header search from Home and Studio and will hold the Community design and build before merging into `main`.
-Community design is paused pending a visual direction. The verified designer Home and manual portfolio publishing are part of the local checkpoint. Confirm the remaining portfolio format and gallery choices before the Stage 3 release.
+Phase 4, local milestone 0.2.1. The Community implementation is ready for staging review after local integration.
+The four accepted Community layouts are implemented locally. Verify the profile-based publishing and management flows on staging. News publication is deferred to the admin panel.
 The protected Vercel preview and GitHub App access remain pending for staging acceptance. Live render and the new AI features are scheduled after core acceptance.
 
 ## Open

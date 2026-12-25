@@ -4,6 +4,41 @@ Every decision someone could question later: a library, database, architecture,
 hosting, data format, or an approach tried and rejected. Newest first.
 Never edit an old entry: add a new one that supersedes it and say so.
 
+## 2026-12-25 — Manage Community publishing and settings from the profile
+Why: The developer approved the four designs and placed post creation, idea room settings, and contest publication under Profile. The profile uses the existing session and organisation membership checks. Manual contest publication works without AI providers.
+Rejected: Put a permanent post form or room and contest creation controls in public Community views. Administrator news publication stays outside this delivery.
+Revisit when: The developer defines room moderation, changes to published contest settings, and the administrator workflow.
+
+## 2026-12-25 — Use the same visual hierarchy in the feed as in the other Community sections
+Why: The developer liked the clarity of the Idea Rooms, Contests, and News mockups. Revision 13 keeps the wide feed and groups post actions and the AI recommendation label into fewer rows.
+Rejected: Repeat the comment count in a separate row or give the AI recommendation its own header strip.
+Revisit when: The developer reviews the new feed mockup or confirms mobile behavior.
+
+## 2026-12-25 — Use the Andoza shell across the remaining Community screens
+Why: The developer asked for a cleaner design after reviewing the feed. Revision 12 preserves common navigation and gives rooms, contests, and news layouts that expose their respective actions and decision-making information.
+Rejected: Apply identical feed cards to all three directories.
+Revisit when: The developer reviews the three desktop mockups and starts mobile or implementation work.
+
+## 2026-12-25 — Open the feed composer from a dedicated action
+Why: The developer questioned the purpose of the persistent composer card and requested a different post creation layout. Revision 10 uses a clear Post yaratish button and shows the text and attachment fields in a dialog.
+Rejected: Keep the post editor expanded above every visit to the feed.
+Revisit when: The developer reviews the composer mockup and decides on the mobile interaction.
+
+## 2026-12-25 — Present recommended collaborators through their work in the feed
+Why: The developer requested a personalised feed that shows suggested collaborators’ portfolio work between posts. Revision 7 uses a full-width recommendation card in the same column as ordinary posts.
+Rejected: Keep the poll, contest, rooms, trends, and compact collaborator suggestions in a feed sidebar.
+Revisit when: The developer confirms how relevant work is selected and how often suggestions appear.
+
+## 2026-12-25 — Give portfolio images the full post width in the next Community draft
+Why: The developer asked for an Instagram-like feed. The revision 6 mockup uses one dominant image per post, with reactions and captions below, while following Andoza’s existing visual system.
+Rejected: Keep the revision 5 side-by-side images as the default presentation in the new draft.
+Revisit when: The developer reviews the image-led feed and confirms the navigation for posts with multiple images.
+
+## 2026-12-25 — Reorder the existing Community feed in the next Canvas draft
+Why: The developer asked to tidy the existing `/hamjamiyat` layout. Revision 5 places section links below the title, starts the feed with the composer, and aligns the supporting cards in one column.
+Rejected: Explore another full visual theme for this layout review.
+Revisit when: The developer reviews the desktop draft or requests a change to the feed contents.
+
 ## 2026-12-25 — Start manual portfolio publishing with one uploaded cover
 Why: The Home design requires an upload path that works without AI or a Studio project. The existing upload format and size limits support one PNG or JPG up to 10 MB, a required title, and an optional description. A stable request ID lets retries reuse the same work.
 Rejected: Require automatic image analysis before publishing the upload.

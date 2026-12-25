@@ -94,4 +94,28 @@
 
 | 2026-12-25 | Codex / GPT-6 | 4 | 0.00 | unknown | unknown | Bitta jurnallangan so‘rov. Yakuniy Bosh sahifa o‘zgarishlari lokal commitga saqlandi. |
 
-**Jami:** 1.06 soat ma’lum · tokenlar unknown · narx unknown
+| 2026-12-25 | Codex / GPT-6 | 4 | 0.00 | unknown | unknown | Bitta jurnallangan so‘rov. Lokal demo serveri va Chrome tekshiruvi. |
+
+| 2026-12-25 | Codex / GPT-6 | 4 | 0.00 | unknown | unknown | Bitta tasdiqlash. `hamjamiyat` branchiga push va remote hash tekshiruvi. |
+
+| 2026-12-25 | Codex / GPT-6 | 4 | 0.00 | unknown | unknown | Bitta jurnallangan so‘rov. Hamjamiyatga qaytish, mobil navigatsiya tuzatishi va Chrome tekshiruvi. |
+
+| 2026-12-25 | Codex / GPT-6 | 4 | 0.00 | unknown | unknown | Bitta jurnallangan so‘rov. Hamjamiyat Lentasining desktop Canvas maketi. |
+
+| 2026-12-25 | Codex / GPT-6 | 4 | 0.00 | unknown | unknown | Bitta jurnallangan so‘rov. Surat markazidagi Lenta Canvas maketi. |
+
+| 2026-12-25 | Codex / GPT-6 | 4 | 0.00 | unknown | unknown | Bitta jurnallangan so‘rov. «Siz uchun» Lenta maketi va qamrov qaydi. |
+
+| 2026-12-25 | Codex / GPT-6 | 4 | 0.00 | unknown | unknown | Bitta jurnallangan so‘rov. Desktop Lenta ustunini kengaytirish. |
+
+| 2026-12-25 | Codex / GPT-6 | 4 | 0.00 | unknown | unknown | Bitta jurnallangan so‘rov. Post yaratish tugmasi va ochiladigan forma maketlari. |
+
+| 2026-12-25 | Codex / GPT-6 | 4 | 0.00 | unknown | unknown | Bitta jurnallangan so‘rov. Uch dizayn manbasi va uch Hamjamiyat Canvas maketi. |
+
+| 2026-12-25 | Codex / GPT-6 | 4 | 0.00 | unknown | unknown | Bitta jurnallangan so‘rov. Minimal desktop Lenta Canvas maketi. |
+
+| 2026-12-25 | Codex / GPT-6 | 4 | 0.32 | unknown | unknown | Hamjamiyat maketlarini kodga ko‘chirish, profil boshqaruvi va lokal sinovlar. Faol vaqt 17:39–17:58. |
+
+| 2026-12-25 | Codex / GPT-6 | 4 | 0.00 | unknown | unknown | Bitta jurnallangan so‘rov. Hamjamiyatni commit qilish va lokal main’ga birlashtirish. |
+
+**Jami:** 1.38 soat ma’lum · tokenlar unknown · narx unknown

@@ -1,15 +1,13 @@
 "use client";
 /** Client views: community feed, idea rooms, contests. Design v2: prototype 07, 08, 09. */
-import { CalendarDays, Check, Hash, Heart, ImageIcon, Layers, Plus, Star, Trophy, Users } from "lucide-react";
+import { CalendarDays, Check, Heart, ImageIcon, Layers, Plus, Star, Trophy, Users } from "lucide-react";
 import Link from "next/link";
-import { Suspense, useEffect, useState } from "react";
+import { Fragment, Suspense, useEffect, useState } from "react";
 import { ChatView } from "@/components/chat/chat-view";
-import { Composer, MeetButton } from "@/components/community/composer";
 import { FinalizeButton, JudgeSelect, VoteButton } from "@/components/community/contest";
-import { PollPost, PostCard } from "@/components/community/post-card";
+import { PostCard } from "@/components/community/post-card";
 import { AiMixer, JoinRoomButton, SharedProject } from "@/components/community/room-actions";
 import { CommunityNav } from "@/components/community/side-nav";
-import { useHeaderUser } from "@/components/layout/header";
 import { ReplyDialog } from "@/components/offers/reply-dialog";
 import { PageData } from "@/components/page-data";
 import { buttonVariants } from "@/components/ui/button-variants";
@@ -31,193 +29,158 @@ function Nav() {
   );
 }
 
-// ---------- /hamjamiyat — prototype 07 lenta ----------
+function CommunitySection({ title, subtitle, children }: { title: string; subtitle: string; children: React.ReactNode }) {
+  return (
+    <div className="page-rise mx-auto flex w-full min-w-0 max-w-[960px] flex-col gap-5">
+      <PageHeader title={title} sub={subtitle} />
+      <Nav />
+      {children}
+    </div>
+  );
+}
 
 const FILTERS = [
-  { key: "all", label: "Hammasi" },
+  { key: "all", label: "Siz uchun" },
   { key: "following", label: "Kuzatayotganlarim" },
   { key: "seeking", label: "Hamkor izlayapti" },
   { key: "wip", label: "Jarayondagi ishlar" },
 ] as const;
-const TRENDS = ["uzbekfashion", "aidesign", "barqarormoda", "yoshdizaynerlar", "kolleksiya", "hamkorlik", "ikat", "atlas"];
+
+type CommunityData = PageDataOf<"community">;
+
+function Recommendation({ item }: { item: CommunityData["suggestions"][number] }) {
+  const { profile, work } = item;
+  return (
+    <article className="ml-card overflow-hidden p-3" data-testid="collab-suggestions">
+      <header className="flex flex-wrap items-center justify-between gap-2 px-2 pb-3">
+        <Link href={`/d/${profile.handle}`} className="flex min-w-0 items-center gap-3 hover:underline">
+          <Face name={profile.full_name} src={profile.avatar_url} size={40} className="shrink-0" />
+          <span className="min-w-0">
+            <span className="block break-words text-[15px] font-bold">{profile.full_name}</span>
+            {profile.city && <span className="block text-footnote text-grey-1">{profile.city}</span>}
+          </span>
+        </Link>
+        <Pill tone="violet" size="sm"><Spark className="size-3.5" /> AI tavsiyasi</Pill>
+      </header>
+      {work.cover_url && (
+        <Link href={`/w/${work.slug}`} className="block" aria-label={work.title}>
+          <Media src={work.cover_url} alt="" className="aspect-[4/3] rounded-button sm:aspect-[936/436]" position="center 30%" sizes="(max-width: 1100px) 100vw, 936px" />
+        </Link>
+      )}
+      <footer className="flex flex-wrap items-center justify-between gap-2 px-2 pt-3">
+        <h2 className="min-w-0 break-words text-title2">{work.title}</h2>
+        <Link href={`/w/${work.slug}`} className={buttonVariants({ variant: "secondary", size: "md" })}>Ishni ko‘rish →</Link>
+      </footer>
+    </article>
+  );
+}
+
+const DEMO_NEWS = {
+  'Toshkentda 24–25 yanvar kunlari "Yosh dizaynerlar yarmarkasi" bo\'lib o\'tadi — 64 stend va 30+ brend.': {
+    title: "Yosh dizaynerlar yarmarkasi", detail: "64 ta stend va 30 dan ortiq brend bir joyda.", meta: "Toshkent · 24–25-yanvar",
+    image: "/media/hero/yarmarka.webp", href: "/yarmarka", action: "Yarmarkani ko‘rish",
+  },
+  "Ikat Atelier yozgi atlas kapsulasi uchun dizaynerlar qidirmoqda: byudjet 50–120 mln so'm.": {
+    title: "Yozgi atlas kapsulasi uchun dizaynerlar qidirilmoqda", detail: "Byudjet 50–120 mln so‘m.", meta: "Ikat Atelier",
+    image: "/media/hero/taklif.webp", href: "/t/ikat-atelier", action: "Brend profilini ko‘rish",
+  },
+} satisfies Record<string, { title: string; detail: string; meta: string; image: string; href: string; action: string }>;
+
+function NewsList({ posts }: { posts: CommunityData["posts"] }) {
+  return (
+    <CommunitySection title="Yangiliklar" subtitle="Moda tadbirlari va brendlarning yangi e’lonlari.">
+      {posts.length ? (
+        <div className="grid gap-4">
+          {posts.map((post, index) => {
+            const featured = index === 0;
+            const presentation = post.body_uz && Object.hasOwn(DEMO_NEWS, post.body_uz) ? DEMO_NEWS[post.body_uz as keyof typeof DEMO_NEWS] : null;
+            const image = post.images[0] ?? presentation?.image;
+            return (
+              <article key={post.id} className={cn("ml-card grid gap-4 p-4 sm:p-5", image && (featured ? "sm:grid-cols-[1.25fr_1fr]" : "sm:grid-cols-[1fr_minmax(180px,30%)]"))} id={`post-${post.id}`}>
+                <div className="flex min-w-0 flex-col justify-center gap-3 sm:px-1">
+                  <p className="text-footnote font-bold text-violet-2">{presentation?.meta ?? formatDate(post.created_at)}</p>
+                  {presentation ? (
+                    <>
+                      <h2 className={cn("break-words text-title2", featured && "sm:text-title")}>{presentation.title}</h2>
+                      <p className="text-body text-grey-1">{presentation.detail}</p>
+                      <Link href={presentation.href} className={cn(buttonVariants({ variant: featured ? "primary" : "secondary", size: "md" }), "self-start")}>{presentation.action} →</Link>
+                    </>
+                  ) : <p className="whitespace-pre-wrap break-words text-body">{post.body_uz}</p>}
+                </div>
+                {image && <Media src={image} alt="" priority={featured} className="aspect-[16/9] rounded-button sm:aspect-[5/3]" sizes={featured ? "(max-width: 640px) 100vw, 426px" : "(max-width: 640px) 100vw, 276px"} />}
+              </article>
+            );
+          })}
+        </div>
+      ) : <EmptyState title="Hali yangilik yo‘q" text="Yangi e’lonlar shu yerda ko‘rinadi." />}
+    </CommunitySection>
+  );
+}
 
 export function CommunityPage() {
-  const me = useHeaderUser();
   return (
     <PageData name="community">
-      {({ news, filter, meId, posts, rooms, contest, suggestions, myWorks }) => {
-        const poll = posts.find((p) => p.kind === "wip_poll" && p.poll && p.poll_images.every((x) => !x));
-        const feed = posts.filter((p) => p !== poll);
-        return (
-          <div className="page-rise flex flex-col gap-6">
-            <PageHeader
-              title={
-                news ? (
-                  <>
-                    Moda <em>yangiliklari</em>
-                  </>
-                ) : (
-                  "Hamjamiyat"
-                )
-              }
-              sub="Dizaynerlar, bizneslar va moda ishqibozlari — tanishing, muhokama qiling, birga yarating."
-              right={<Nav />}
-            />
-            <div className="grid items-start gap-6 xl:grid-cols-[1fr_350px]">
-              <section aria-label="Lenta" className="flex min-w-0 flex-col gap-4">
-                {!news && (
-                  <nav aria-label="Lenta filtri" className="flex flex-wrap gap-2">
-                    {FILTERS.map((f) => (
-                      <Link
-                        key={f.key}
-                        href={f.key === "all" ? "/hamjamiyat" : `/hamjamiyat?filter=${f.key}`}
-                        aria-current={filter === f.key ? "page" : undefined}
-                        className={cn("inline-flex h-8 items-center rounded-pill border px-3 text-[12.5px] font-semibold transition-colors", filter === f.key ? "border-obsidian bg-obsidian text-white" : "border-line bg-white hover:bg-ivory")}
-                      >
-                        {f.label}
-                      </Link>
-                    ))}
-                  </nav>
-                )}
-                {meId && !news && <Composer works={myWorks} me={me ? { name: me.fullName, avatar: me.avatarUrl } : undefined} />}
-                {feed.length ? (
-                  <div className="stagger flex flex-col gap-4">
-                    {feed.map((p) => (
-                      <div key={p.id} id={`post-${p.id}`}>
-                        <PostCard post={p} meId={meId} />
-                      </div>
-                    ))}
-                  </div>
-                ) : (
-                  <EmptyState title="Bu yerda hali post yo'q" text="Birinchi bo'lib ishingiz yoki savolingiz bilan bo'lishing." image="/media/lenta/post2.webp" />
-                )}
-              </section>
-
-              <aside className="flex flex-col gap-4">
-                {suggestions.length > 0 && (
-                  <AIBox title="AI hamkor tavsiyasi" data-testid="collab-suggestions">
-                    <p className="mt-0.5 text-[12.5px] text-grey-1">Uslubingiz va faolligingizga mos hamkorlar</p>
-                    <ul className="mt-3 space-y-2.5">
-                      {suggestions.map((s) => (
-                        <li key={s.id} className="flex items-center gap-3 rounded-[14px] bg-white p-3">
-                          <Face name={s.profile.full_name} src={s.profile.avatar_url} size={40} />
-                          <div className="min-w-0 flex-1">
-                            <Link href={`/d/${s.profile.handle}`} className="block truncate text-[13.5px] font-bold hover:underline">
-                              {s.profile.full_name}
-                            </Link>
-                            <p className="line-clamp-2 text-[12px] text-grey-1">{s.why_uz}</p>
-                          </div>
-                          <MeetButton profileId={s.id} name={s.profile.full_name} />
-                        </li>
-                      ))}
-                    </ul>
-                  </AIBox>
-                )}
-                {poll && (
-                  <div className="ml-card p-5">
-                    <h3 className="text-[17px]">So&apos;rovnoma</h3>
-                    <p className="mt-1 text-[13.5px] font-semibold">{poll.body_uz}</p>
-                    <PollPost post={poll} signedIn={!!meId} />
-                  </div>
-                )}
-                {contest && (
-                  <Link href={`/hamjamiyat/tanlovlar/${contest.id}`} className="on-dark lift relative isolate block overflow-hidden rounded-card bg-obsidian p-5 text-white" data-testid="contest-banner">
-                    <div className="absolute inset-0 -z-10 opacity-45">
-                      <Media src="/media/hero/tanlov.webp" alt="" className="h-full w-full" sizes="350px" />
-                    </div>
-                    <Pill tone="terracotta" size="sm">
-                      <Trophy className="size-3" strokeWidth={2} aria-hidden /> Faol tanlov · {contest.orgName}
-                    </Pill>
-                    <p className="serif mt-2 text-[22px] leading-tight">{contest.title_uz}</p>
-                    {contest.prize_uz && <p className="mt-1 text-[12.5px] text-white/85">Sovrin: {contest.prize_uz}</p>}
-                  </Link>
-                )}
-                <div className="ml-card p-5">
-                  <div className="flex items-baseline justify-between">
-                    <h3 className="text-[17px]">G&apos;oya xonalari</h3>
-                    <Link href="/hamjamiyat/xonalar" className="text-[12.5px] font-bold text-violet-2 hover:underline">
-                      Barchasi →
-                    </Link>
-                  </div>
-                  <ul className="mt-2 space-y-1">
-                    {rooms.map((r) => (
-                      <li key={r.id}>
-                        <Link href={`/hamjamiyat/xonalar/${r.slug}`} className="flex items-center gap-2 rounded-[10px] px-2 py-2 text-[13.5px] hover:bg-ivory">
-                          <Hash className="size-4 text-violet" strokeWidth={1.75} aria-hidden />
-                          <span className="flex-1 truncate font-semibold">{r.title}</span>
-                          <span className="sr-only">{r.slug}</span>
-                          <span className="text-[12px] text-grey-1">{r.members} a&apos;zo</span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <div className="ml-card p-5">
-                  <h3 className="flex items-center gap-1.5 text-[17px]">
-                    <Hash className="size-4" strokeWidth={2} aria-hidden /> Trend mavzular
-                  </h3>
-                  <div className="mt-3 flex flex-wrap gap-1.5">
-                    {TRENDS.map((t) => (
-                      <Link key={t} href={`/katalog?q=${encodeURIComponent(t)}`} className="rounded-pill bg-ivory-2 px-2.5 py-1 text-[12px] font-semibold text-grey-1 transition-colors hover:bg-violet-soft hover:text-violet-2">
-                        #{t}
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              </aside>
-            </div>
+      {({ news, filter, meId, posts, suggestions }) => news ? <NewsList posts={posts} /> : (
+        <CommunitySection title="Lenta" subtitle="Portfolio ishlari va sizga mos tavsiyalar.">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <nav aria-label="Lenta filtri" className="flex flex-wrap gap-2">
+              {FILTERS.map((f) => (
+                <Link
+                  key={f.key}
+                  href={f.key === "all" ? "/hamjamiyat" : `/hamjamiyat?filter=${f.key}`}
+                  aria-current={filter === f.key ? "page" : undefined}
+                  className={cn("inline-flex min-h-9 items-center rounded-pill border px-3 text-footnote font-semibold", filter === f.key ? "border-violet-line bg-violet-soft text-violet-2" : "border-line bg-white hover:bg-ivory")}
+                >
+                  {f.label}
+                </Link>
+              ))}
+            </nav>
+            {meId && <Link href="/profil/hamjamiyat?bolim=post" className={buttonVariants({ variant: "primary", size: "lg" })}><Plus className="size-4" aria-hidden /> Post yaratish</Link>}
           </div>
-        );
-      }}
+          {posts.length || suggestions.length ? (
+            <div className="flex flex-col gap-4">
+              {posts.length ? posts.map((post, i) => {
+                const suggestion = i === 0 ? suggestions[0] : i === 4 ? suggestions[1] : undefined;
+                return (
+                  <Fragment key={post.id}>
+                    <div id={`post-${post.id}`}><PostCard post={post} meId={meId} /></div>
+                    {suggestion && <Recommendation item={suggestion} />}
+                  </Fragment>
+                );
+              }) : suggestions.map((item) => <Recommendation key={item.id} item={item} />)}
+            </div>
+          ) : <EmptyState title="Hali post yo‘q" text="Bu filtrga mos postlar shu yerda ko‘rinadi." />}
+        </CommunitySection>
+      )}
     </PageData>
   );
 }
 
-// ---------- /hamjamiyat/xonalar ----------
-
-const ROOM_COVERS = ["/media/moodboard/1.webp", "/media/moodboard/2.webp", "/media/moodboard/4.webp", "/media/moodboard/5.webp", "/media/moodboard/3.webp", "/media/moodboard/6.webp"];
+const DEFAULT_ROOM_COVER = "/media/moodboard/1.webp";
 
 export function RoomsPage() {
   return (
     <PageData name="rooms">
       {({ rooms }) => (
-        <section aria-labelledby="rooms-h" className="page-rise flex flex-col gap-6">
-          <PageHeader
-            title={
-              <span id="rooms-h">
-                G&apos;oya <em>xonalari</em>
-              </span>
-            }
-            sub="Mavzuli guruh suhbatlari: moodboard, vazifalar va AI Mixer — birgalikda loyiha boshlang."
-            right={<Nav />}
-          />
+        <CommunitySection title="G‘oya xonalari" subtitle="Mavzuni tanlang va birga loyiha ustida ishlang.">
           {rooms.length ? (
-            <ul className="stagger grid items-stretch gap-4 md:grid-cols-2 xl:grid-cols-3" data-testid="rooms">
-              {rooms.map((r, i) => (
-                <li key={r.id}>
-                  <Link href={`/hamjamiyat/xonalar/${r.slug}`} className="ml-card lift group flex h-full flex-col overflow-hidden">
-                    <div className="zoom-img relative">
-                      <Media src={ROOM_COVERS[i % ROOM_COVERS.length]} alt="" className="aspect-[16/9]" sizes="33vw" />
-                      {r.unread > 0 && <span className="absolute right-3 top-3 rounded-pill bg-violet px-2 py-0.5 text-[12px] font-bold text-white">{r.unread} yangi</span>}
+            <ul className="grid gap-4 sm:grid-cols-2" data-testid="rooms">
+              {rooms.map((room, index) => (
+                <li key={room.id} className="ml-card flex min-w-0 flex-col p-3">
+                  <Media src={room.cover ?? DEFAULT_ROOM_COVER} alt="" priority={index === 0} className="aspect-[3/1] rounded-button" sizes="(max-width: 640px) 100vw, 444px" />
+                  <div className="flex flex-1 flex-col gap-2 px-2 pt-3">
+                    <h2 className="break-words text-title2">{room.title}</h2>
+                    {room.description && <p className="break-words text-body text-grey-1">{room.description}</p>}
+                    <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-1">
+                      <p className="text-footnote text-grey-1">{room.members} a’zo{room.unread > 0 && ` · ${room.unread} yangi`}</p>
+                      <Link href={`/hamjamiyat/xonalar/${room.slug}`} aria-label={`${room.title} — xonani ochish`} className={cn(buttonVariants({ variant: "secondary", size: "md" }), "text-violet-2")}>Xonani ochish →</Link>
                     </div>
-                    <div className="flex flex-1 items-center gap-3 p-4">
-                      <span className="grid size-10 place-items-center rounded-[10px] bg-violet-soft text-violet">
-                        <Hash className="size-5" strokeWidth={1.75} aria-hidden />
-                      </span>
-                      <div className="min-w-0 flex-1">
-                        <p className="truncate text-[15px] font-bold">{r.slug}</p>
-                        <p className="truncate text-[12.5px] text-grey-1">{r.title}</p>
-                      </div>
-                      <span className="text-[12.5px] text-grey-1">{r.members} a&apos;zo</span>
-                    </div>
-                  </Link>
+                  </div>
                 </li>
               ))}
             </ul>
-          ) : (
-            <EmptyState title="Hali xona yo'q" text="Birinchi g'oya xonasi tez orada ochiladi." image="/media/moodboard/1.webp" />
-          )}
-        </section>
+          ) : <EmptyState title="Hali xona yo‘q" text="Yangi xonalar shu yerda ko‘rinadi." />}
+        </CommunitySection>
       )}
     </PageData>
   );
@@ -497,45 +460,41 @@ function RoomView({ slug, room, memberCount, viewer, joined, messages, pinnedWor
 export function ContestsPage() {
   return (
     <PageData name="contests">
-      {({ contests }) => (
-        <section aria-labelledby="contests-h" className="page-rise flex flex-col gap-6">
-          <PageHeader
-            title={
-              <span id="contests-h">
-                Biznes <em>tanlovlari</em>
-              </span>
-            }
-            sub="Brendlar topshiriq beradi — hakamlar va hamjamiyat g'olibni tanlaydi."
-            right={<Nav />}
-          />
-          {contests.length ? (
-            <ul className="stagger grid items-stretch gap-4 md:grid-cols-2">
-              {contests.map((c) => (
-                <li key={c.id}>
-                  <Link href={`/hamjamiyat/tanlovlar/${c.id}`} className="on-dark lift relative isolate flex h-full min-h-[220px] flex-col overflow-hidden rounded-card bg-obsidian p-6 text-white">
-                    <div className="absolute inset-y-0 right-0 -z-10 w-2/3 opacity-60">
-                      <Media src="/media/hero/tanlov.webp" alt="" className="h-full w-full" sizes="400px" />
-                    </div>
-                    <div className="absolute inset-0 -z-10 bg-gradient-to-r from-obsidian via-obsidian/80 to-transparent" aria-hidden />
-                    <Pill tone="terracotta" size="sm" className="w-fit">
-                      {c.org?.name} · {c.status === "judged" ? "Yakunlangan" : `Muddat: ${formatDate(c.submissions_close_at)}`}
-                    </Pill>
-                    <h2 className="mt-3 max-w-[340px] text-[26px] leading-tight">{c.title_uz}</h2>
-                    <p className="mt-1 line-clamp-2 max-w-[360px] text-[13px] text-[#B5AFA6]">{c.brief.description_uz}</p>
-                    {c.prize_uz && (
-                      <p className="mt-auto inline-flex items-center gap-1.5 pt-4 text-[13px] font-bold">
-                        <Trophy className="size-4" strokeWidth={1.7} aria-hidden /> {c.prize_uz}
-                      </p>
-                    )}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <EmptyState title="Hozircha faol tanlov yo'q" text="Brendlar yangi tanlov e'lon qilganda shu yerda paydo bo'ladi." icon={<Trophy className="size-5" strokeWidth={1.7} />} />
-          )}
-        </section>
-      )}
+      {({ contests }) => {
+        const active = contests.filter((contest) => contest.status === "open");
+        const completed = contests.filter((contest) => contest.status === "judged");
+        return (
+          <CommunitySection title="Tanlovlar" subtitle="Brendlar e’lon qilgan dizayn tanlovlari va ularning natijalari.">
+            {active.length ? active.map((contest, index) => (
+              <article key={contest.id} className="ml-card grid gap-4 p-4 sm:p-5 md:grid-cols-[1.1fr_1fr]" data-testid="contest-banner">
+                <div className="flex min-w-0 flex-col items-start justify-center gap-3 sm:px-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Pill tone={contest.accepting ? "sage" : "neutral"} size="sm">{contest.accepting ? "Qabul ochiq" : "Qabul yakunlangan"}</Pill>
+                    {contest.org && <span className="text-footnote text-grey-1">{contest.org.name}</span>}
+                  </div>
+                  <h2 className="break-words text-title sm:text-[32px]">{contest.title_uz}</h2>
+                  {contest.brief.description_uz && <p className="break-words text-body text-grey-1">{contest.brief.description_uz}</p>}
+                  <dl className="flex w-full flex-wrap gap-x-8 gap-y-2 border-t border-line pt-3">
+                    <div><dt className="text-footnote text-grey-1">Topshirish muddati</dt><dd className="font-bold">{formatDate(contest.submissions_close_at ?? contest.deadline)}</dd></div>
+                    {contest.prize_uz && <div><dt className="text-footnote text-grey-1">Bosh sovrin</dt><dd className="break-words font-bold">{contest.prize_uz}</dd></div>}
+                  </dl>
+                  <Link href={`/hamjamiyat/tanlovlar/${contest.id}`} className={buttonVariants({ variant: "primary", size: "lg" })}>Tanlovni ko‘rish →</Link>
+                </div>
+                <Media src="/media/hero/tanlov.webp" alt="" priority={index === 0} className="aspect-[3/2] rounded-button" position="right center" sizes="(max-width: 768px) 100vw, 426px" />
+              </article>
+            )) : <EmptyState title="Hozircha faol tanlov yo‘q" />}
+            <section className="grid gap-3" aria-labelledby="completed-contests">
+              <h2 id="completed-contests" className="text-title2">Yakunlangan tanlovlar</h2>
+              {completed.length ? completed.map((contest) => (
+                <Link key={contest.id} href={`/hamjamiyat/tanlovlar/${contest.id}`} className="ml-card flex flex-wrap items-center justify-between gap-2 p-4 font-semibold hover:underline">
+                  <span className="min-w-0 break-words">{contest.title_uz}</span>
+                  <span className="text-footnote text-violet-2">Natijalarni ko‘rish →</span>
+                </Link>
+              )) : <p className="ml-card p-5 text-body text-grey-1">Hozircha natija e’lon qilinmagan.</p>}
+            </section>
+          </CommunitySection>
+        );
+      }}
     </PageData>
   );
 }
@@ -578,15 +537,20 @@ const CONTEST_TABS = [
   { key: "mening", label: "Mening ishim" },
 ] as const;
 
-export function ContestPage() {
-  return <PageData name="contest" route="/hamjamiyat/tanlovlar/[id]">{(d) => <ContestView {...d} />}</PageData>;
+export function ContestPage({ manage = false }: { manage?: boolean } = {}) {
+  return (
+    <PageData name="contest" route={manage ? undefined : "/hamjamiyat/tanlovlar/[id]"}>
+      {(data) => !manage || data.isMember ? <ContestView {...data} manage={manage} /> : <EmptyState title="Tanlov topilmadi" />}
+    </PageData>
+  );
 }
 
-function ContestView(d: PageDataOf<"contest">) {
+function ContestView(d: PageDataOf<"contest"> & { manage: boolean }) {
   const { id, tab, offer, viewer, apps, isMember } = d;
   const designers = new Map(d.designers.map((p) => [p.id, p]));
   const works = new Map(d.works.map((w) => [w.id, w]));
   const open = offer.status === "open";
+  const contestHref = d.manage ? `/profil/hamjamiyat?bolim=tanlovlar&id=${id}&rejim=baholash` : `/hamjamiyat/tanlovlar/${id}`;
   const judgePct = Math.round(offer.judge_weight * 100);
   const maxVotes = Math.max(1, ...apps.map((a) => a.vote_count));
   const score = (a: (typeof apps)[number]) => {
@@ -650,7 +614,10 @@ function ContestView(d: PageDataOf<"contest">) {
             <a href="#shartlar" className={buttonVariants({ variant: "on-dark", size: "lg" })}>
               Qoidalar
             </a>
-            {isMember && open && <FinalizeButton offerId={id} />}
+            {isMember && open && (d.manage
+              ? <FinalizeButton offerId={id} />
+              : <Link href={`/profil/hamjamiyat?bolim=tanlovlar&id=${id}&rejim=baholash`} className={buttonVariants({ variant: "on-dark", size: "lg" })}>Profilda boshqarish</Link>
+            )}
           </div>
         </div>
       </section>
@@ -707,7 +674,7 @@ function ContestView(d: PageDataOf<"contest">) {
               {CONTEST_TABS.map((t) => (
                 <Link
                   key={t.key}
-                  href={`/hamjamiyat/tanlovlar/${id}?tab=${t.key}`}
+                  href={`${contestHref}${d.manage ? "&" : "?"}tab=${t.key}`}
                   scroll={false}
                   aria-current={tab === t.key ? "page" : undefined}
                   className={cn("rounded-[9px] px-3.5 py-[7px] text-[13px] font-semibold", tab === t.key ? "bg-white shadow-[0_1px_3px_rgba(0,0,0,.08)]" : "text-grey-1 hover:text-ink")}
@@ -778,7 +745,7 @@ function ContestView(d: PageDataOf<"contest">) {
                         <div className="mt-auto">
                           <VoteButton applicationId={a.id} initialCount={a.vote_count} initialVoted={voted} disabledReason={reason} />
                         </div>
-                        {isMember && open && <JudgeSelect applicationId={a.id} initial={d.myScores.find((s) => s.application_id === a.id)?.score ?? null} />}
+                        {d.manage && isMember && open && <JudgeSelect applicationId={a.id} initial={d.myScores.find((s) => s.application_id === a.id)?.score ?? null} />}
                       </div>
                     </article>
                   </li>
@@ -811,14 +778,14 @@ function ContestView(d: PageDataOf<"contest">) {
               );
             })}
           </ol>
-          <Link href={`/hamjamiyat/tanlovlar/${id}?tab=reyting`} scroll={false} className={cn(buttonVariants({ variant: "secondary", size: "md" }), "mt-5 w-full")}>
+          <Link href={`${contestHref}${d.manage ? "&" : "?"}tab=reyting`} scroll={false} className={cn(buttonVariants({ variant: "secondary", size: "md" }), "mt-5 w-full")}>
             To&apos;liq reyting →
           </Link>
           <div className="mt-5 border-t border-line pt-4">
             <p className="text-[13px] font-bold">Topshiriq</p>
             <ul className="mt-1.5 list-disc space-y-1 pl-5 text-[12.5px] text-grey-1">
               <li>{offer.brief.deliverables_uz}</li>
-              <li>Kiyim turi: {offer.brief.garment_type}</li>
+              {offer.brief.garment_type && <li>Kiyim turi: {offer.brief.garment_type}</li>}
               {offer.brief.fabric.length > 0 && <li>Mato: {offer.brief.fabric.join(", ")}</li>}
               <li>Bitta nashr qilingan ish topshiriladi.</li>
             </ul>

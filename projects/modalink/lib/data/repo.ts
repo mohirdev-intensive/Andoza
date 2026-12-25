@@ -56,9 +56,11 @@ export interface Repo {
   countPlatform(): Promise<{ works: number; designers: number; orgs: number }>;
 
   // ---- offers (platform §4.7) ----
-  createOffer(o: Omit<Offer, "id" | "created_at">): Promise<Offer>;
+  createOffer(o: Omit<Offer, "id" | "created_at"> & { id?: string }): Promise<Offer>;
   getOffer(id: string): Promise<Offer | null>;
   updateOffer(id: string, patch: Partial<Offer>): Promise<Offer>;
+  updateOfferDraft(id: string, orgId: string, patch: Partial<Offer>): Promise<Offer | null>;
+  publishContestDraft(id: string, orgId: string, publishedAt: string): Promise<Offer | null>;
   listOffers(q: { orgId?: string; status?: Offer["status"][]; type?: Offer["type"]; ids?: string[] }): Promise<Offer[]>;
 
   // ---- matching (platform §5.1) ----
@@ -90,6 +92,7 @@ export interface Repo {
   getConversation(id: string): Promise<Conversation | null>;
   getConversationBySlug(slug: string): Promise<Conversation | null>;
   listRooms(): Promise<Conversation[]>;
+  updateRoom(id: string, ownerId: string, patch: Pick<Conversation, "title_uz" | "description_uz">): Promise<Conversation | null>;
   findDirect(a: string, b: string): Promise<Conversation | null>;
   listMemberships2(userId: string): Promise<ConversationMember[]>;
   listConversationMembers(conversationId: string): Promise<ConversationMember[]>;

@@ -23,8 +23,10 @@ async function call<T>(url: string, init?: RequestInit): Promise<T> {
 export const postJson = <T>(url: string, body: unknown) =>
   call<T>(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
 
-export const patchWork = (id: string, patch: Partial<Work>) =>
-  call<{ work: Work }>(`/api/works/${id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(patch) });
+export const patchJson = <T>(url: string, body: unknown) =>
+  call<T>(url, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+
+export const patchWork = (id: string, patch: Partial<Work>) => patchJson<{ work: Work }>(`/api/works/${id}`, patch);
 
 export async function uploadSketch(workId: string, blob: Blob, replaceVersionId?: string) {
   const fd = new FormData();

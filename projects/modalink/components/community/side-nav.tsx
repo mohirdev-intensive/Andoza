@@ -15,11 +15,11 @@ export function CommunityNav() {
   const p = usePathname();
   const f = useSearchParams().get("filter");
   return (
-    <nav aria-label="Hamjamiyat bo'limlari" className="inline-flex gap-0.5 rounded-button bg-ivory-2 p-1">
+    <nav aria-label="Hamjamiyat bo'limlari" className="flex max-w-full flex-wrap gap-x-4 border-b border-line sm:gap-x-6">
       {ITEMS.map((i) => {
         const on = i.match(p, f);
         return (
-          <Link key={i.label} href={i.href} aria-current={on ? "page" : undefined} className={cn("whitespace-nowrap rounded-[9px] px-3.5 py-[7px] text-[13px] font-semibold transition-colors", on ? "bg-white text-ink shadow-[0_1px_3px_rgba(0,0,0,.08)]" : "text-grey-1 hover:text-ink")}>
+          <Link key={i.label} href={i.href} aria-current={on ? "page" : undefined} className={cn("inline-flex min-h-11 items-center whitespace-nowrap border-b-2 text-[13px] font-semibold transition-colors", on ? "border-violet text-violet-2" : "border-transparent text-grey-1 hover:text-ink")}>
             {i.label}
           </Link>
         );

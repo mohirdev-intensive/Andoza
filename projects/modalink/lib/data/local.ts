@@ -243,7 +243,9 @@ export const localRepo: Repo = {
 
   createOffer: (o) =>
     write((db) => {
-      const row: Offer = { ...o, id: randomUUID(), created_at: now() };
+      const id = o.id ?? randomUUID();
+      if (db.offers.some((offer) => offer.id === id)) throw new Error("Offer already exists");
+      const row: Offer = { ...o, id, created_at: now() };
       db.offers.push(row);
       return row;
     }),
@@ -252,6 +254,20 @@ export const localRepo: Repo = {
     write((db) => {
       const row = mustFind(db.offers, id, "offer");
       Object.assign(row, patch, { id });
+      return row;
+    }),
+  updateOfferDraft: (id, orgId, patch) =>
+    write((db) => {
+      const row = db.offers.find((offer) => offer.id === id && offer.org_id === orgId && offer.status === "draft");
+      if (!row) return null;
+      Object.assign(row, patch, { id, org_id: orgId });
+      return row;
+    }),
+  publishContestDraft: (id, orgId, publishedAt) =>
+    write((db) => {
+      const row = db.offers.find((offer) => offer.id === id && offer.org_id === orgId && offer.type === "contest" && offer.status === "draft");
+      if (!row?.submissions_close_at || Date.parse(row.submissions_close_at) <= Date.parse(publishedAt)) return null;
+      Object.assign(row, { status: "open", published_at: publishedAt });
       return row;
     }),
   listOffers: (q) =>
@@ -347,6 +363,13 @@ export const localRepo: Repo = {
   getConversation: (id) => read((db) => db.conversations.find((c) => c.id === id) ?? null),
   getConversationBySlug: (slug) => read((db) => db.conversations.find((c) => c.slug === slug) ?? null),
   listRooms: () => read((db) => db.conversations.filter((c) => c.kind === "room")),
+  updateRoom: (id, ownerId, patch) =>
+    write((db) => {
+      const room = db.conversations.find((item) => item.id === id && item.kind === "room" && item.created_by === ownerId);
+      if (!room) return null;
+      Object.assign(room, patch);
+      return room;
+    }),
   findDirect: (a, b) =>
     read((db) => {
       const mine = new Set(db.conversation_members.filter((m) => m.user_id === a).map((m) => m.conversation_id));

@@ -14,9 +14,6 @@ import { profileNav } from "./nav-links";
 import { NotificationBell } from "./notification-bell";
 
 const PLACEHOLDER: [RegExp, string][] = [
-  [/^\/hamjamiyat\/xonalar/, "Xona, fayl yoki ishtirokchini qidiring…"],
-  [/^\/hamjamiyat\/tanlovlar/, "Tanlov yoki loyihani qidiring…"],
-  [/^\/hamjamiyat/, "Dizayner, post yoki g'oya xonasini qidiring…"],
   [/^\/takliflar\/yangi/, "Dizayner, loyiha yoki uslubni qidiring…"],
   [/^\/takliflar\//, "Ariza yoki dizaynerni qidiring…"],
   [/^\/t\//, "Kompaniya, taklif yoki dizaynerni qidiring…"],
@@ -137,7 +134,7 @@ function AvatarMenu({ user }: { user: HeaderUser }) {
 
 export function Topbar({ user }: { user: HeaderUser | null | undefined }) {
   const pathname = usePathname();
-  const showSearch = pathname !== "/" && !/^\/studio(?:\/|$)/.test(pathname);
+  const showSearch = pathname !== "/" && !/^\/(studio|hamjamiyat)(?:\/|$)/.test(pathname);
   return (
     <div data-shell="topbar" className="mb-[22px] flex items-center gap-3 md:gap-3.5">
       <Logo tone="light" compact className="md:hidden" />

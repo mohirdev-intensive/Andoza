@@ -1,7 +1,7 @@
 "use client";
 import { apiFetch , siteUrl } from "@/lib/api-client";
 import { motion } from "framer-motion";
-import { Heart, Link2, MessageCircle, Newspaper, Send, Users } from "lucide-react";
+import { ChevronLeft, ChevronRight, Heart, Link2, MessageCircle, Users } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -65,6 +65,32 @@ export function PollPost({ post, signedIn }: { post: PostDTO; signedIn: boolean 
   );
 }
 
+function PostMedia({ post }: { post: PostDTO }) {
+  const [index, setIndex] = useState(0);
+  const media = [
+    ...post.images.map((src) => ({ src, title: "", href: null })),
+    ...post.works.map((work) => ({ src: work.cover_url, title: work.title, href: `/w/${work.slug}` })),
+  ];
+  if (!media.length) return null;
+  const current = Math.min(index, media.length - 1);
+  const item = media[current];
+  const picture = item.src ? (
+    <Media src={item.src} alt={item.title || `Post rasmi ${current + 1}`} className="aspect-[4/3] rounded-button sm:aspect-[936/436]" position="center 25%" sizes="(max-width: 1100px) 100vw, 936px" />
+  ) : <span className="flex min-h-11 items-center rounded-button bg-ivory px-4 font-semibold">{item.title}</span>;
+  return (
+    <div className="relative mt-3" aria-label="Post rasmlari">
+      {item.href ? <Link href={item.href} className="block" aria-label={item.title}>{picture}</Link> : picture}
+      {media.length > 1 && (
+        <>
+          <span className="pointer-events-none absolute right-3 top-3 rounded-pill bg-obsidian/80 px-3 py-1 text-footnote text-white" aria-live="polite">{current + 1} / {media.length}</span>
+          {current > 0 && <button type="button" aria-label="Oldingi rasm" className="absolute left-2 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-white shadow-card" onClick={() => setIndex(current - 1)}><ChevronLeft className="size-5" aria-hidden /></button>}
+          {current < media.length - 1 && <button type="button" aria-label="Keyingi rasm" className="absolute right-2 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-white shadow-card" onClick={() => setIndex(current + 1)}><ChevronRight className="size-5" aria-hidden /></button>}
+        </>
+      )}
+    </div>
+  );
+}
+
 /** Spec §8 PostCard: post / seeking partner / WIP poll / news; like, one-level comments, share, write. */
 export function PostCard({ post, meId }: { post: PostDTO; meId: string | null }) {
   const router = useRouter();
@@ -109,65 +135,34 @@ export function PostCard({ post, meId }: { post: PostDTO; meId: string | null })
   }
 
   return (
-    <article className="ml-card p-5" data-testid="post">
-      <header className="flex items-center gap-3">
-        {post.kind === "news" ? (
-          <span className="inline-flex size-11 items-center justify-center rounded-full bg-obsidian text-white" aria-hidden>
-            <Newspaper className="size-5" strokeWidth={1.75} />
-          </span>
-        ) : (
-          post.author && <Avatar name={post.author.full_name} src={post.author.avatar_url} size={44} />
-        )}
+    <article className="ml-card min-w-0 p-3 sm:p-4" data-testid="post">
+      <header className="flex flex-wrap items-center gap-2 sm:gap-3">
+        {post.author && <Avatar name={post.author.full_name} src={post.author.avatar_url} size={40} />}
         <div className="min-w-0 flex-1">
-          {post.kind === "news" ? (
-            <p className="text-subhead font-semibold">Moda yangiliklari</p>
-          ) : (
-            post.author && (
-              <Link href={`/d/${post.author.handle}`} className="text-[14.5px] font-bold hover:underline">
-                {post.author.full_name}
-              </Link>
-            )
+          {post.author && (
+            <Link href={`/d/${post.author.handle}`} className="break-words text-[14.5px] font-bold hover:underline">
+              {post.author.full_name}
+            </Link>
           )}
-          <p className="text-[12.5px] text-grey-1">
-            {post.kind === "news" ? "Andoza" : "Moda dizayneri"}
-            {post.author?.city ? ` · ${post.author.city}` : ""} · {timeAgoUz(post.created_at)}
-          </p>
+          <p className="text-footnote text-grey-1">{[post.author?.city, timeAgoUz(post.created_at)].filter(Boolean).join(" · ")}</p>
         </div>
         {post.kind === "seeking_partner" && (
-          <span className="inline-flex h-[26px] items-center gap-1 rounded-pill bg-sage-soft px-2.5 text-[12px] font-bold text-sage-2">
+          <span className="inline-flex min-h-7 items-center gap-1 rounded-pill bg-sage-soft px-2.5 text-[12px] font-bold text-sage-2">
             <Users className="size-3.5" strokeWidth={1.75} aria-hidden /> Hamkor izlayapti
           </span>
         )}
-        {post.kind === "wip_poll" && <span className="inline-flex h-[26px] items-center rounded-pill bg-violet-soft px-2.5 text-[12px] font-bold text-violet-2">So&apos;rovnoma</span>}
+        {post.kind === "wip_poll" && <span className="rounded-pill bg-violet-soft px-2.5 py-1 text-[12px] font-bold text-violet-2">So&apos;rovnoma</span>}
+        {post.author && post.author.id !== meId && (
+          <Button size="sm" variant="secondary" onClick={write}>Yozish</Button>
+        )}
       </header>
-      {post.body_uz && <p className="mt-3 whitespace-pre-line text-[14.5px] leading-relaxed">{post.body_uz}</p>}
-      {post.images.length > 0 &&
-        (post.images.length >= 3 ? (
-          <div className="mt-3 grid h-[320px] grid-cols-[2fr_1fr] grid-rows-2 gap-2">
-            <Media src={post.images[0]} alt="" className="zoom-img row-span-2 rounded-[14px]" />
-            <Media src={post.images[1]} alt="" className="zoom-img rounded-[14px]" />
-            <div className="relative overflow-hidden rounded-[14px]">
-              <Media src={post.images[2]} alt="" className="absolute inset-0" />
-              {post.images.length > 3 && <span className="serif absolute inset-0 grid place-items-center bg-black/35 text-[26px] text-white">+{post.images.length - 3}</span>}
-            </div>
-          </div>
-        ) : (
-          <div className="mt-3 grid grid-cols-2 gap-2">
-            {post.images.map((src) => (
-              <Media key={src} src={src} alt="" className="zoom-img aspect-[4/3] rounded-[14px]" />
-            ))}
-          </div>
-        ))}
-      {post.works.length > 0 && (
-        <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
-          {post.works.map((w) => (
-            <Link key={w.id} href={`/w/${w.slug}`} className="zoom-img block overflow-hidden rounded-[14px]" aria-label={w.title}>
-              <Media src={w.cover_url} alt="" className="aspect-[4/5]" sizes="200px" position="center 25%" />
-            </Link>
-          ))}
+      <PostMedia post={post} />
+      {post.poll && (
+        <div className="mt-3">
+          <p className="whitespace-pre-wrap break-words text-body">{post.body_uz}</p>
+          <PollPost post={post} signedIn={!!meId} />
         </div>
       )}
-      {post.poll && <PollPost post={post} signedIn={!!meId} />}
       <footer className="mt-3 flex flex-wrap items-center gap-1 border-t border-line pt-2">
         <button type="button" onClick={like} aria-pressed={liked} aria-label={liked ? "Yoqtirishni bekor qilish" : "Yoqtirish"} className="pressable inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-footnote hover:bg-ivory">
           <motion.span key={likes} initial={{ scale: 0.97 }} animate={{ scale: 1 }} className="inline-flex items-center gap-1.5">
@@ -187,12 +182,8 @@ export function PostCard({ post, meId }: { post: PostDTO; meId: string | null })
         >
           <Link2 className="size-4" strokeWidth={1.75} aria-hidden /> Ulashish
         </button>
-        {post.author && post.author.id !== meId && post.kind !== "news" && (
-          <Button size="sm" variant={post.kind === "seeking_partner" ? "primary" : "secondary"} className="ml-auto" onClick={write}>
-            <Send className="size-3.5" strokeWidth={1.75} aria-hidden /> Yozish
-          </Button>
-        )}
       </footer>
+      {!post.poll && post.body_uz && <p className="mt-2 whitespace-pre-wrap break-words text-body">{post.body_uz}</p>}
       {comments && (
         <div className="mt-2 space-y-2" data-testid="comments">
           {comments.map((c) => (

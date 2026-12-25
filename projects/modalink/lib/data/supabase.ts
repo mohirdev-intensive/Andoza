@@ -206,6 +206,15 @@ export const supabaseRepo: Repo = {
     if (embedding !== undefined) row.embedding = embedding ? JSON.stringify(embedding) : null;
     return check(await db().from("offers").update(row).eq("id", id).select(OFFER_COLS).single()) as unknown as Offer;
   },
+  async updateOfferDraft(id, orgId, patch) {
+    return check(await db().from("offers").update(patch).eq("id", id).eq("org_id", orgId).eq("status", "draft").select(OFFER_COLS).maybeSingle()) as unknown as Offer | null;
+  },
+  async publishContestDraft(id, orgId, publishedAt) {
+    const result = await db().from("offers").update({ status: "open", published_at: publishedAt })
+      .eq("id", id).eq("org_id", orgId).eq("type", "contest").eq("status", "draft").gt("submissions_close_at", publishedAt)
+      .select(OFFER_COLS).maybeSingle();
+    return check(result) as unknown as Offer | null;
+  },
   async listOffers(q) {
     let query = db().from("offers").select(OFFER_COLS);
     if (q.orgId) query = query.eq("org_id", q.orgId);
@@ -325,6 +334,9 @@ export const supabaseRepo: Repo = {
   },
   async listRooms() {
     return check(await db().from("conversations").select("*").eq("kind", "room")) as Conversation[];
+  },
+  async updateRoom(id, ownerId, patch) {
+    return check(await db().from("conversations").update(patch).eq("id", id).eq("kind", "room").eq("created_by", ownerId).select("*").maybeSingle()) as Conversation | null;
   },
   async findDirect(a, b) {
     const mine = (check(await db().from("conversation_members").select("conversation_id").eq("user_id", a)) as { conversation_id: string }[]).map((r) => r.conversation_id);

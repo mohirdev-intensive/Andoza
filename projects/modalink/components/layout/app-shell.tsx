@@ -1,12 +1,13 @@
 "use client";
-import { Plus } from "lucide-react";
+import { Ellipsis, Plus } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { NewProjectDialog, useNewProject } from "@/components/studio/home/new-project-dialog";
+import { Dialog, DialogClose, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 import { useHeaderUser } from "./header";
-import { MAIN_NAV, profileNav } from "./nav-links";
+import { MAIN_NAV, MESSAGES_NAV, profileNav } from "./nav-links";
 import { Sidebar } from "./sidebar";
 import { Topbar } from "./topbar";
 
@@ -15,6 +16,40 @@ const EDITOR = /^\/studio\/(?!goya(?:\/|$))[^/]+\/?$/;
 
 /** Routes without the app chrome (prototype 01-kirish): landing, sign-in, auth callbacks, onboarding. */
 const BARE = [/^\/$/, /^\/kirish/, /^\/auth\//, /^\/profil\/(yangi|ishlar)/, /^\/tashkilot\/yangi/, EDITOR];
+
+function DesignerTabBar({ pathname, profile }: { pathname: string; profile: ReturnType<typeof profileNav> }) {
+  const primary = [...MAIN_NAV.slice(0, 3), MESSAGES_NAV];
+  const more = [...MAIN_NAV.slice(3).map((item) => ({ ...item, label: item.href === "/takliflar" ? "Takliflar" : item.label })), profile];
+  const activeMore = more.some((item) => item.match(pathname));
+  const itemStyle = "flex min-h-12 flex-1 flex-col items-center justify-center gap-0.5 rounded-lg px-0.5 text-[11px] font-semibold text-grey-1";
+  return (
+    <nav data-shell="tabbar" aria-label="Pastki navigatsiya" className="fixed inset-x-0 bottom-0 z-40 flex gap-1 border-t border-line bg-white px-1 pb-[max(env(safe-area-inset-bottom),6px)] pt-1.5 md:hidden">
+      {primary.map(({ href, label, match, icon: Icon }) => (
+        <Link key={href} href={href} aria-current={match(pathname) ? "page" : undefined} className={cn(itemStyle, match(pathname) && "bg-violet-soft text-violet-2")}>
+          <Icon className="size-5" strokeWidth={1.7} aria-hidden />{label}
+        </Link>
+      ))}
+      <Dialog>
+        <DialogTrigger asChild>
+          <button type="button" className={cn(itemStyle, activeMore && "bg-violet-soft text-violet-2")}><Ellipsis className="size-5" aria-hidden />Yana</button>
+        </DialogTrigger>
+        <DialogContent title="Boshqa bo‘limlar">
+          <ul className="space-y-1">
+            {more.map(({ href, label, match, icon: Icon }) => (
+              <li key={href}>
+                <DialogClose asChild>
+                  <Link href={href} aria-current={match(pathname) ? "page" : undefined} className="flex min-h-11 items-center gap-2 rounded-lg px-3 hover:bg-violet-soft">
+                    <Icon className="size-5" strokeWidth={1.7} aria-hidden /> {label}
+                  </Link>
+                </DialogClose>
+              </li>
+            ))}
+          </ul>
+        </DialogContent>
+      </Dialog>
+    </nav>
+  );
+}
 
 /** Mobile (<768) bottom tab bar: the five most used destinations. */
 function TabBar({ pathname, profile, signedIn }: { pathname: string; profile: ReturnType<typeof profileNav>; signedIn: boolean }) {
@@ -74,7 +109,9 @@ export function AppShell({ children }: { children: ReactNode }) {
         <Topbar user={user} />
         <main className="flex min-w-0 flex-1 flex-col">{children}</main>
       </div>
-      <TabBar pathname={pathname} profile={profileNav(user)} signedIn={!!user} />
+      {user?.role === "designer"
+        ? <DesignerTabBar pathname={pathname} profile={profileNav(user)} />
+        : <TabBar pathname={pathname} profile={profileNav(user)} signedIn={!!user} />}
       {dialog}
     </div>
   );

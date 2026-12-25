@@ -25,7 +25,7 @@ export async function a11y(page: Page) {
   ).toEqual([]);
 }
 
-/** Role card → email → profile form (spec §4.1). Designers land on `next` (default /studio). */
+/** Role card → email → profile form. A protected entry point is restored after profile setup. */
 export async function signUp(page: Page, name: string, handle: string, role: "designer" | "business" = "designer", start = "/studio") {
   await page.context().clearCookies();
   await page.goto(start);
@@ -37,14 +37,7 @@ export async function signUp(page: Page, name: string, handle: string, role: "de
   await page.getByLabel(role === "designer" ? "Ism va familiya" : "Ismingiz (tashkilot vakili)").fill(name);
   await page.getByLabel(/handle/).fill(handle);
   await page.getByRole("button", { name: "Profilni saqlash" }).click();
-  if (role === "designer") {
-    // Onboarding step 3 "3 ta ishingizni yuklang" is optional (spec §4.1).
-    await page.waitForURL(/profil\/ishlar/);
-    await page.getByRole("link", { name: "Hozircha o'tkazib yuborish" }).click();
-  } else {
-    // wait for the profile to be saved before the test fires API calls that need it
-    await page.waitForURL((u) => !u.pathname.startsWith("/profil/yangi"));
-  }
+  await page.waitForURL((u) => role === "designer" ? u.pathname === start.split("?")[0] : !u.pathname.startsWith("/profil/yangi"));
 }
 
 /** Sign in as an existing account (seed designers: `${handle}@seed.modalink.local`). */

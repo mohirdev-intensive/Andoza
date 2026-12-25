@@ -6,6 +6,7 @@ import { useParams } from "next/navigation";
 import { useState } from "react";
 import { FirstWorks } from "@/components/auth/first-works";
 import { PortfolioUpload } from "@/components/auth/portfolio-upload";
+import { safeNext } from "@/lib/page-data/types";
 import { ProfileForm } from "@/components/auth/profile-form";
 import { SignInForm } from "@/components/auth/sign-in-form";
 import { OrgForm } from "@/components/org/org-form";
@@ -102,7 +103,7 @@ export function SignInPage() {
   return (
     <PageData name="sign-in">
       {({ stats, quickEmail }, sp) => {
-        const next = sp.next && sp.next.startsWith("/") && !sp.next.startsWith("//") ? sp.next : null;
+        const next = safeNext(sp.next);
         const rol = sp.rol === "biznes" ? "business" : sp.rol === "dizayner" ? "designer" : null;
         const q = (r: string) => `/kirish?rol=${r}${next ? `&next=${encodeURIComponent(next)}` : ""}`;
         const after = `/profil/yangi?rol=${rol === "business" ? "biznes" : "dizayner"}${next ? `&next=${encodeURIComponent(next)}` : ""}`;

@@ -11,6 +11,7 @@ Notable changes to this project. Newest first. Format: [Keep a Changelog](https:
 ### Changed
 
 - Focus the designer Home dashboard on the latest draft, portfolio, and notifications, and open it after profile setup by default.
+- Route sign-in through profile setup when no destination is specified and add a More menu to the designer mobile navigation.
 
 ## 2026-12-25 — Simplify the Home and Studio header for the upcoming release
 

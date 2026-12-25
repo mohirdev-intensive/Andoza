@@ -61,7 +61,8 @@ try {
   await page.getByLabel("Ism va familiya").fill("Smoke Dizayner");
   await page.getByLabel(/handle/).fill(HANDLE);
   await page.getByRole("button", { name: "Profilni saqlash" }).click();
-  await page.waitForURL(/profil\/ishlar/);
+  await page.getByTestId("home-designer").waitFor();
+  await page.goto(`${BASE}/profil/ishlar`);
   ok("Profile created (server write with service role)", true);
   await page.getByLabel("1-ish rasmi").setInputFiles(path.join(process.cwd(), "public/demo/render.png"));
   await page.getByLabel("2-ish rasmi").setInputFiles(path.join(process.cwd(), "public/demo/sketch.png"));

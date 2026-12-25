@@ -9,4 +9,5 @@ export const go = (to: string): PageResult<never> => ({ redirect: to });
 export const missing = (): PageResult<never> => ({ notFound: true });
 
 /** `?next=` values must stay in-app. */
-export const safeNext = (v: string | undefined): string | null => (v && v.startsWith("/") && !v.startsWith("//") ? v : null);
+export const safeNext = (v: string | null | undefined): string | null =>
+  v && v.startsWith("/") && !v.startsWith("//") && !v.includes("\\") && !/\s/.test(v) ? v : null;

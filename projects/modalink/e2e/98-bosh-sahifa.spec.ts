@@ -1,4 +1,5 @@
 import { mkdirSync } from "node:fs";
+import { randomUUID } from "node:crypto";
 import { expect, type Page, test } from "@playwright/test";
 import { signIn } from "./helpers";
 
@@ -25,14 +26,70 @@ test("guest sees the landing, not the dashboard", async ({ page }) => {
 });
 
 test("designer home dashboard", async ({ page }) => {
-  await signIn(page, "shahzoda-a@seed.modalink.local", "designer", "/studio");
-  await page.goto("/");
+  await page.goto("/kirish?rol=dizayner");
+  await page.getByLabel("Email").fill("shahzoda-a@seed.modalink.local");
+  await page.getByRole("button", { name: "Kirish", exact: true }).last().click();
   const home = page.getByTestId("home-designer");
   await expect(home).toBeVisible();
+  await expect(page).toHaveURL(/\/$/);
   await expect(page.getByText("Qanday ishlaydi?")).toHaveCount(0);
-  for (const h of ["Davom ettiring", "Profil kuchi", "Siz uchun takliflar", "Arizalarim", "Portfolio · 7 kun", "Xabarlar"]) await expect(home.getByRole("heading", { name: h, exact: true })).toBeVisible();
-  await expect(home.getByRole("link", { name: /AI bilan g'oya/ })).toHaveAttribute("href", "/studio/goya");
+  await expect(home.getByRole("heading", { name: "Yangiliklar", exact: true })).toBeVisible();
+  await expect(home.getByRole("heading", { name: "Portfolio", exact: true })).toBeVisible();
+  await expect(home.getByRole("link", { name: "Ish yuklash" })).toHaveAttribute("href", "/profil/ishlar?usul=qolda");
+  await expect(home.getByRole("button", { name: "Yangi eskiz" })).toBeVisible();
+  await expect(home.getByRole("heading", { name: /takliflar/i })).toHaveCount(0);
   await shoot(page, "dizayner");
+});
+
+test("new designer opens the shared dashboard, uploads, edits and publishes without AI", async ({ page, browser }) => {
+  const handle = `home-${randomUUID().slice(0, 8)}`;
+  await page.goto("/kirish?rol=dizayner");
+  await page.getByLabel("Email").fill(`${handle}@e2e.test`);
+  await page.getByRole("button", { name: "Kirish", exact: true }).last().click();
+  await page.getByLabel("Ism va familiya").fill("Dashboard Designer");
+  await page.getByLabel(/handle/).fill(handle);
+  await page.getByRole("button", { name: "Profilni saqlash" }).click();
+  const home = page.getByTestId("home-designer");
+  await expect(home.getByRole("heading", { name: /Hali qoralama/ })).toBeVisible();
+  await expect(home.getByText("Portfolio hali bo‘sh")).toBeVisible();
+  await expect(page).toHaveURL(/\/$/);
+  await home.getByRole("link", { name: "Ish yuklash" }).click();
+  await page.getByLabel("Ish nomi").fill("Qo‘lda yuklangan atlas");
+  await page.getByLabel("Tavsif").fill("Yozgi libos uchun tayyorlangan ish.");
+  await page.getByLabel("Ish rasmi").setInputFiles("public/demo/sketch.png");
+  await page.getByRole("button", { name: "Portfolioga nashr qilish" }).click();
+  await expect(page).toHaveURL(/\/w\//);
+  const url = page.url();
+  await page.getByRole("link", { name: "Ishni tahrirlash" }).click();
+  await page.getByLabel("Ish nomi").fill("Yozgi atlas portfoliosi");
+  await page.getByRole("button", { name: "Saqlash", exact: true }).click();
+  await expect(page).toHaveURL(url);
+  await expect(page.getByRole("heading", { name: "Yozgi atlas portfoliosi" })).toBeVisible();
+  await page.goto("/");
+  await expect(home.getByRole("link", { name: /Yozgi atlas portfoliosi/ })).toBeVisible();
+
+  const guest = await browser.newPage();
+  try {
+    await guest.goto(`/d/${handle}?tab=ishlar`);
+    await expect(guest.getByRole("link", { name: /Yozgi atlas portfoliosi/ }).first()).toBeVisible();
+    await guest.goto(url);
+    await expect(guest.getByText("Yozgi libos uchun tayyorlangan ish.")).toBeVisible();
+    await expect(guest.getByRole("link", { name: "Ishni tahrirlash" })).toHaveCount(0);
+  } finally {
+    await guest.close();
+  }
+
+  const first = await page.request.post("/api/works", { data: { title: "Birinchi qoralama" } });
+  await expect(first).toBeOK();
+  const second = await page.request.post("/api/works", { data: { title: "Oxirgi qoralama" } });
+  await expect(second).toBeOK();
+  const { work } = await second.json();
+  await page.reload();
+  await expect(home.getByRole("link", { name: "Davom etish" })).toHaveAttribute("href", `/studio/${work.id}`);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole("button", { name: "Yana", exact: true }).click();
+  await expect(page.getByRole("dialog").getByRole("link", { name: "Hamjamiyat" })).toBeVisible();
+  await expect(page.getByRole("dialog").getByRole("link", { name: "Takliflar" })).toBeVisible();
 });
 
 test("business home dashboard", async ({ page }) => {

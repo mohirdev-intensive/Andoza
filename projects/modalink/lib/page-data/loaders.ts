@@ -199,7 +199,8 @@ const signIn = async (q: PageQuery) => {
 
 const newProfile = async (q: PageQuery) => {
   const role = q.rol === "biznes" ? "business" : "designer";
-  const next = safeNext(q.next);
+  const requested = safeNext(q.next);
+  const next = requested?.split(/[?#]/, 1)[0].replace(/\/$/, "") === "/profil/yangi" ? null : requested;
   const user = await getSessionUser();
   if (!user) return go(`/kirish?next=${encodeURIComponent("/profil/yangi")}`);
   const repo = getRepo();

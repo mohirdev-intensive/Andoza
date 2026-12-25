@@ -37,6 +37,7 @@ export function Sidebar({ user }: { user: HeaderUser | null | undefined }) {
   const toggleBell = useBell((s) => s.toggle);
   const prof = profileNav(user);
   const [askOpen, setAskOpen] = useState(false);
+  const designerHome = user?.role === "designer" && pathname === "/";
 
   return (
     <aside data-shell="sidebar" className="sticky top-0 hidden h-dvh w-[76px] shrink-0 flex-col overflow-y-auto bg-obsidian px-3 pb-5 pt-7 text-[#EDEAE4] scrollbar-none md:flex xl:w-[248px] xl:px-[18px]" aria-label="Yon panel">
@@ -48,7 +49,7 @@ export function Sidebar({ user }: { user: HeaderUser | null | undefined }) {
 
       <nav aria-label="Asosiy navigatsiya" className="mt-[30px] flex flex-col gap-0.5">
         {MAIN_NAV.map((n) => (
-          <NavLink key={n.href} href={n.href} label={n.label} icon={n.icon} on={n.match(pathname)}>
+          <NavLink key={n.href} href={n.href} label={user?.role === "designer" && n.href === "/takliflar" ? "Takliflar" : n.label} icon={n.icon} on={n.match(pathname)}>
             {"ai" in n && n.ai && <span className="ml-auto rounded-md border border-[#4A3E6E] px-1.5 text-[10.5px] font-bold text-[#B9A6EC] max-xl:hidden">AI</span>}
           </NavLink>
         ))}
@@ -66,7 +67,8 @@ export function Sidebar({ user }: { user: HeaderUser | null | undefined }) {
         <NavLink href={prof.href} label={prof.label} icon={prof.icon} on={prof.match(pathname)} />
       </nav>
 
-      <div className="mt-auto pt-6 max-xl:hidden">
+      <div className={cn("mt-auto pt-6", !designerHome && "max-xl:hidden")}>
+        {!designerHome && (
         <div className="rounded-2xl border border-[#34312D] bg-[#22201E] p-4">
           <p className="flex items-center gap-2 text-[14px] font-bold text-white">
             <Spark className="text-[#B9A6EC]" /> AI yordamchi
@@ -75,14 +77,14 @@ export function Sidebar({ user }: { user: HeaderUser | null | undefined }) {
           <button type="button" onClick={() => setAskOpen(true)} className="btn-violet btn-lift h-[34px] w-full rounded-[10px] bg-violet text-[13px] font-bold text-white">
             Savol berish
           </button>
-        </div>
+        </div>)}
       </div>
-      <button type="button" onClick={() => setAskOpen(true)} aria-label="AI yordamchi" className="mx-auto mt-auto grid size-11 shrink-0 place-items-center rounded-xl border border-[#34312D] bg-[#22201E] text-[#B9A6EC] xl:hidden">
+      {!designerHome && <button type="button" onClick={() => setAskOpen(true)} aria-label="AI yordamchi" className="mx-auto mt-auto grid size-11 shrink-0 place-items-center rounded-xl border border-[#34312D] bg-[#22201E] text-[#B9A6EC] xl:hidden">
         <Spark />
-      </button>
+      </button>}
 
       <SidebarUser user={user} />
-      <AskDialog open={askOpen} onOpenChange={setAskOpen} user={user} />
+      {!designerHome && <AskDialog open={askOpen} onOpenChange={setAskOpen} user={user} />}
     </aside>
   );
 }

@@ -15,7 +15,8 @@ test("extras: onboarding '3 ta ishingizni yuklang' fills the style summary", asy
   await page.getByLabel("Ism va familiya").fill("Uch Ish");
   await page.getByLabel(/handle/).fill("uch-ish");
   await page.getByRole("button", { name: "Profilni saqlash" }).click();
-  await page.waitForURL(/profil\/ishlar/);
+  await expect(page.getByTestId("home-designer")).toBeVisible();
+  await page.goto("/profil/ishlar");
   await expect(page.getByRole("heading", { name: "3 ta ishingizni yuklang" })).toBeVisible();
   await a11y(page);
   await page.getByLabel("1-ish rasmi").setInputFiles(img("render.png"));

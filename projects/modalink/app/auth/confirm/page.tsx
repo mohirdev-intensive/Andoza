@@ -9,6 +9,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef } from "react";
 import { Spark } from "@/components/ui/ml";
+import { safeNext } from "@/lib/page-data/types";
 import { createClient } from "@/lib/supabase/client";
 import { supabaseEnabled } from "@/lib/supabase/env";
 
@@ -23,8 +24,7 @@ function Confirm() {
   useEffect(() => {
     if (started.current) return;
     started.current = true;
-    const next = sp.get("next") ?? "/studio";
-    const safeNext = next.startsWith("/") && !next.startsWith("//") ? next : "/studio";
+    const next = safeNext(sp.get("next")) ?? "/profil/yangi";
     (async () => {
       if (!supabaseEnabled()) return router.replace("/kirish");
       const sb = createClient();
@@ -38,7 +38,7 @@ function Confirm() {
           : { error: new Error("missing code") };
       if (error) return router.replace("/kirish?xato=1");
       await qc.invalidateQueries();
-      router.replace(safeNext);
+      router.replace(next);
     })();
   }, [sp, router, qc]);
 

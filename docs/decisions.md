@@ -4,6 +4,26 @@ Every decision someone could question later: a library, database, architecture,
 hosting, data format, or an approach tried and rejected. Newest first.
 Never edit an old entry: add a new one that supersedes it and say so.
 
+## 2026-12-26 — Use one detail-panel layout for both fair cards
+Why: The developer clarified that two current event cards lead to a detail panel and asked to redesign only that panel. Revision 3 uses the same panel structure with each event’s published data and can display appointment suggestions below the programme and stands.
+Rejected: Treat booking as a separate design destination for this draft. This supersedes the separate-view design choice for the fair detail scope.
+Revisit when: The developer reviews the shared detail panel.
+
+## 2026-12-26 — Show fair participation and meeting booking in separate Canvas views
+Why: The developer requested a fair mockup after deciding to retain the current Offers screens. The event view groups participation, programme, and businesses. The registered designer view puts booked meetings before recommended times.
+Rejected: Give registration, the countdown, the programme, and booking equal prominence on the first screen.
+Revisit when: The developer reviews where the meeting section should open in the application.
+
+## 2026-12-26 — Separate designer discovery from business management in the Offers mockup
+Why: Designers compare opportunities by budget and deadline. Business users scan their own offers by status and open them to manage responses. The Canvas draft uses wide cards for designers, a compact table for businesses, and a short offer detail view.
+Rejected: Reuse the three-column offer grid across both roles.
+Revisit when: The developer reviews the desktop draft and decides how to present the business list on mobile.
+
+## 2026-12-26 — Promote the Andoza Community build through the existing Vercel project
+Why: The developer requested a Vercel deploy after pushing main. The modalink project had no Git integration. CLI deployment used only the committed application files, then promoted the Ready build to the existing production domain. Public health and Community routes passed.
+Rejected: Rebuild the old production source or create a second hosting project.
+Revisit when: The Vercel Git App can access Andoza and the production deployment can be verified from a Git push.
+
 ## 2026-12-25 — Manage Community publishing and settings from the profile
 Why: The developer approved the four designs and placed post creation, idea room settings, and contest publication under Profile. The profile uses the existing session and organisation membership checks. Manual contest publication works without AI providers.
 Rejected: Put a permanent post form or room and contest creation controls in public Community views. Administrator news publication stays outside this delivery.

@@ -22,4 +22,4 @@ Kalitlar kiritilmagan yangi ishchi nusxa lokal demo ma’lumotlarini ishlatadi. 
 - [Biznes bosh sahifasi](projects/modalink/docs/bosh-sahifa/biznes-1440.png)
 - [Eskiz muharriri](projects/modalink/docs/eskiz-studio/screens/eskiz-1440.png)
 
-Ommaviy reliz manzili hali e’lon qilinmagan.
+[Andoza jonli ilovasi](https://modalink-zeta.vercel.app) · [Deploy va rollback qo‘llanmasi](docs/DEPLOY.md)

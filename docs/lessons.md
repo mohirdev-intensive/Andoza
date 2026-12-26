@@ -3,6 +3,7 @@
 One line per mistake that was corrected or gotcha that was found, plus the rule
 that prevents it next time. Newest first.
 
+- 2026-12-26 — Vercel CLI curl generated automation secrets while checking a protected deployment. Use an authorized browser session for this check and revoke any temporary secrets created by verification.
 - 2026-12-25 — An older sidebar survey had a designer author and appeared in the new feed. Distinguish Studio work polls by their attached version or image when filtering the feed.
 - 2026-12-25 — The Community section links overflowed at 375 px. Let the links wrap and check the viewport edges across all routes that share the navigation.
 - 2026-12-25 — The Katalog colour test looked for a collapsed filter. Open the same `Filtrlar` panel a user opens before selecting `Rang`; keep end-to-end selectors aligned with the visible interface.

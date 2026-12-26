@@ -14,6 +14,51 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-26 — Ikkita yarmarka uchun umumiy tafsilot paneli
+
+- **Faza / stage:** 4, Yarmarka dizayni.
+- **Qaror / vaziyat:** Bitta panel tuzilishi ikkita haqiqiy tadbir ma’lumoti bilan chizildi. Tavsiya bo‘lsa, uchrashuv amali panel pastida ko‘rinadi.
+- **Nega:** Bir xil joylashuv turli nom, dastur va stendlar sonida ham ishlashini ko‘rish mumkin. Kartadan ochilgan qatnashuvchi sahifada qoladi.
+- **Muqobil:** Har tadbir uchun maxsus maket yoki uchrashuvlar uchun alohida ekran, agar tadbir shakllari keskin farq qilsa, qulayroq bo‘lishi mumkin.
+- **Tekshiruv savoli:** Bir xil panel tuzilishi ikki tadbirda ishlashini tasdiqlash uchun qaysi farqli ma’lumotlar ko‘rib chiqildi?
+- **Holat:** needs review
+
+## 2026-12-26 — Yarmarka ma’lumotlari va uchrashuv holatlarini ajratish
+
+- **Faza / stage:** 4, Yarmarka dizayni.
+- **Qaror / vaziyat:** Tadbir maketida ro‘yxatdan o‘tish, dastur va stendlar turadi. Ro‘yxatdan o‘tgan dizayner uchun uchrashuvlar alohida holatda ko‘rsatiladi.
+- **Nega:** Tadbirga borishni o‘ylayotgan odam sana va joyni qidiradi. Qatnashuvchi band qilingan uchrashuv va keyingi bo‘sh vaqtni ko‘rishi kerak.
+- **Muqobil:** Barcha boshqaruvlar bir ekranda bo‘lsa tez o‘tiladi, ammo foydalanuvchi o‘ziga tegishli amalni ko‘proq element orasidan topadi.
+- **Tekshiruv savoli:** Band qilingan uchrashuv nima uchun tavsiya qilingan vaqtlardan oldin turadi?
+- **Holat:** needs review
+
+## 2026-12-26 — Takliflar dizaynini foydalanuvchining ishiga moslash
+
+- **Faza / stage:** 4, Takliflar maketlari.
+- **Qaror / vaziyat:** Dizaynerga keng taklif kartalari, biznesga jadval chizildi. Taklif tafsilotida qaror uchun kerakli ma’lumot brifdan oldin turadi.
+- **Nega:** Dizayner bir necha biznes taklifini solishtiradi, biznes esa o‘z e’lonining holati va boshqaruv amalini tez topishi kerak.
+- **Muqobil:** Ikkala rolga ham bir xil kartalar ishlatish dizaynni bir xillashtiradi, lekin takliflar ko‘payganda holatlarni solishtirish qiyinlashadi.
+- **Tekshiruv savoli:** Biznesga jadval qulay bo‘lsa, kichik ekranda shu satrdagi qaysi maydonlar birinchi ko‘rinishi kerak?
+- **Holat:** needs review
+
+## 2026-12-26 — Git repozitori va Vercel build papkasi
+
+- **Faza / stage:** 4, deploydan keyingi aniqlashtirish.
+- **Qaror / vaziyat:** Andoza va `projects/modalink` uchun Git ildizi bir xil. Eski ModaLink GitHub reposi alohida mavjud. Vercel production buildi Andoza commitidagi ilova papkasidan CLI orqali yuborilgan.
+- **Nega:** Git ildizi qaysi repoda tarix saqlanishini, Vercel build papkasi esa qaysi ilova fayllari qurilishini belgilaydi.
+- **Muqobil:** Git integratsiyasi orqali import qilinsa, Vercel Andoza `main` branchidan `projects/modalink` build papkasini tanlaydi.
+- **Tekshiruv savoli:** Vercel loyiha build papkasini o‘zgartirish Git tarixini qayerda saqlashga ta’sir qiladimi?
+- **Holat:** needs review
+
+## 2026-12-26 — Vercel buildi va production domenini alohida boshqarish
+
+- **Faza / stage:** 4, Hamjamiyat deploy tekshiruvi.
+- **Qaror / vaziyat:** CLI production buildni domenni bog‘lamasdan tayyorladi. Build tayyor bo‘lgach production domeni unga o‘tkazildi va HTTP so‘rovlari yuborildi.
+- **Nega:** Vercel yangi buildni tayyorlayotganda eski ilova ommaviy domenda ishlab turdi. Avvalgi deploy manzili rollback uchun saqlandi.
+- **Muqobil:** Git integratsiyasi ulangach push production buildni avtomatik boshlashi mumkin.
+- **Tekshiruv savoli:** Build tayyor bo‘lishi va production domeni unga o‘tishi qanday farqlanadi?
+- **Holat:** needs review
+
 ## 2026-12-25 — Sozlamalarni serverda egasiga bog‘lash
 
 - **Faza / stage:** 4, Hamjamiyat maketlarini ilovaga ko‘chirish.

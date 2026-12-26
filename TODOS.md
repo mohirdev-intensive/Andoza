@@ -1,7 +1,7 @@
 ## Now
-Phase 4, local milestone 0.2.1. The Community implementation is ready for staging review after local integration.
-The four accepted Community layouts are implemented locally. Verify the profile-based publishing and management flows on staging. News publication is deferred to the admin panel.
-The protected Vercel preview and GitHub App access remain pending for staging acceptance. Live render and the new AI features are scheduled after core acceptance.
+Phase 4, milestone 0.2.1. Community commit `4b103d0` is live at `modalink-zeta.vercel.app` after a CLI release. Keep the current Offers layout. The revision 3 fair detail exports are saved for review before implementation.
+Production health and the four public Community pages passed smoke checks. Verify signed-in publishing and management with a test account. News publication is deferred to the admin panel.
+Vercel currently deploys the app directory by CLI. The Git App needs repository access before automatic deployments can run. Live render and new AI features remain after core acceptance.
 
 ## Open
 

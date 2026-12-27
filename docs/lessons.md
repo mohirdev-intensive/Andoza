@@ -3,6 +3,7 @@
 One line per mistake that was corrected or gotcha that was found, plus the rule
 that prevents it next time. Newest first.
 
+- 2026-12-27 — The README’s Webpack flag skipped the configured Turbopack Tailwind loader. Verify a clean checkout with the documented command and check that the styled UI remains interactive.
 - 2026-12-27 — Newly tracked raw prompt logs preserve the hook’s final blank line. Check generated raw logs separately when running a whitespace check and preserve their original contents.
 - 2026-12-27 — Checking the raw home-page HTML missed the signed-in dashboard because HomeGate resolves the session in the browser. Verify role-specific dashboard content after hydration.
 - 2026-12-26 — Vercel CLI curl generated automation secrets while checking a protected deployment. Use an authorized browser session for this check and revoke any temporary secrets created by verification.

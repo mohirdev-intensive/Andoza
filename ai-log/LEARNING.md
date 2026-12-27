@@ -14,6 +14,15 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-27 — Lokal demo buyruqlari va Tailwind
+
+- **Faza / stage:** 6, topshirish oldidan README’ni tekshirish.
+- **Qaror / vaziyat:** README’dagi `--webpack` parametri olib tashlandi. Loyiha Tailwind uchun Turbopack loaderini ulagan.
+- **Nega:** Webpack sinovida server ishladi, ammo stil qoidalari yuklanmagani sabab kirish ekranidagi rasm tugmani yopib qoldi.
+- **Muqobil:** Webpack uchun alohida Tailwind konfiguratsiyasi kerak bo‘lardi.
+- **Tekshiruv savoli:** Nega health endpoint muvaffaqiyatli javob bersa ham tugmani brauzerda sinash kerak?
+- **Holat:** needs review
+
 ## 2026-12-27 — Topshirishdan oldin alohida lokal demo
 
 - **Faza / stage:** 4, Hamjamiyat va asosiy oqimlarni qabul qilish.

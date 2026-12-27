@@ -12,15 +12,15 @@
 | 2026-12-24 | 16 | 4.8 | 4.8 | 4.9 | 4.8 | 4.1 |
 | 2026-12-25 | 36 | 4.7 | 4.9 | 4.8 | 4.8 | 4.4 |
 | 2026-12-26 | 10 | 4.9 | 5.0 | 5.0 | 4.9 | 4.6 |
-| 2026-12-27 | 6 | 4.5 | 4.7 | 4.7 | 4.8 | 3.8 |
+| 2026-12-27 | 8 | 4.5 | 4.6 | 4.8 | 4.8 | 3.8 |
 
-Jami 87 ta baholangan prompt. Umumiy o‘rtacha 4.7/5. Birinchi kuni 4.7/5,
+Jami 89 ta baholangan prompt. Umumiy o‘rtacha 4.7/5. Birinchi kuni 4.7/5,
 eng so‘nggi kuni 4.5/5. 27-dekabrda eng past o‘rtacha cheklovlar bo‘yicha
 bo‘lgan (3.8/5).
 
 ## O'rganilgan mavzular
 
-- Jami 37 ta mavzu · understood 0 · needs review 37.
+- Jami 38 ta mavzu · understood 0 · needs review 38.
 
 ## Bosqichlar
 

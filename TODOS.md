@@ -1,6 +1,6 @@
 ## Now
 Phase 4, milestone 0.2.1. Community commit `4b103d0` is live at `modalink-zeta.vercel.app` after a CLI release. Keep the current Offers layout. The revision 3 fair detail exports and deployment notes are saved in local commit `7f9002d`. Review the fair detail design before implementation.
-Submission audit: public GitHub, production routes, local tests and typecheck verified. The submission checkpoint includes the portfolio, prompt journal and progress report. Submit through the issue form after verifying GitHub main and the release tag.
+Submission audit: public GitHub, production routes, local tests and typecheck verified. The README demo was verified from a clean checkout with both roles. Use the linked design gallery for the submission form.
 Vercel currently deploys the app directory by CLI. The Git App needs repository access before automatic deployments can run. Live render and new AI features remain after core acceptance.
 
 ## Open

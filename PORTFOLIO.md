@@ -6,7 +6,7 @@ Andoza moda dizaynerlariga ishlarini portfolio orqali ko‘rsatish, biznes egala
 ## 2. Havolalar
 - [Jonli sayt](https://modalink-zeta.vercel.app)
 - [GitHub reposi](https://github.com/mohirdev-intensive/Andoza)
-- Dizayn skrinshotlari — [Dizayner bosh sahifasi](projects/modalink/docs/bosh-sahifa/dizayner-1440.png), [Biznes bosh sahifasi](projects/modalink/docs/bosh-sahifa/biznes-1440.png) va [Hamjamiyat](projects/modalink/docs/design-v2/screens/07-hamjamiyat.png).
+- [Dizayn galereyasi — dizayn uslubi, Canvas maketlari va eskizlar](docs/design/README.md)
 
 ## 3. Mening rolim va jarayon
 ModaLink loyihasining arxitekturasini o‘zim rejaladim. Foydalanuvchi qaysi ekrandan qayerga o‘tishi, har bir tugma nimani ochishi va bu amallar bir-biriga qanday bog‘lanishini belgiladim. Asosiy texnik ulanishlarni ham o‘zim amalga oshirdim.

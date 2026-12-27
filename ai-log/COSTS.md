@@ -150,4 +150,10 @@
 
 | 2026-12-27 | Codex / GPT-6 | 4 va 6 | 0.00 | unknown | unknown | GitHub checkpointi va reliz tegi uchun bitta tasdiq xabari. |
 
+| 2026-12-27 | Codex / GPT-6 | 6 | 0.00 | unknown | unknown | Bitta jurnallangan so‘rov. Canvas dizayn galereyasi tayyorlandi. |
+
+| 2026-12-27 | Codex / GPT-6 | 6 | 0.00 | unknown | unknown | Bitta jurnallangan so‘rov. README topshirish talablariga moslab tahrirlandi. |
+
+| 2026-12-27 | Codex / GPT-6 | 6 | 0.00 | unknown | unknown | Bitta tasdiq xabari. README va dizayn galereyasi uchun GitHub checkpointi. |
+
 **Jami:** 1.56 soat ma’lum · tokenlar unknown · narx unknown

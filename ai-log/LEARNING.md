@@ -14,6 +14,15 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-27 — Topshirishdan oldin alohida lokal demo
+
+- **Faza / stage:** 4, Hamjamiyat va asosiy oqimlarni qabul qilish.
+- **Qaror / vaziyat:** Demo uchun alohida vaqtinchalik lokal ombor ishlatildi. Supabase va AI kalitlari jarayon uchun bo‘shatildi, shuning uchun mahalliy sozlama fayllari o‘z holicha qoldi.
+- **Nega:** Demo ma’lumotlari haqiqiy akkauntlar bazasiga yozilmaydi. Test akkauntlari va javoblari mahalliy muhitda qayta yaratiladi.
+- **Muqobil:** Alohida staging loyihasida haqiqiy auth va Supabase integratsiyasini ham tekshirish mumkin.
+- **Tekshiruv savoli:** Health javobidagi qaysi ikkita qiymat tekshiruv lokal demo omborida ketayotganini tasdiqlaydi?
+- **Holat:** needs review
+
 ## 2026-12-26 — Ikkita yarmarka uchun umumiy tafsilot paneli
 
 - **Faza / stage:** 4, Yarmarka dizayni.

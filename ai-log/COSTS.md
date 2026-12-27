@@ -134,4 +134,20 @@
 
 | 2026-12-26 | Codex / GPT-6 | 4 | 0.00 | unknown | unknown | Bitta so‘rov. Yarmarka maketlari va loyiha hujjatlarining lokal checkpointi. |
 
-**Jami:** 1.48 soat ma’lum · tokenlar unknown · narx unknown
+| 2026-12-26 | Codex / GPT-6 | 4 | 0.00 | unknown | unknown | Bitta jurnallangan so‘rov. ModaLink holati tekshirildi. |
+
+| 2026-12-26 | Codex / GPT-6 | 4 | 0.00 | unknown | unknown | Bitta jurnallangan so‘rov. Joriy suhbat uchun tasdiqlangan token statistikasi topilmadi. |
+
+| 2026-12-27 | Codex / GPT-6 | 4 | 0.00 | unknown | unknown | Bitta jurnallangan so‘rov. Topshirish talablari bo‘yicha audit. |
+
+| 2026-12-27 | Codex / GPT-6 | 4 va 6 | 0.08 | unknown | unknown | Topshirish auditi va davom so‘rovi orasida 5 daqiqa. Prompt jurnali va o‘sish hisoboti yangilandi. |
+
+| 2026-12-27 | Codex / GPT-6 | 6 | 0.00 | unknown | unknown | Bitta jurnallangan javob. Portfolio uchun rol va AI hissasi tahrirlandi. |
+
+| 2026-12-27 | Codex / GPT-6 | 6 | 0.00 | unknown | unknown | Bitta jurnallangan javob. Portfolioga uchta o‘rganish natijasi kiritildi. |
+
+| 2026-12-27 | Codex / GPT-6 | 6 | 0.00 | unknown | unknown | Bitta jurnallangan javob. Hosting tanlovi va AI tajribasi portfolioga qo‘shildi. |
+
+| 2026-12-27 | Codex / GPT-6 | 4 va 6 | 0.00 | unknown | unknown | GitHub checkpointi va reliz tegi uchun bitta tasdiq xabari. |
+
+**Jami:** 1.56 soat ma’lum · tokenlar unknown · narx unknown

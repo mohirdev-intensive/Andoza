@@ -6,15 +6,26 @@ Andoza reposini klon qilganda ilova kodi `projects/modalink/` ichiga tushadi. [B
 
 ## Lokal demo
 
-Andoza papkasidan Node.js va npm bilan ishga tushiring. Lokal demo uchun Supabase kalitlari kerak emas.
+Andoza papkasidan Node.js va npm bilan ishga tushiring. Quyidagi buyruqlar demo ma’lumotlarini vaqtinchalik lokal omborga yozadi.
 
 ```bash
 npm --prefix projects/modalink ci
-DEMO_MODE=true npm --prefix projects/modalink run seed
-DEMO_MODE=true npm --prefix projects/modalink run dev
+(
+  export DEMO_MODE=true LOCAL_DATA_DIR="$(mktemp -d)"
+  export NEXT_PUBLIC_SUPABASE_URL= NEXT_PUBLIC_SUPABASE_ANON_KEY=
+  export NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY= SUPABASE_SERVICE_ROLE_KEY=
+  export GEMINI_API_KEY= REPLICATE_API_TOKEN=
+  npm --prefix projects/modalink run seed &&
+    npm --prefix projects/modalink run dev -- --webpack --hostname 127.0.0.1
+)
 ```
 
-Kalitlar kiritilmagan yangi ishchi nusxa lokal demo ma’lumotlarini ishlatadi. Mavjud ilova konfiguratsiyasi va testlar bo‘yicha [ModaLink README](projects/modalink/README.md)ga qarang.
+[Lokal demo](http://127.0.0.1:3000) ochilgach, **Kirish** sahifasida rolni tanlang. Dizayner uchun `malika@demo.modalink.uz`, biznes uchun `ikat@demo.modalink.uz` emailini kiriting.
+
+- Dizayner sifatida **Bosh sahifa → Ish yuklash** orqali rasm yuklang va ishni nashr qiling. **Hamjamiyat → Post yaratish** orqali post joylang yoki profildan g‘oya xonasini boshqaring.
+- Biznes sifatida **Katalog** orqali dizayner portfolio sahifasini oching va xabar yuboring. **Takliflar** bo‘limidan taklif yoki **Profil → Hamjamiyat** bo‘limidan tanlov e’lon qiling.
+
+Ilova konfiguratsiyasi va test buyruqlari [ModaLink README](projects/modalink/README.md)da.
 
 ## Mavjud ekranlar
 

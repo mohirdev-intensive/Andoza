@@ -4,6 +4,11 @@ Every decision someone could question later: a library, database, architecture,
 hosting, data format, or an approach tried and rejected. Newest first.
 Never edit an old entry: add a new one that supersedes it and say so.
 
+## 2026-12-27 — Scope the deadline handoff to Community and core demo acceptance
+Why: The developer requested a local run and the first two acceptance work items for the submission deadline. Use a fresh local demo store with external service keys blank so both roles can exercise the flows with seeded accounts.
+Rejected: Include the remaining phase work in this checkpoint or use production data for local acceptance.
+Revisit when: The developer resumes the remaining work. Keep staging acceptance open until the flows run in that environment.
+
 ## 2026-12-26 — Use one detail-panel layout for both fair cards
 Why: The developer clarified that two current event cards lead to a detail panel and asked to redesign only that panel. Revision 3 uses the same panel structure with each event’s published data and can display appointment suggestions below the programme and stands.
 Rejected: Treat booking as a separate design destination for this draft. This supersedes the separate-view design choice for the fair detail scope.
